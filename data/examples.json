@@ -1,0 +1,140 @@
+[
+ {
+  "kanji": "日本語",
+  "romaji": "nichihongo",
+  "gloss": "Japanese language",
+  "characters": 3
+ },
+ {
+  "kanji": "漢字",
+  "romaji": "kanji",
+  "gloss": "Chinese character",
+  "characters": 2
+ },
+ {
+  "kanji": "熟語",
+  "romaji": "jukugo",
+  "gloss": "compound word",
+  "characters": 2
+ },
+ {
+  "kanji": "東京",
+  "romaji": "toukyou",
+  "gloss": "Tokyo",
+  "characters": 2
+ },
+ {
+  "kanji": "大学",
+  "romaji": "daigaku",
+  "gloss": "university",
+  "characters": 2
+ },
+ {
+  "kanji": "新聞",
+  "romaji": "shinbun",
+  "gloss": "newspaper",
+  "characters": 2
+ },
+ {
+  "kanji": "電話",
+  "romaji": "denwa",
+  "gloss": "telephone",
+  "characters": 2
+ },
+ {
+  "kanji": "勉強",
+  "romaji": "benkyou",
+  "gloss": "study",
+  "characters": 2
+ },
+ {
+  "kanji": "文化",
+  "romaji": "bunka",
+  "gloss": "culture",
+  "characters": 2
+ },
+ {
+  "kanji": "教育",
+  "romaji": "kyouiku",
+  "gloss": "education",
+  "characters": 2
+ },
+ {
+  "kanji": "経済",
+  "romaji": "keizai",
+  "gloss": "economy",
+  "characters": 2
+ },
+ {
+  "kanji": "国際",
+  "romaji": "kokusai",
+  "gloss": "international",
+  "characters": 2
+ },
+ {
+  "kanji": "試験",
+  "romaji": "shiken",
+  "gloss": "examination",
+  "characters": 2
+ },
+ {
+  "kanji": "図書館",
+  "romaji": "toshokan",
+  "gloss": "library",
+  "characters": 3
+ },
+ {
+  "kanji": "病院",
+  "romaji": "byouin",
+  "gloss": "hospital",
+  "characters": 2
+ },
+ {
+  "kanji": "音楽",
+  "romaji": "ongaku",
+  "gloss": "music",
+  "characters": 2
+ },
+ {
+  "kanji": "先生",
+  "romaji": "sensei",
+  "gloss": "teacher",
+  "characters": 2
+ },
+ {
+  "kanji": "世界",
+  "romaji": "sekai",
+  "gloss": "world",
+  "characters": 2
+ },
+ {
+  "kanji": "科学",
+  "romaji": "kagaku",
+  "gloss": "science",
+  "characters": 2
+ },
+ {
+  "kanji": "情報",
+  "romaji": "jouhou",
+  "gloss": "information",
+  "characters": 2
+ },
+ {
+  "kanji": "言語",
+  "romaji": "gengo",
+  "gloss": "language",
+  "characters": 2
+ },
+ {
+  "kanji": "研究",
+  "romaji": "kenkyuu",
+  "gloss": "research",
+  "characters": 2
+ },
+ {
+  "kanji": "社会",
+  "romaji": "shakai",
+  "gloss": "society",
+  "characters": 2
+ }
+]

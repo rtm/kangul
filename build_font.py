@@ -1,0 +1,172 @@
+"""Build the New Kana font from the stroke definitions in src/glyphs.py.
+
+Outputs:
+  dist/NewKana.ttf         the font (Private Use Area, see below)
+  dist/newkana-font.css    the font as a data URI, so file:// pages can load it
+  dist/newkana.js          the syllable table for the browser (window.NEWKANA_TABLE)
+  data/syllables.json      the same table, for people and other tools
+
+Code points: loose marks U+E000-E04x, syllables U+E100 + 64 * initial + rime
+(see src/model.py). Unicode assigns nothing for this script.
+"""
+
+import base64
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from fontTools.fontBuilder import FontBuilder          # noqa: E402
+from fontTools.pens.ttGlyphPen import TTGlyphPen       # noqa: E402
+from shapely.geometry import LineString, Point         # noqa: E402
+from shapely.geometry.polygon import orient            # noqa: E402
+from shapely.ops import unary_union                    # noqa: E402
+
+import glyphs as G                                     # noqa: E402
+import model as M                                      # noqa: E402
+
+UPM = 1000
+K = 3.4              # font units per page pixel
+STEM_X = 370         # x of the stem
+TOP_Y = 770          # y of the top of the stem
+STROKE = 34          # pen width
+ADVANCE = 1000       # .notdef; letters get their own width, see advance()
+MIN_ADVANCE = 560
+SIDE = 50            # space to the right of the ink
+
+
+def place(lines):
+    return [[(STEM_X + K * x, TOP_Y - K * y) for x, y in line] for line in lines]
+
+
+def outline(polylines):
+    shapes = [LineString(p).buffer(STROKE / 2, resolution=8) if len(p) > 1 else Point(p[0]).buffer(STROKE * 0.7)
+              for p in polylines]
+    return unary_union(shapes)
+
+
+def ttglyph(geom):
+    pen = TTGlyphPen(None)
+    polys = [] if geom is None else (list(geom.geoms) if geom.geom_type == "MultiPolygon" else [geom])
+    for poly in polys:
+        poly = orient(poly, sign=-1.0)  # TrueType wants clockwise outer contours
+        for ring in [poly.exterior, *poly.interiors]:
+            pts = [(round(x), round(y)) for x, y in ring.coords[:-1]]
+            pen.moveTo(pts[0])
+            for pt in pts[1:]:
+                pen.lineTo(pt)
+            pen.closePath()
+    return pen.glyph()
+
+
+def advance(geom):
+    """Proportional width: the ink plus a little air, so narrow marks do not float in a full em."""
+    return max(MIN_ADVANCE, round(geom.bounds[2]) + SIDE)
+
+
+def syllable_geometry(initial, rime):
+    return outline(place(G.syllable_lines(initial, rime)))
+
+
+# --- loose marks ---------------------------------------------------------------------
+
+def loose_marks():
+    """(name, code point, lines) for the marks on their own, as in the paper's figures."""
+    out = []
+    base = 0xE000
+    for i, ini in enumerate(M.INITIALS):
+        if ini == "w":
+            lines = G.syllable_lines("w", M.Rime("a", "A"))
+        else:
+            b = M.NIGORI.get(ini, ini)
+            lines = [[(0, G.INITIAL_STEM_TOP.get(b, 0)), (0, G.STEM_END)], *G.INITIAL_MARKS[b]]
+            if ini in M.NIGORI:
+                lines += G.NIGORI_DOTS
+        out.append((f"initial-{ini or 'a'}", base + i, lines))
+    vowels = ["A", "I", "U", "E", "O", "UU", "EI", "OU"]
+    for i, v in enumerate(vowels):
+        d = G.VOWEL_MARKS[v]()
+        out.append((f"vowel-{v.lower()}", 0xE010 + i, [[(0, 0), (0, d["stem_end"])], *d["lines"]]))
+    for i, v in enumerate(["A_y", "U_y", "O_y", "UU_y", "OU_y"]):
+        d = G.VOWEL_MARKS[v]()
+        out.append((f"vowel-{v.lower()}", 0xE020 + i, [[(0, 0), (0, d["stem_end"])], *d["lines"]]))
+    for i, f in enumerate(["i", "ku", "ki", "tsu", "chi"]):
+        out.append((f"final-{f}", 0xE030 + i, G.FINAL_MARKS[f]()))
+    out.append(("n-hook", 0xE040, [[(-23, 0), (-23, 25), (0, 25)], [(0, 0), (0, 25)]]))
+    out.append(("nigori", 0xE041, G.NIGORI_DOTS))
+    return out
+
+
+def build():
+    syl = M.syllables()
+    glyphs = {".notdef": (None, ADVANCE), "space": (None, 400)}
+    cmap = {0x20: "space"}
+    boxes = []
+    for s in syl:
+        ini, rime = s["initial"], next(r for r in M.RIMES if r.key == s["rime"])
+        name = f"uni{s['cp']:04X}"
+        geom = syllable_geometry(ini, rime)
+        glyphs[name] = (geom, advance(geom))
+        cmap[s["cp"]] = name
+        boxes.append((geom.bounds, s["romaji"]))
+    for label, cp, lines in loose_marks():
+        name = f"uni{cp:04X}"
+        geom = outline(place(lines))
+        glyphs[name] = (geom, advance(geom))
+        cmap[cp] = name
+        boxes.append((glyphs[name][0].bounds, label))
+
+    xmin = min(b[0][0] for b in boxes)
+    xmax = max(b[0][2] for b in boxes)
+    ymin = min(b[0][1] for b in boxes)
+    ymax = max(b[0][3] for b in boxes)
+    wide = [b[1] for b in boxes if b[0][2] > ADVANCE or b[0][0] < 0]
+    print(f"bounds x {xmin:.0f}..{xmax:.0f}, y {ymin:.0f}..{ymax:.0f}; outside the em: {wide[:8]}")
+
+    order = list(glyphs)
+    fb = FontBuilder(UPM, isTTF=True)
+    fb.setupGlyphOrder(order)
+    fb.setupCharacterMap(cmap)
+    built = {name: ttglyph(geom) for name, (geom, _) in glyphs.items()}
+    fb.setupGlyf(built)
+    glyf = fb.font["glyf"]
+    fb.setupHorizontalMetrics({name: (adv, getattr(glyf[name], "xMin", 0)) for name, (_, adv) in glyphs.items()})
+    fb.setupHorizontalHeader(ascent=950, descent=-100)
+    fb.setupNameTable({"familyName": "New Kana", "styleName": "Regular",
+                       "fullName": "New Kana Regular", "psName": "NewKana-Regular",
+                       "uniqueFontIdentifier": "NewKana-Regular-0.1",
+                       "version": "Version 0.1",
+                       "copyright": "Script proposed by Robert T. Myers, 1980s; font 2026"})
+    fb.setupOS2(sTypoAscender=950, sTypoDescender=-100, usWinAscent=950, usWinDescent=100,
+                ulCodePageRange1=1)
+    fb.setupPost()
+
+    dist = ROOT / "dist"
+    dist.mkdir(exist_ok=True)
+    ttf = dist / "NewKana.ttf"
+    fb.save(str(ttf))
+    data = base64.b64encode(ttf.read_bytes()).decode("ascii")
+    (dist / "newkana-font.css").write_text(
+        "@font-face { font-family: 'New Kana'; "
+        f"src: url(data:font/ttf;base64,{data}) format('truetype'); }}\n", encoding="utf-8", newline="\n")
+
+    table = {"syllables": [{"romaji": s["romaji"], "aliases": s["aliases"], "initial": s["initial"],
+                            "rime": s["rime"], "cp": f"{s['cp']:04X}"} for s in syl],
+             "marks": {label: f"{cp:04X}" for label, cp, _ in loose_marks()}}
+    (ROOT / "data").mkdir(exist_ok=True)
+    (ROOT / "data" / "syllables.json").write_text(json.dumps(table, ensure_ascii=False, indent=1) + "\n",
+                                                  encoding="utf-8", newline="\n")
+    examples = json.loads((ROOT / "data" / "examples.json").read_text(encoding="utf-8"))
+    symbols = json.loads((ROOT / "data" / "symbols.json").read_text(encoding="utf-8"))
+    (dist / "newkana.js").write_text(
+        "window.NEWKANA_TABLE = " + json.dumps(table, ensure_ascii=False) + ";\n"
+        "window.NEWKANA_EXAMPLES = " + json.dumps(examples, ensure_ascii=False) + ";\n"
+        "window.NEWKANA_SYMBOLS = " + json.dumps(symbols, ensure_ascii=False) + ";\n",
+        encoding="utf-8", newline="\n")
+    print(f"wrote {ttf} ({ttf.stat().st_size} bytes, {len(order)} glyphs)")
+
+
+if __name__ == "__main__":
+    build()

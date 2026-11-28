@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Kana Input</title>
+<link rel="stylesheet" href="../dist/newkana-font.css">
+<link rel="stylesheet" href="../src/newkana.css">
+<script src="../dist/newkana.js"></script>
+<script src="../src/romanize.js"></script>
+<style>
+  :root { --ink: #12353f; --paper: #f6f3ec; --card: #fffdf8; --rule: #ddd5c4; --muted: #6a665c; --accent: #9a3b1e; }
+  body { margin: 0; background: var(--paper); color: #26231d; font: 16px/1.5 Georgia, serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-weight: normal; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  textarea { width: 100%; box-sizing: border-box; height: 84px; font: 18px/1.4 ui-monospace, Consolas, monospace;
+             padding: 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); }
+  #out { color: var(--ink); font-size: 96px; min-height: 180px; max-height: 70vh; margin: 14px 0; padding: 16px;
+         background: var(--card); border: 1px solid var(--rule); border-radius: 6px; overflow: auto; }
+  #out.vertical, #out.vertical-lr { height: 420px; max-height: none; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 8px 0; }
+  button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--ink); }
+  #chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .chip { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 10px; text-align: center; min-width: 64px; }
+  .chip .g { font-family: 'New Kana'; color: var(--ink); font-size: 44px; line-height: 1.1; }
+  .chip .r { font: 13px ui-monospace, Consolas, monospace; }
+  .chip .u { font: 11px ui-monospace, Consolas, monospace; color: var(--muted); }
+  .chip.raw { border-style: dashed; }
+  table { border-collapse: collapse; margin-top: 20px; font-size: 15px; }
+  td, th { border-bottom: 1px solid var(--rule); padding: 4px 14px 4px 0; text-align: left; vertical-align: top; }
+  code { font-family: ui-monospace, Consolas, monospace; }
+  .samples button { margin: 0 6px 6px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>New Kana input</h1>
+  <p class="sub">Type the Sino-Japanese reading in romaji and it is written in New Kana as you go. Copy gives the text itself, Private Use Area characters that show in any place the New Kana font is installed.</p>
+  <textarea id="in" spellcheck="false" autofocus>toukyou daigaku jouhou kagaku</textarea>
+  <div id="out" class="newkana"></div>
+  <div class="bar">
+    <button id="copy">Copy New Kana text</button>
+    <label>Layout
+      <select id="layout">
+        <option value="">Horizontal</option>
+        <option value="vertical">Vertical, columns right to left</option>
+        <option value="vertical-lr">Vertical, columns left to right</option>
+      </select>
+    </label>
+    <label>Size
+      <select id="size">
+        <option value="72">Small</option>
+        <option value="96" selected>Medium</option>
+        <option value="128">Large</option>
+      </select>
+    </label>
+    <span id="copied" class="sub"></span>
+  </div>
+  <div class="samples" id="samples"></div>
+  <div id="chips"></div>
+
+  <table>
+    <tr><th>Type</th><th>For</th></tr>
+    <tr><td><code>ka ki ku ke ko</code>, <code>sa shi su …</code></td><td>the syllable, spelled Hepburn (<code>shi chi tsu fu ji</code>) or kunrei (<code>si ti tu hu zi</code>); <code>kya kyu kyo</code>, <code>sha shu sho</code>, <code>ja ju jo</code> and the like take one character</td></tr>
+    <tr><td><code>kou</code> <code>koo</code> <code>kō</code></td><td>the long vowels ou and uu (<code>uu</code> or <code>ū</code>), and <code>ei</code>, each one character</td></tr>
+    <tr><td><code>kan</code> <code>shin</code></td><td>syllables ending in n; <code>n</code> before a vowel starts the next syllable (<code>shina</code> is shi na)</td></tr>
+    <tr><td><code>kaku</code> <code>shiki</code> <code>shitsu</code> <code>hachi</code></td><td>syllables ending in ku, ki, tsu or chi are one character</td></tr>
+    <tr><td><code>ki'chi</code> or <code>ki-chi</code></td><td>an apostrophe or hyphen splits a run that would otherwise be read as one character: <code>kichi</code> is one, <code>ki'chi</code> is two</td></tr>
+    <tr><td>anything else</td><td>passes through unchanged. The paper does not define p sounds, doubled consonants or foreign sounds</td></tr>
+  </table>
+</main>
+<script>
+  const input = document.getElementById("in");
+  const out = document.getElementById("out");
+  const chips = document.getElementById("chips");
+  let text = "";
+
+  const render = () => {
+    const pieces = NewKana.explain(input.value);
+    text = NewKana.toNewKana(input.value);
+    out.textContent = text;
+    chips.replaceChildren(...pieces.filter((p) => !(p.literal && /\s|['-]/.test(p.text))).map((p) => {
+      const chip = document.createElement("div");
+      chip.className = p.entry ? "chip" : "chip raw";
+      const g = Object.assign(document.createElement("div"), { className: "g", textContent: p.entry ? p.entry.char : "" });
+      const r = Object.assign(document.createElement("div"), { className: "r", textContent: p.text });
+      const u = Object.assign(document.createElement("div"), {
+        className: "u", textContent: p.entry ? "U+" + p.entry.char.codePointAt(0).toString(16).toUpperCase() : "as typed" });
+      chip.append(g, r, u);
+      return chip;
+    }));
+  };
+
+  const layout = document.getElementById("layout");
+  const size = document.getElementById("size");
+  const draw = () => {
+    out.className = ("newkana " + layout.value).trim();
+    out.style.fontSize = size.value + "px";
+  };
+
+  input.addEventListener("input", render);
+  layout.addEventListener("change", draw);
+  size.addEventListener("change", draw);
+  document.getElementById("copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      document.getElementById("copied").textContent = "Copied.";
+    } catch {
+      document.getElementById("copied").textContent = "Copy was blocked here; select the text above instead.";
+    }
+  });
+
+  const samples = document.getElementById("samples");
+  for (const e of NEWKANA_EXAMPLES) {
+    const b = Object.assign(document.createElement("button"), { className: "ghost", textContent: `${e.kanji} ${e.romaji}`, title: e.gloss });
+    b.addEventListener("click", () => { input.value = e.romaji; render(); input.focus(); });
+    samples.append(b);
+  }
+
+  draw();
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "source": {
+    "title": "A New Kana: A Modest Proposal Based on Statistical Analysis of Chinese Loanword Pronunciations",
+    "author": "Robert T. Myers",
+    "affiliation": "Department of Information Science, Faculty of Science, University of Tokyo",
+    "date": "1987 or later (cites Nikkan Kogyo Shimbun, February 17, 1987)",
+    "pages": 16,
+    "read_from": "A New Kana.pdf, the bob.myers.name copy (cleaner bilevel scans) for the glyphs, the Tokyo University copy's text layer for the prose",
+    "note": "The symbol set is defined on pp. 10-12 (Figs. 2-9) and shown in use on pp. 14-16 (Tables 1-3). The paper calls it 'one possible interpretation' of the statistical constraints, not a final design."
+  },
+  "structure": "One tall character per Sino-Japanese syllable, written top to bottom: [n hook] initial, vowel mark continuing down the same stem, [final mark placed after the vowel].",
+  "initials": [
+    {"id": "a",  "sound": "(none)", "figure": "Fig. 2", "shape": "stem with a small loop at its top, like a rho", "pua": "E000"},
+    {"id": "k",  "sound": "k",      "figure": "Fig. 2", "shape": "bare vertical stem (simplest, for the most frequent initial)", "pua": "E001"},
+    {"id": "s",  "sound": "s",      "figure": "Fig. 2", "shape": "stem with a bar sloping down to the left from its top", "pua": "E002"},
+    {"id": "t",  "sound": "t",      "figure": "Fig. 2", "shape": "stem with a short horizontal bar to the right near the top (recalls katakana to)", "pua": "E003"},
+    {"id": "n",  "sound": "n",      "figure": "Fig. 2", "shape": "stem with a short left vertical joined to the stem top by a diagonal", "pua": "E004"},
+    {"id": "h",  "sound": "h",      "figure": "Fig. 2", "shape": "two parallel vertical stems", "pua": "E005"},
+    {"id": "m",  "sound": "m",      "figure": "Fig. 2", "shape": "stem crossed by two short horizontal bars (recalls hiragana ma)", "pua": "E006"},
+    {"id": "r",  "sound": "r",      "figure": "Fig. 2", "shape": "stem under a top bar, with a diagonal from the bar's right end back to the stem", "pua": "E007"},
+    {"id": "y",  "sound": "y",      "figure": "Fig. 2", "shape": "an arc crossing the stem, rising from lower left over the top to the right", "pua": "E008"},
+    {"id": "w",  "sound": "w (wa)", "figure": "Fig. 2", "shape": "loop around the stem's lower end with a long tail sweeping up to the right; it carries its own vowel, so only wa and wan exist", "pua": "E009"},
+    {"id": "g",  "sound": "g",      "figure": "Fig. 3", "shape": "k plus the two nigori ticks at the stem's upper right", "pua": "E00A"},
+    {"id": "z",  "sound": "z",      "figure": "Fig. 3", "shape": "s plus the two nigori ticks", "pua": "E00B"},
+    {"id": "d",  "sound": "d",      "figure": "Fig. 3", "shape": "t plus the two nigori ticks", "pua": "E00C"},
+    {"id": "b",  "sound": "b",      "figure": "Fig. 3", "shape": "h plus the two nigori ticks", "pua": "E00D"}
+  ],
+  "vowels": [
+    {"id": "a",  "sound": "a",  "figure": "Fig. 4", "shape": "stem through an ellipse, with an S-shaped flick crossing the ellipse's right side", "standard_for": "a with no final", "pua": "E010"},
+    {"id": "i",  "sound": "i",  "figure": "Fig. 4", "shape": "stem curling into a three-quarter bowl opening to the upper right", "standard_for": "i with no final", "pua": "E011"},
+    {"id": "u",  "sound": "u",  "figure": "Fig. 6", "shape": "the uu mark with its bar turned down into a vertical stroke (the final sound remover)", "pua": "E012"},
+    {"id": "e",  "sound": "e",  "figure": "Fig. 6", "shape": "the ei mark with a vertical stroke dropped from its right tip", "pua": "E013"},
+    {"id": "o",  "sound": "o",  "figure": "Fig. 6", "shape": "the ou mark with a vertical stroke dropped from its diagonal's tip", "pua": "E014"},
+    {"id": "uu", "sound": "uu", "figure": "Fig. 4", "shape": "stem with a small oval at its lower left and a bar to the right at the oval's top", "standard_for": "u followed by the lengthening u", "pua": "E015"},
+    {"id": "ei", "sound": "ei", "figure": "Fig. 4", "shape": "stem with a shallow V branching from it and rising to the right", "standard_for": "e followed by i (the most common e)", "pua": "E016"},
+    {"id": "ou", "sound": "ou", "figure": "Fig. 4", "shape": "stem ending in a rising diagonal to the right", "standard_for": "o followed by the lengthening u (the most common syllable class)", "pua": "E017"}
+  ],
+  "palatal_vowels": [
+    {"id": "ya",  "sound": "ya",  "figure": "Fig. 7", "shape": "a mark plus a bar with a small loop hanging under it", "pua": "E020"},
+    {"id": "yu",  "sound": "yu",  "figure": "Fig. 7", "shape": "u with a small loop at the bottom right", "pua": "E021"},
+    {"id": "yo",  "sound": "yo",  "figure": "Fig. 7", "shape": "o with a small loop at the bottom right", "pua": "E022"},
+    {"id": "yuu", "sound": "yuu", "figure": "Fig. 7", "shape": "uu with a small loop hanging under its bar", "pua": "E023"},
+    {"id": "you", "sound": "you", "figure": "Fig. 7", "shape": "ou with a small loop at the end of its diagonal", "pua": "E024"}
+  ],
+  "finals": [
+    {"id": "i",   "sound": "i",   "figure": "Fig. 9", "shape": "short bar leading into a bowl, like a 'c'", "pua": "E030"},
+    {"id": "ku",  "sound": "ku",  "figure": "Fig. 9", "shape": "short bar leading into a V", "pua": "E031"},
+    {"id": "ki",  "sound": "ki",  "figure": "Fig. 9", "shape": "an inverted V standing on a baseline", "pua": "E032"},
+    {"id": "tsu", "sound": "tsu", "figure": "Fig. 9", "shape": "bar leading into a backwards 3", "pua": "E033"},
+    {"id": "chi", "sound": "chi", "figure": "Fig. 9", "shape": "bar leading into a reversed S (extremely rare, as in hachi)", "pua": "E034"}
+  ],
+  "n_hook": {"sound": "n (final)", "figure": "Fig. 8", "shape": "a small cup on top of the initial's stem, with the stem's own top as its right arm", "pua": "E040", "note": "Replaces any other final. With uu, ei, ou it also removes the lengthening, so un, en, on use the uu, ei, ou marks."},
+  "nigori": {"figure": "Fig. 3", "shape": "two short diagonal ticks at the upper right of the stem, as in kana", "pua": "E041", "applies_to": ["k", "s", "t", "h"]},
+  "rules": [
+    "Initial first, then the vowel mark leading straight down from the initial's stem; final marks come after the vowel; the n hook goes on top (p. 11).",
+    "Each initial ends in a vertical downstroke which runs directly into the vowel mark's downstroke (p. 11).",
+    "uu, ei, ou are the standard (elongated) forms; u, e, o alone are the same marks plus a vertical 'final sound remover' (p. 12, Fig. 6).",
+    "Small ya/yu/yo is a loop added to the vowel mark; with the remover forms the loop goes at the bottom (p. 12, Fig. 7).",
+    "Terminal n is the hook on top. It acts as a final sound remover when used with uu, ei or ou (p. 12, Fig. 8).",
+    "No sound beginning with y ends in n (p. 12).",
+    "The remaining finals are i, ku, ki, tsu, chi (Fig. 9). ei already contains its final i.",
+    "Foreign loanwords stay in katakana, particles and native words in hiragana; the new kana is only for Chinese loanwords (p. 3)."
+  ],
+  "tables_in_paper": {
+    "Table 1": "Standard Combinations, p. 14: 44 characters (rows A K S T N H M Y R W by vowels a i u e o; the column headings E and U are in the wrong order, see open-questions.md)",
+    "Table 2": "Diphthong Combinations, p. 15: 40 characters (columns ai, uu, ui, ei, ou)",
+    "Table 3": "Combinations with Terminal n, p. 16: 41 characters",
+    "total": 125
+  }
+}

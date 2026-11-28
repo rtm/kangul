@@ -1,0 +1,8 @@
+{
+  "name": "new-kana",
+  "private": true,
+  "description": "Font and input page for New Kana, a third kana for Chinese loanwords",
+  "scripts": {
+    "test": "node --test"
+  }
+}

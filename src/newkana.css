@@ -1,0 +1,10 @@
+/* Layout classes for text set in the New Kana font.
+   The font is drawn for vertical writing, one tall character per cell, as the paper
+   describes: top to bottom, with columns running right to left like tategaki. */
+.newkana { font-family: 'New Kana', sans-serif; line-height: 1.1; }
+
+/* Columns top to bottom, running right to left (ordinary Japanese tategaki). */
+.newkana.vertical { writing-mode: vertical-rl; text-orientation: upright; }
+
+/* Columns top to bottom, running left to right (the paper's "left to right" stroke habit). */
+.newkana.vertical-lr { writing-mode: vertical-lr; text-orientation: upright; }
