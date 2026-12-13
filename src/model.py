@@ -14,11 +14,19 @@ in romaji. The marks themselves are drawn in glyphs.py.
 
 from dataclasses import dataclass
 
-# Initial consonants, in the order of the paper's Fig. 2, then the nigori forms of Fig. 3.
-INITIALS = ["", "k", "s", "t", "n", "h", "m", "r", "y", "w", "g", "z", "d", "b"]
+# Initial consonants, in the order of the paper's Fig. 2, then the nigori forms of Fig. 3, then the
+# p sounds (an extension: the paper defines no handakuten). New initials go at the end so that the
+# code points of everything earlier never change.
+INITIALS = ["", "k", "s", "t", "n", "h", "m", "r", "y", "w", "g", "z", "d", "b", "p"]
 NIGORI = {"g": "k", "z": "s", "d": "t", "b": "h"}     # voiced form -> its plain base mark
-PALATALIZABLE = set("k s t n h m r g z b".split())     # the small ya/yu/yo can follow these
+SEMIVOICED = {"p": "h"}                                 # extension
+BASE_MARK = {**NIGORI, **SEMIVOICED}                    # modified initial -> the plain mark it is drawn on
+DIACRITIC = {**{i: "nigori" for i in NIGORI}, **{i: "handakuten" for i in SEMIVOICED}}
+PALATALIZABLE = set("k s t n h m r g z b p".split())   # the small ya/yu/yo can follow these
 FINALS = ["ku", "ki", "tsu", "chi"]                     # consonant finals (paper's Fig. 9, less the plain i)
+DOUBLED = "q"                                           # extension: the final of a doubled consonant (small tsu)
+SMALL_TSU = ["xtsu", "xtu", "ltsu", "ltu"]              # how IME romaji types a small tsu
+DOUBLING = "kstpgzdbhfjmrw"                             # consonants that, typed twice, double (gakkou, ippon)
 VOWELS = ["a", "i", "u", "e", "o"]
 
 
@@ -59,6 +67,12 @@ def _rimes():
     # Small ya/yu/yo with terminal n (jun, shun). The paper rules out n after the *initial* y and
     # does not mention this case; the n hook turns the yu mark into yuu, as it does for plain u.
     rimes.append(Rime("yun", "UU", palatal=True, n=True))
+    # Extension: the doubled-consonant final (gakkou, ippon), a final like any other, so it takes the plain
+    # vowel marks. Appended last so that the paper's rimes keep their code points.
+    for v in VOWELS:
+        rimes.append(Rime(v + DOUBLED, v.upper(), final=DOUBLED))
+    for v in "auo":
+        rimes.append(Rime("y" + v + DOUBLED, v.upper(), palatal=True, final=DOUBLED))
     return rimes
 
 
@@ -73,12 +87,26 @@ COMPONENT_BASE = 0xE000    # loose marks, for reference and teaching
 def legal(initial, rime):
     """Which initial+rime pairs exist, following the rows of the paper's tables."""
     if initial == "w":
-        return rime.key in ("a", "an")                       # Table 1 and 3 show only wa and wan
+        return rime.key in ("a", "an", "ai", "aku")          # the paper shows wa and wan; wai and waku are an extension
     if initial == "y":
         return rime.key in ("a", "u", "o", "uu", "ou", "ui", "aku", "oku")
     if rime.palatal:
         return initial in PALATALIZABLE
     return True
+
+
+PAPER_COLUMNS = {"a", "i", "u", "e", "o", "ai", "uu", "ui", "ei", "ou", "an", "in", "un", "en", "on"}
+PAPER_ROWS = ["", "k", "s", "t", "n", "h", "m", "r", "y", "w"]
+
+
+def source(initial, rime):
+    """Where a syllable comes from: "paper" (drawn in Tables 1-3), "rules" (follows from the paper's
+    rules but is not drawn there) or "extension" (needs something the paper does not define)."""
+    if initial == "p" or rime.final == DOUBLED or (initial == "w" and rime.key in ("ai", "aku")):
+        return "extension"
+    drawn = (initial in PAPER_ROWS and rime.key in PAPER_COLUMNS and legal(initial, rime)
+             and not (initial in ("n", "h", "m") and rime.key == "ui"))     # Table 2 leaves these three blank
+    return "paper" if drawn else "rules"
 
 
 # --- romaji spelling ----------------------------------------------------------------
@@ -119,6 +147,10 @@ def spellings(initial, rime):
     for src, extra in (("ou", ["oo", "ō", "ô"]), ("uu", ["ū", "û"])):
         if canon.endswith(src):
             aliases += [canon[:-2] + e for e in extra]
+    # The doubled-consonant final is also typed as a small tsu (gaxtsu, as in IME romaji); doubling the
+    # next consonant (gakkou) is handled by the romanizer, which can look ahead.
+    if k.endswith(DOUBLED):
+        aliases += [stem[:-1] + small for stem in (canon, *aliases) for small in SMALL_TSU]
     return canon, aliases
 
 
@@ -135,7 +167,7 @@ def syllables():
                 continue
             canon, aliases = spellings(ini, rime)
             out.append({"initial": ini, "rime": rime.key, "romaji": canon, "aliases": aliases,
-                        "cp": codepoint(ini, rime)})
+                        "cp": codepoint(ini, rime), "source": source(ini, rime)})
     return out
 
 

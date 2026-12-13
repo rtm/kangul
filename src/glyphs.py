@@ -61,6 +61,10 @@ INITIAL_MARKS = {
 }
 INITIAL_STEM_TOP = {"": 20}      # A's stem starts where the loop closes on it
 NIGORI_DOTS = [[(11, -3), (21, 11)], [(23, -3), (33, 11)]]
+# Extension, not in the paper: the p sounds take a small circle in the nigori position, as hiragana and
+# katakana do (handakuten).
+HANDAKUTEN = [arc(27, 6, 10, 10, 0, 360, 24)]
+DIACRITIC_MARKS = {"nigori": NIGORI_DOTS, "handakuten": HANDAKUTEN}
 
 
 def n_hook(initial):
@@ -88,7 +92,8 @@ def _uu(bar_len=40):
 
 def _u():
     circle = arc(-20, 115, 20, 30, 0, 360, 36)
-    return {"stem_end": STEM_END, "lines": [circle, [(0, 85), (40, 85), (40, STEM_END)]], "right": 40}
+    return {"stem_end": STEM_END, "lines": [circle, [(0, 85), (40, 85), (40, STEM_END)]], "right": 40,
+            "bottom_attach": 40}
 
 
 def _ei():
@@ -98,6 +103,7 @@ def _ei():
 def _e():
     d = _ei()
     d["lines"].append([(95, 80), (95, STEM_END)])
+    d.update(top_attach=95, bottom_attach=95)
     return d
 
 
@@ -106,7 +112,8 @@ def _ou():
 
 
 def _o():
-    return {"stem_end": STEM_END, "lines": [[(0, STEM_END - 5), (70, 95), (70, STEM_END + 5)]], "right": 70}
+    return {"stem_end": STEM_END, "lines": [[(0, STEM_END - 5), (70, 95), (70, STEM_END + 5)]], "right": 70,
+            "top_attach": 70, "bottom_attach": 70}
 
 
 def _loop(cx, cy, r=13):
@@ -153,60 +160,97 @@ VOWEL_MARKS = {
 }
 
 
-# --- final sounds (Fig. 9), drawn at 0.62 of the figure's size; anchor = left end of the bar ---
+# --- final sounds (Fig. 9) ---------------------------------------------------------------
+#
+# Each mark is the centerline of the scan's Fig. 9, found by scripts/trace_fig9.py and trimmed by
+# hand where the thinning left spurs. Coordinates are scan pixels, y down, with the origin at the
+# far end of the dotted lead-in: the left end of the solid bar (i, tsu, ku, chi), or the foot of the
+# rising stroke (ki). The lead-in itself is not drawn. It says where the stroke joins the vowel mark,
+# so a final starts level with the top of the vowel mark (y = FINAL_TOP_Y), or, for ki, with its
+# bottom (y = STEM_END), and a bar runs from the vowel mark to wherever the final's own shape begins.
+# SX and SY take the figure's size to the size the same marks have beside a vowel in Table 2's
+# ai and ui cells (measured on the 300 dpi page: the paper draws them wider than Fig. 9 does).
 
-def _fin_i():
-    return [[(0, 0), (22, 0)], spline([(22, 0), (11, 14), (9, 32), (19, 46), (37, 51), (53, 42), (58, 30)])]
+FINAL_SX, FINAL_SY = 0.85, 0.66
+FINAL_TOP_Y = 85
+FINAL_GAP = 8
+
+FIG9 = {
+    # lines, join = x (scan px) where the lead-in bar ends and the mark's own shape begins, from = "top" | "bottom"
+    "i": {"lines": [[(0, 0), (94, 0)],
+                    [(67, 6), (52, 18), (43, 34), (43, 56), (53, 74), (61, 81), (75, 86), (87, 91), (103, 91), (123, 84), (128, 80)]],
+          "join": 58, "from": "top"},
+    "tsu": {"lines": [[(0, 0), (89, 0)],
+                      [(56, 2), (49, 12), (46, 20), (46, 32), (53, 41), (60, 49), (58, 53), (46, 64), (45, 82), (53, 90), (65, 97), (86, 97), (103, 87)],
+                      [(60, 49), (83, 48)]],
+            "join": 56, "from": "top"},
+    "ku": {"lines": [[(0, 0), (22, 1), (47, 25), (59, 45), (63, 56), (64, 71), (70, 76), (70, 93)],
+                     [(70, 76), (76, 71), (77, 57), (82, 44), (92, 27), (99, 20), (110, 14), (126, 14)]],
+           "join": 22, "from": "top"},
+    "ki": {"lines": [[(0, 0), (16, -5), (38, -27), (49, -41), (50, -62)],
+                     [(49, -41), (53, -38), (58, -34), (61, -27), (79, -9), (92, -3), (123, -4)]],
+           "join": 0, "from": "bottom"},
+    "chi": {"lines": [[(0, 0), (44, 0), (45, 40), (42, 42), (23, 42), (14, 45), (5, 53), (2, 70), (3, 85), (10, 95), (19, 99), (40, 101), (55, 99), (70, 94), (87, 83)]],
+            "join": 44, "from": "top"},
+    # Extension, not in the paper: a doubled consonant (small tsu in kana). A bar with a short stroke hanging
+    # from its middle, unlike any of the five above.
+    "q": {"lines": [[(0, 0), (60, 0)], [(34, 0), (34, 56)]], "join": 34, "from": "top"},
+}
 
 
-def _fin_tsu():
-    return [[(0, 0), (46, 0)],
-            spline([(46, 3), (32, 5), (26, 14), (34, 24), (44, 26)]),
-            spline([(44, 26), (30, 28), (24, 38), (32, 48), (48, 50)])]
+def _scaled(lines):
+    return [[(x * FINAL_SX, y * FINAL_SY) for x, y in line] for line in lines]
 
 
-def _fin_ku():
-    return [[(0, 0), (16, 0)], spline([(16, 0), (28, 26), (38, 52)]), spline([(38, 52), (50, 26), (66, 2)])]
+def final_mark(name):
+    """A final's strokes on their own, origin at the lead-in's far end, in page pixels (for the loose marks)."""
+    lines = _scaled(FIG9[name]["lines"])
+    rise = -min(y for line in lines for _, y in line)     # ki rises above its lead-in; bring it down to y >= 0
+    return [[(x, y + max(rise, 0)) for x, y in line] for line in lines]
 
 
-def _fin_ki():
-    return [[(0, 52), (70, 52)], [(38, 6), (38, 28)], [(38, 28), (18, 52)], [(38, 28), (60, 52)]]
-
-
-def _fin_chi():
-    return [[(0, 0), (26, 0)], spline([(26, 0), (26, 22), (44, 24), (52, 36), (44, 48), (26, 52), (16, 50)])]
-
-
-FINAL_MARKS = {"i": _fin_i, "tsu": _fin_tsu, "ku": _fin_ku, "ki": _fin_ki, "chi": _fin_chi}
-FINAL_BAR_Y = {"i": 80, "tsu": 80, "ku": 80, "chi": 80, "ki": 83}   # y of the anchor
-FINAL_GAP = 10
-
-
-def _shift(lines, dx, dy):
-    return [[(x + dx, y + dy) for x, y in line] for line in lines]
+def final_after(name, vowel):
+    """A final placed after a vowel mark (the dict a vowel function returns): its strokes, joined to the vowel mark."""
+    spec = FIG9[name]
+    top = spec["from"] == "top"
+    y = FINAL_TOP_Y if top else STEM_END
+    attach = vowel["top_attach"] if top else vowel["bottom_attach"]
+    # the mark's own shape (from its join on) must clear the vowel mark
+    start = max(vowel["right"] + FINAL_GAP - spec["join"] * FINAL_SX, 0)
+    lines = [[(x + start, yy + y) for x, yy in line] for line in _scaled(spec["lines"])]
+    if top:
+        # the mark's bar is the lead-in: it begins where it meets the vowel mark, not at the figure's left end
+        (x0, y0), *rest = lines[0]
+        lines[0] = [(max(x0, attach), y0), *rest]
+    elif start > attach:
+        lines.append([(attach, y), (start, y)])
+    return lines
 
 
 def syllable_lines(initial, rime):
     """All strokes of one syllable in page pixels."""
-    from model import NIGORI
-    base = NIGORI.get(initial, initial)
+    from model import BASE_MARK, DIACRITIC
+    base = BASE_MARK.get(initial, initial)
     if initial == "w":
+        # W is a whole syllable: its loop and tail stand in for the vowel.
         lines = [[(0, 0), (0, STEM_END)], *INITIAL_MARKS["w"]]
-        if rime.n:
-            lines += n_hook("w")
-        return lines
-    v = VOWEL_MARKS[rime.vowel + ("_y" if rime.palatal else "")]()
-    stem_top = INITIAL_STEM_TOP.get(base, 0)
-    # With the n hook the stem itself runs up to the hook's top, unless the hook sits on another stroke.
-    top = N_ANCHOR[base][1] - 25 if rime.n and N_ANCHOR[base][0] == 0 else stem_top
-    lines = [[(0, top), (0, v["stem_end"])]]
-    lines += INITIAL_MARKS[base]
-    lines += v["lines"]
-    if initial in NIGORI:
-        lines += NIGORI_DOTS
+        v = {"right": 118, "top_attach": 0, "bottom_attach": 0}    # clear of the tail's tip at x = 95
+    else:
+        v = VOWEL_MARKS[rime.vowel + ("_y" if rime.palatal else "")]()
+        v.setdefault("top_attach", 0)
+        v.setdefault("bottom_attach", 0)
+        stem_top = INITIAL_STEM_TOP.get(base, 0)
+        # With the n hook the stem itself runs up to the hook's top, unless the hook sits on another stroke.
+        top = N_ANCHOR[base][1] - 25 if rime.n and N_ANCHOR[base][0] == 0 else stem_top
+        vowel_lines = v["lines"]
+        if rime.final and rime.vowel == "A" and not rime.palatal:
+            vowel_lines = vowel_lines[:1]     # Table 2's ai: the final's bar takes the place of the a mark's flick
+        lines = [[(0, top), (0, v["stem_end"])]]
+        lines += INITIAL_MARKS[base]
+        lines += vowel_lines
+        lines += DIACRITIC_MARKS.get(DIACRITIC.get(initial), [])
     if rime.n:
         lines += n_hook(base)
     if rime.final:
-        fy = FINAL_BAR_Y[rime.final]
-        lines += _shift(FINAL_MARKS[rime.final](), v["right"] + FINAL_GAP, fy)
+        lines += final_after(rime.final, v)
     return lines

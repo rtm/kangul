@@ -27,6 +27,7 @@ from shapely.ops import unary_union                    # noqa: E402
 import glyphs as G                                     # noqa: E402
 import model as M                                      # noqa: E402
 
+VERSION = "0.2"
 UPM = 1000
 K = 3.4              # font units per page pixel
 STEM_X = 370         # x of the stem
@@ -80,10 +81,9 @@ def loose_marks():
         if ini == "w":
             lines = G.syllable_lines("w", M.Rime("a", "A"))
         else:
-            b = M.NIGORI.get(ini, ini)
+            b = M.BASE_MARK.get(ini, ini)
             lines = [[(0, G.INITIAL_STEM_TOP.get(b, 0)), (0, G.STEM_END)], *G.INITIAL_MARKS[b]]
-            if ini in M.NIGORI:
-                lines += G.NIGORI_DOTS
+            lines += G.DIACRITIC_MARKS.get(M.DIACRITIC.get(ini), [])
         out.append((f"initial-{ini or 'a'}", base + i, lines))
     vowels = ["A", "I", "U", "E", "O", "UU", "EI", "OU"]
     for i, v in enumerate(vowels):
@@ -92,10 +92,11 @@ def loose_marks():
     for i, v in enumerate(["A_y", "U_y", "O_y", "UU_y", "OU_y"]):
         d = G.VOWEL_MARKS[v]()
         out.append((f"vowel-{v.lower()}", 0xE020 + i, [[(0, 0), (0, d["stem_end"])], *d["lines"]]))
-    for i, f in enumerate(["i", "ku", "ki", "tsu", "chi"]):
-        out.append((f"final-{f}", 0xE030 + i, G.FINAL_MARKS[f]()))
+    for i, f in enumerate(["i", "ku", "ki", "tsu", "chi", "q"]):
+        out.append((f"final-{f}", 0xE030 + i, G.final_mark(f)))
     out.append(("n-hook", 0xE040, [[(-23, 0), (-23, 25), (0, 25)], [(0, 0), (0, 25)]]))
     out.append(("nigori", 0xE041, G.NIGORI_DOTS))
+    out.append(("handakuten", 0xE042, G.HANDAKUTEN))
     return out
 
 
@@ -136,9 +137,12 @@ def build():
     fb.setupHorizontalHeader(ascent=950, descent=-100)
     fb.setupNameTable({"familyName": "New Kana", "styleName": "Regular",
                        "fullName": "New Kana Regular", "psName": "NewKana-Regular",
-                       "uniqueFontIdentifier": "NewKana-Regular-0.1",
-                       "version": "Version 0.1",
-                       "copyright": "Script proposed by Robert T. Myers, 1980s; font 2026"})
+                       "uniqueFontIdentifier": "NewKana-Regular-" + VERSION,
+                       "version": "Version " + VERSION,
+                       "copyright": "Copyright (c) 2026, Robert T. Myers. Script designed by Robert T. Myers.",
+                       "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1. "
+                                             "This license is available with a FAQ at: https://openfontlicense.org",
+                       "licenseInfoURL": "https://openfontlicense.org"})
     fb.setupOS2(sTypoAscender=950, sTypoDescender=-100, usWinAscent=950, usWinDescent=100,
                 ulCodePageRange1=1)
     fb.setupPost()
@@ -153,7 +157,8 @@ def build():
         f"src: url(data:font/ttf;base64,{data}) format('truetype'); }}\n", encoding="utf-8", newline="\n")
 
     table = {"syllables": [{"romaji": s["romaji"], "aliases": s["aliases"], "initial": s["initial"],
-                            "rime": s["rime"], "cp": f"{s['cp']:04X}"} for s in syl],
+                            "rime": s["rime"], "cp": f"{s['cp']:04X}", "source": s["source"]} for s in syl],
+             "doubling": M.DOUBLING,
              "marks": {label: f"{cp:04X}" for label, cp, _ in loose_marks()}}
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "syllables.json").write_text(json.dumps(table, ensure_ascii=False, indent=1) + "\n",

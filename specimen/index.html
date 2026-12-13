@@ -40,6 +40,9 @@
   .ex .r { font: 12px ui-monospace, Consolas, monospace; color: var(--muted); }
   footer { color: var(--muted); font-size: 12.5px; margin-top: 28px; max-width: 900px; }
   code { font-family: ui-monospace, Consolas, monospace; }
+  .chart-t td.rules { outline: 1px dashed #c9b79a; outline-offset: -3px; }
+  .chart-t td.extension { outline: 1px dashed var(--accent); outline-offset: -3px; background: #fbf3ee; }
+  .key { display: inline-block; width: 22px; height: 14px; vertical-align: -2px; margin: 0 4px 0 12px; }
 </style>
 </head>
 <body>
@@ -55,13 +58,14 @@
   <p class="note">The initial's downstroke runs straight into the vowel mark's. A hook on top stands for a final n and also removes the lengthening, so <i>un, en, on</i> use the <i>uu, ei, ou</i> marks. A loop on the vowel mark is small ya, yu, yo.</p></div>
 
   <h2>The characters</h2>
+  <p class="note" style="margin:0 0 8px">The paper draws 125 of these (Tables 1–3). <span class="key" style="outline:1px dashed #c9b79a;outline-offset:-3px"></span>follows from the paper's rules but is not drawn there. <span class="key" style="outline:1px dashed var(--accent);outline-offset:-3px;background:#fbf3ee"></span>an extension: needs a mark the paper does not define (p sounds, the doubled consonant, <i>wai</i>, <i>waku</i>).</p>
   <div id="charts"></div>
 
   <h2>Jukugo</h2>
   <div class="card"><div class="examples" id="examples"></div></div>
 
   <footer>
-    Shapes were traced by eye from the paper's Figs. 2–9 and Tables 1–3 and are faithful in kind and position, not pixel-exact; the final-sound marks of Fig. 9 are the loosest. The paper shows 125 characters; the font fills out the rest of the grid by the paper's own rules, which is more than the language needs. Code points are in the Private Use Area (loose marks U+E000–E04F, syllables from U+E100); Unicode has no assignment for this script. Characters outlined with a dashed border are not drawn in the paper's tables: they follow from its rules.
+    The initials and vowel marks were traced by eye from the paper's Figs. 2–7 and Tables 1–3; the final-sound marks follow the centerlines of the cleaner scan's Fig. 9. All are faithful in kind and position, not pixel-exact. The paper shows 125 characters; the font fills out the rest of the grid by the paper's own rules, which is more than the language needs, and adds a few marks of its own, labeled as extensions. Code points are in the Private Use Area (loose marks U+E000–E04F, syllables from U+E100); Unicode has no assignment for this script. Decisions on everything the paper leaves open are in <code>data/decisions.md</code>.
   </footer>
 </main>
 <script>
@@ -77,6 +81,8 @@
     ["With small ya, yu, yo", S.palatal_vowels, (m) => m.sound],
     ["Final sounds", S.finals, (m) => "…" + m.sound],
     ["Other", [{ ...S.n_hook, id: "n", sound: "final n" }, { ...S.nigori, id: "nigori", sound: "nigori" }], (m) => m.sound],
+    ["Extensions: not in the paper", [...S.extensions.initials, ...S.extensions.finals,
+      { ...S.extensions.handakuten, id: "handakuten", sound: "p (handakuten)" }], (m) => m.sound],
   ];
   for (const [title, list, label] of groups) {
     marks.append(el("h3", "", title));
@@ -96,6 +102,7 @@
   const build = [
     ["ko", "K + o  (u removed)", "ko"], ["kou", "K + ou", "kou"], ["kan", "K + a + n hook", "kan"],
     ["shou", "S + small yo + ou", "shou"], ["gaku", "G (K + nigori) + a + ku", "gaku"], ["shitsu", "S + i + tsu", "shitsu"],
+    ["pon", "P (H + circle) + o + n hook", "pon"], ["gak|kou", "G + a + doubled consonant", "gaq"],
   ];
   for (const [rom, formula, spell] of build) {
     const box = el("div", "step");
@@ -105,24 +112,14 @@
 
   // Charts by group of rimes
   const index = new Map(T.syllables.map((s) => [s.initial + "|" + s.rime, s]));
-  const initials = ["", "k", "s", "t", "n", "h", "m", "r", "y", "w", "g", "z", "d", "b"];
+  const initials = ["", "k", "s", "t", "n", "h", "m", "r", "y", "w", "g", "z", "d", "b", "p"];
   const rimeGroups = [
     ["Vowels", ["a", "i", "u", "e", "o", "uu", "ei", "ou", "ai", "ui"]],
     ["With final n", ["an", "in", "un", "en", "on", "yun"]],
     ["With a final ku, ki, tsu, chi", ["aku", "iku", "uku", "eku", "oku", "aki", "iki", "uki", "eki", "oki", "atsu", "itsu", "utsu", "etsu", "otsu", "achi", "ichi", "uchi", "echi", "ochi"]],
     ["Small ya, yu, yo", ["ya", "yu", "yo", "yuu", "you", "yaku", "yuku", "yoku", "yaki", "yuki", "yoki", "yatsu", "yutsu", "yotsu"]],
+    ["With the doubled-consonant final (extension)", ["aq", "iq", "uq", "eq", "oq", "yaq", "yuq", "yoq"]],
   ];
-  // Cells the paper's tables show, by initial and rime key (Tables 1-3).
-  const inPaper = new Set();
-  const tableRows = { "": 0, k: 0, s: 0, t: 0, n: 0, h: 0, m: 0, r: 0, y: 0, w: 0 };
-  const paperCols = ["a", "i", "u", "e", "o", "ai", "uu", "ui", "ei", "ou", "an", "in", "un", "en", "on"];
-  for (const ini of Object.keys(tableRows)) for (const rk of paperCols) {
-    if (ini === "w" && !["a", "an"].includes(rk)) continue;
-    if (ini === "y" && !["a", "u", "o", "uu", "ui", "ou"].includes(rk)) continue;
-    if (["n", "h", "m"].includes(ini) && rk === "ui") continue;
-    if (ini === "y" && rk.endsWith("n")) continue;
-    inPaper.add(ini + "|" + rk);
-  }
   const charts = document.getElementById("charts");
   for (const [title, keys] of rimeGroups) {
     const wrap = el("div", "card chart");
@@ -143,7 +140,7 @@
         if (s) {
           td.append(el("span", "", ch(s.cp)));
           td.title = s.romaji;
-          if (!inPaper.has(ini + "|" + k)) td.style.outline = "1px dashed #c9b79a", td.style.outlineOffset = "-3px";
+          if (s.source !== "paper") td.className = s.source;
         }
         row.append(td);
       }

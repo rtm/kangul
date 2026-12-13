@@ -19,7 +19,7 @@
     {"id": "m",  "sound": "m",      "figure": "Fig. 2", "shape": "stem crossed by two short horizontal bars (recalls hiragana ma)", "pua": "E006"},
     {"id": "r",  "sound": "r",      "figure": "Fig. 2", "shape": "stem under a top bar, with a diagonal from the bar's right end back to the stem", "pua": "E007"},
     {"id": "y",  "sound": "y",      "figure": "Fig. 2", "shape": "an arc crossing the stem, rising from lower left over the top to the right", "pua": "E008"},
-    {"id": "w",  "sound": "w (wa)", "figure": "Fig. 2", "shape": "loop around the stem's lower end with a long tail sweeping up to the right; it carries its own vowel, so only wa and wan exist", "pua": "E009"},
+    {"id": "w",  "sound": "w (wa)", "figure": "Fig. 2", "shape": "loop around the stem's lower end with a long tail sweeping up to the right; it carries its own vowel, so the paper shows only wa and wan (wai and waku are extensions)", "pua": "E009"},
     {"id": "g",  "sound": "g",      "figure": "Fig. 3", "shape": "k plus the two nigori ticks at the stem's upper right", "pua": "E00A"},
     {"id": "z",  "sound": "z",      "figure": "Fig. 3", "shape": "s plus the two nigori ticks", "pua": "E00B"},
     {"id": "d",  "sound": "d",      "figure": "Fig. 3", "shape": "t plus the two nigori ticks", "pua": "E00C"},
@@ -51,6 +51,17 @@
   ],
   "n_hook": {"sound": "n (final)", "figure": "Fig. 8", "shape": "a small cup on top of the initial's stem, with the stem's own top as its right arm", "pua": "E040", "note": "Replaces any other final. With uu, ei, ou it also removes the lengthening, so un, en, on use the uu, ei, ou marks."},
   "nigori": {"figure": "Fig. 3", "shape": "two short diagonal ticks at the upper right of the stem, as in kana", "pua": "E041", "applies_to": ["k", "s", "t", "h"]},
+  "extensions": {
+    "note": "Not in the paper. Added so that ordinary Sino-Japanese can be written; each is decided in data/decisions.md and is a one-line change to reverse.",
+    "initials": [
+      {"id": "p", "sound": "p", "shape": "h plus a small circle where the nigori ticks go (handakuten)", "pua": "E00E"}
+    ],
+    "finals": [
+      {"id": "q", "sound": "doubled consonant (small tsu)", "shape": "a bar with a short stroke hanging from its middle", "pua": "E035"}
+    ],
+    "handakuten": {"shape": "a small circle at the upper right of the stem, in the nigori position", "pua": "E042", "applies_to": ["h"]},
+    "syllables": "p row (pa, pi, pu, pe, po, pya...); every vowel and small ya/yu/yo plus the doubled-consonant final (gaq, ippon's iq); wai and waku."
+  },
   "rules": [
     "Initial first, then the vowel mark leading straight down from the initial's stem; final marks come after the vowel; the n hook goes on top (p. 11).",
     "Each initial ends in a vertical downstroke which runs directly into the vowel mark's downstroke (p. 11).",
@@ -62,7 +73,7 @@
     "Foreign loanwords stay in katakana, particles and native words in hiragana; the new kana is only for Chinese loanwords (p. 3)."
   ],
   "tables_in_paper": {
-    "Table 1": "Standard Combinations, p. 14: 44 characters (rows A K S T N H M Y R W by vowels a i u e o; the column headings E and U are in the wrong order, see open-questions.md)",
+    "Table 1": "Standard Combinations, p. 14: 44 characters (rows A K S T N H M Y R W by vowels a i u e o; the column headings E and U are in the wrong order, see decisions.md)",
     "Table 2": "Diphthong Combinations, p. 15: 40 characters (columns ai, uu, ui, ei, ou)",
     "Table 3": "Combinations with Terminal n, p. 16: 41 characters",
     "total": 125

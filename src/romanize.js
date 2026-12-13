@@ -8,7 +8,13 @@
     root.NewKana = factory(root.NEWKANA_TABLE);
   }
 })(typeof self !== "undefined" ? self : this, function (table) {
-  // spelling → { char, romaji, vowelInitial }
+  // The doubled-consonant final (an extension; see data/decisions.md) can be typed three ways: "gaq" or
+  // "gaxtsu" like any spelling, or by doubling the consonant that follows, "gak|kou". The last one is a
+  // spelling that is only valid when the next letter is the same consonant, so it carries a `double` test.
+  const DOUBLING = table.doubling;
+  const doubles = (c, next, afterNext) => next === c || (c === "t" && next === "c" && afterNext === "h");
+
+  // spelling → { char, romaji, vowelInitial, endsInN, double? }
   const spellings = new Map();
   let longest = 1;
   for (const s of table.syllables) {
@@ -17,6 +23,14 @@
     for (const sp of [s.romaji, ...s.aliases]) {
       spellings.set(sp, entry);
       longest = Math.max(longest, sp.length);
+    }
+    if (s.rime.endsWith("q")) {
+      for (const sp of [s.romaji, ...s.aliases].filter((x) => x.endsWith("q"))) {
+        for (const c of DOUBLING) {
+          spellings.set(sp.slice(0, -1) + c, { ...entry, double: c });
+          longest = Math.max(longest, sp.length);
+        }
+      }
     }
   }
 
@@ -37,6 +51,7 @@
       for (let len = Math.min(longest, n - i); len >= 1; len--) {
         const entry = spellings.get(s.slice(i, i + len));
         if (!entry) continue;
+        if (entry.double && !doubles(entry.double, s[i + len], s[i + len + 1])) continue;
         const c = SYLLABLE + (entry.vowelInitial && i > 0 ? VOWEL_AFTER_START : 0) +
           (entry.endsInN && s[i + len] === "y" ? N_BEFORE_Y : 0) + cost[i + len];
         if (c < cost[i]) {

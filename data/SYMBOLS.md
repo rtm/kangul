@@ -1,6 +1,6 @@
 # New Kana: the recovered symbol set
 
-Recovered by reading the paper's glyph pages (pp. 10–12 for the definitions, pp. 14–16 for the tables) in the bob.myers.name copy, which is a cleaner bilevel scan than the Tokyo University one. The prose came from the Tokyo University copy, which carries an OCR text layer (the vault note says it does not; it does, though the glyphs themselves are only in the images). The machine-readable form is [symbols.json](symbols.json); the questions I could not settle from the scan are in [open-questions.md](open-questions.md).
+Recovered by reading the paper's glyph pages (pp. 10–12 for the definitions, pp. 14–16 for the tables) in a cleaner bilevel scan of the paper; the prose came from the University of Tokyo copy, which carries an OCR text layer. The machine-readable form is [symbols.json](symbols.json); what the paper leaves open, and the extensions added beyond it, are decided in [decisions.md](decisions.md).
 
 The paper calls its design "nothing more than one possible interpretation" of the statistical constraints (p. 10), so this is a proposal for a family of shapes, not a canon of fixed forms.
 
@@ -28,7 +28,7 @@ Foreign loanwords stay in katakana; particles, endings and native words go to hi
 | M | *m* | two short horizontal bars crossing the stem | U+E006 |
 | R | *r* | top bar with a diagonal back to the stem | U+E007 |
 | Y | *y* | an arc crossing the stem | U+E008 |
-| W | *w* | loop around the stem's lower end with a sweeping tail; carries its own vowel (*wa* only) | U+E009 |
+| W | *w* | loop around the stem's lower end with a sweeping tail; carries its own vowel (*wa*; the paper adds only *wan*) | U+E009 |
 | G Z D B | *g z d b* | K S T H plus the two nigori ticks | U+E00A–E00D |
 
 K and S are the simplest because they are the most frequent initials. T and M borrow a bar from katakana *to* and hiragana *ma*.
@@ -72,6 +72,18 @@ A small loop on the vowel mark. On the *a*, *uu* and *ou* marks it sits at the t
 | n hook | final *n* | U+E040 |
 | nigori | voicing ticks | U+E041 |
 
+Fig. 9 draws each final with a dotted lead-in; in Table 2's *ai* and *ui* the lead-in is the bar that joins the final to the vowel mark, level with the vowel mark's top (for ..KI, its bottom). The marks here are the centerlines of the Fig. 9 scan.
+
+### Extensions (not in the paper)
+
+| Mark | Sound | Shape | PUA |
+|---|---|---|---|
+| P | *p* | H plus a small circle in the nigori position (handakuten) | U+E00E |
+| ..Q | doubled consonant | bar with a short stroke hanging from its middle | U+E035 |
+| handakuten | the circle itself | | U+E042 |
+
+*wai* and *waku* (W plus ..I and ..KU) are also extensions. See [decisions.md](decisions.md).
+
 The n hook sits on top of the first stroke of the initial. It replaces any other final, and with *uu*, *ei*, *ou* it also removes the lengthening, so *un*, *en*, *on* are written on the UU, EI, OU marks (p. 12). Nothing beginning with *y* takes it.
 
 ## Rules (pp. 10–12)
@@ -83,6 +95,6 @@ The n hook sits on top of the first stroke of the initial. It replaces any other
 
 ## What the paper shows, and what the font adds
 
-The paper draws 125 characters in Tables 1–3 (44 standard, 40 diphthong, 41 with n) and says they are "some, but not all" of what the rules give. The font fills out the grid by the same rules: 10 initials plus the 4 nigori forms by up to 50 rimes (vowel, vowel+n, vowel+final, small ya/yu/yo with and without final), 580 characters in all. The input page and the font's `data/syllables.json` list each, with its spelling.
+The paper draws 125 characters in Tables 1–3 (44 standard, 40 diphthong, 41 with n) and says they are "some, but not all" of what the rules give. The font fills out the grid by the same rules (455 more characters: 10 initials plus the 4 nigori forms by up to 50 rimes: vowel, vowel+n, vowel+final, small ya/yu/yo with and without final) and adds 150 for the extensions (the p row, the doubled-consonant final, *wai*, *waku*): 730 characters in all. `data/syllables.json` lists each, with its spelling and whether it comes from the paper, its rules, or an extension.
 
-Coverage against the on'yomi in the Kanjiism readings list: 296 of its 307 distinct readings (2,345 of 2,356 kanji readings) are a single New Kana character. The rest are things the paper does not define: nine doubled-consonant readings (*gaxtsu* and the like), *pa*, and *wai*, *waku*.
+Coverage against the on'yomi in the Kanjiism readings list: all 307 distinct readings (2,356 kanji readings) are a single New Kana character; without the extensions, 296 of 307 were.

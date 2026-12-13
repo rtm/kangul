@@ -56,4 +56,5 @@ if __name__ == "__main__":
     table("table3", rows, ["an", "in", "un", "en", "on"])
     table("table4", ["k", "s", "g", "z", "h", "r"], ["ya", "yu", "yo", "yuu", "you", "yaku", "yoku", "yutsu", "yuku"])
     table("table5", ["k", "t", "s", "h"], ["aku", "iku", "oku", "aki", "eki", "itsu", "etsu", "ichi", "achi"])
+    table("table6", ["k", "s", "h", "b", "p", "w"], ["a", "ai", "aku", "aq", "iq", "uq", "oq", "yaq", "yuq"])
     print("ok")

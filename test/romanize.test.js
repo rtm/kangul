@@ -56,9 +56,10 @@ test("case, spaces and punctuation", () => {
   assert.strictEqual(toNewKana("ka。"), toNewKana("ka") + "。");
 });
 
-test("what the paper does not define is passed through, not guessed", () => {
-  assert.strictEqual(toNewKana("pa"), "p" + toNewKana("a"));   // no handakuten forms in the paper
+test("what no rule covers is passed through, not guessed", () => {
   assert.strictEqual(toNewKana("q"), "q");
+  assert.strictEqual(toNewKana("xyz"), "xyz");
+  assert.strictEqual(toNewKana("sshi"), "s" + toNewKana("shi"));   // a doubled consonant needs a syllable before it
 });
 
 test("every syllable in the table is reachable by its canonical spelling", () => {
@@ -88,7 +89,77 @@ test("the sample jukugo split into the expected number of characters", () => {
 
 test("symbols.json and the built font agree on the loose marks", () => {
   const symbols = require("../data/symbols.json");
+  const ext = symbols.extensions;
   const listed = [...symbols.initials, ...symbols.vowels, ...symbols.palatal_vowels, ...symbols.finals,
-    symbols.n_hook, symbols.nigori].map((m) => m.pua).sort();
+    symbols.n_hook, symbols.nigori, ...ext.initials, ...ext.finals, ext.handakuten].map((m) => m.pua).sort();
   assert.deepStrictEqual(Object.values(table.marks).sort(), listed);
+});
+
+// --- the decisions in data/decisions.md ---------------------------------------------------
+
+const syl = (romaji) => table.syllables.find((s) => s.romaji === romaji);
+const one = (text) => { const out = toNewKana(text); assert.strictEqual([...out].length, 1, text); return out; };
+
+test("the paper's 125 characters are all there, and nothing is called 'paper' that is not", () => {
+  const counts = {};
+  for (const s of table.syllables) counts[s.source] = (counts[s.source] || 0) + 1;
+  assert.strictEqual(counts.paper, 125);                         // 44 + 40 + 41 (Tables 1-3)
+  assert.ok(counts.extension > 0 && counts.rules > 0);
+  assert.strictEqual(syl("ka").source, "paper");
+  assert.strictEqual(syl("kaku").source, "rules");
+  assert.strictEqual(syl("pa").source, "extension");
+  assert.strictEqual(syl("nui").source, "rules");                // Table 2 leaves nui, hui, mui blank
+});
+
+test("decision 1: Table 1's column headings are read as A I U E O", () => {
+  assert.strictEqual(syl("ku").rime, "u");                       // the oval-and-bar mark is u, as in Table 3
+  assert.strictEqual(syl("ke").rime, "e");
+});
+
+test("decisions 3 and 5: u, e, o before a final and yu, jun are fixed forms", () => {
+  assert.strictEqual(syl("oku").rime, "oku");                    // O (with the remover) plus ..KU
+  assert.notStrictEqual(syl("oku").cp, syl("ou").cp);
+  assert.strictEqual(syl("jun").rime, "yun");                    // yuu mark plus the n hook
+  assert.notStrictEqual(syl("jun").cp, syl("juu").cp);
+  assert.strictEqual(syl("kyun") && syl("kyun").rime, "yun");
+});
+
+test("decision 4: ui exists with the three blanks in Table 2 (nui, fui, mui) filled in", () => {
+  for (const r of ["nui", "fui", "mui", "kui", "rui", "yui"]) assert.ok(syl(r), r);
+  assert.strictEqual(syl("kui").rime, "ui");
+});
+
+test("extension: p sounds exist for every vowel and small ya/yu/yo and do not move old code points", () => {
+  for (const r of ["pa", "pi", "pu", "pe", "po", "pou", "pyaku", "pyou", "pin", "paku"]) one(r);
+  assert.strictEqual(cp(toNewKana("ba"))[0], "E440");            // nigori forms keep their place
+  assert.strictEqual(cp(toNewKana("pa"))[0], "E480");            // p is the 15th initial: E100 + 14 * 64
+});
+
+test("extension: wai and waku, but only those beside wa and wan", () => {
+  for (const r of ["wa", "wan", "wai", "waku"]) one(r);
+  assert.ok(!syl("wi") && !syl("wou") && !syl("watsu"));
+});
+
+test("extension: a doubled consonant is a final on the syllable before it", () => {
+  const gakkou = explain("gakkou").filter((p) => p.entry);
+  assert.deepStrictEqual(gakkou.map((p) => p.text), ["gak", "kou"]);
+  assert.strictEqual(toNewKana("gakkou").length, 2);
+  assert.strictEqual(toNewKana("gakkou"), toNewKana("gaqkou"));
+  assert.strictEqual(toNewKana("gakkou"), toNewKana("gaxtsukou"));
+  assert.strictEqual(toNewKana("gakkou"), toNewKana("galtukou"));
+  assert.deepStrictEqual(explain("ippon").filter((p) => p.entry).map((p) => p.text), ["ip", "pon"]);
+  assert.deepStrictEqual(explain("shuppatsu").filter((p) => p.entry).map((p) => p.text), ["shup", "patsu"]);
+  assert.deepStrictEqual(explain("matcha").filter((p) => p.entry).map((p) => p.text), ["mat", "cha"]);
+});
+
+test("a doubled letter only counts as a doubled consonant when the same consonant follows", () => {
+  assert.deepStrictEqual(explain("atsu").filter((p) => p.entry).map((p) => p.text), ["atsu"]);
+  assert.deepStrictEqual(explain("hatsu").filter((p) => p.entry).map((p) => p.text), ["hatsu"]);
+  assert.deepStrictEqual(explain("kakku").filter((p) => p.entry).map((p) => p.text), ["kak", "ku"]);
+  assert.strictEqual(explain("kak").filter((p) => p.entry).length, 1);   // "ka" and a stray k: no lookahead, no doubling
+  assert.strictEqual(explain("kak")[1].entry, null);
+});
+
+test("every reading in the Kanjiism list that the paper's rules leave out is now one character", () => {
+  for (const r of ["gaxtsu", "kaxtsu", "jixtsu", "saxtsu", "naxtsu", "haxtsu", "hoxtsu", "boxtsu", "pa", "wai", "waku"]) one(r);
 });
