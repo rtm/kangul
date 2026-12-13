@@ -47,7 +47,9 @@ def main():
     print(f"spellings checked, {failures} failures")
 
     # 2. Examples and tricky words.
-    tricky = ["shikai", "shina", "kanai", "ki'chi", "kichi", "kanya", "shin-a", "jukugo", "toukyou"]
+    tricky = ["shikai", "shina", "kanai", "ki'chi", "kichi", "kanya", "shin-a", "jukugo", "toukyou",
+              "gakkou", "ippon", "shuppatsu", "matcha", "hakkou", "gaxtsukou", "gaqkou", "kakku", "atsu", "hatsu",
+              "nippon", "waku", "wai", "pa"]
     words = [e["romaji"] for e in EXAMPLES] + tricky
     for w, js in zip(words, js_convert(words)):
         kb = simulate.type_keys(w, rules)

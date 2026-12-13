@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package>
+  <System>
+    <KeymanDeveloperVersion>18.0.255.0</KeymanDeveloperVersion>
+    <FileVersion>7.0</FileVersion>
+  </System>
+  <Options>
+    <ReadMeFile>readme.htm</ReadMeFile>
+    <LicenseFile>..\..\LICENSE</LicenseFile>
+    <WelcomeFile>welcome.htm</WelcomeFile>
+    <FollowKeyboardVersion/>
+  </Options>
+  <Info>
+    <Name URL="">New Kana (romaji)</Name>
+    <Copyright URL="">Script proposed by Robert T. Myers; keyboard 2026</Copyright>
+    <Author URL="">New Kana project</Author>
+    <Description URL="">Type Sino-Japanese romaji and get New Kana characters as you type. Includes the New Kana font.</Description>
+  </Info>
+  <Files>
+    <File>
+      <Name>..\build\new_kana.kmx</Name>
+    </File>
+    <File>
+      <Name>..\..\dist\NewKana.ttf</Name>
+    </File>
+    <File>
+      <Name>welcome.htm</Name>
+    </File>
+    <File>
+      <Name>readme.htm</Name>
+    </File>
+    <File>
+      <Name>..\..\LICENSE</Name>
+    </File>
+    <File>
+      <Name>..\..\OFL.txt</Name>
+    </File>
+  </Files>
+  <Keyboards>
+    <Keyboard>
+      <Name>New Kana (romaji)</Name>
+      <ID>new_kana</ID>
+      <Languages>
+        <Language ID="ja">Japanese (New Kana)</Language>
+      </Languages>
+      <DisplayFont>NewKana.ttf</DisplayFont>
+      <OSKFont>NewKana.ttf</OSKFont>
+    </Keyboard>
+  </Keyboards>
+</Package>

@@ -11,7 +11,7 @@ import re
 import sys
 from pathlib import Path
 
-KMN = Path(__file__).resolve().parent / "new_kana.kmn"
+KMN = Path(__file__).resolve().parent / "source" / "new_kana.kmn"
 ITEM = re.compile(r'U\+([0-9A-Fa-f]{4,6})|dk\((\w+)\)|"([^"]*)"')
 
 

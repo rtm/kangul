@@ -2,7 +2,7 @@
 
 The input page in `ime/` only types into itself. To type New Kana into any other app, the proposal is a [Keyman](https://keyman.com) keyboard: it runs on Windows, macOS, Linux and phones, takes ordinary keys, and replaces what you type with New Kana characters as you go. This is the route the Sēbō Script project already identified for the same reason.
 
-`new_kana.kmn` here is generated from the syllable table (`python keyboard/build_kmn.py`), so it cannot drift from the font. It compiles with `kmc` 18.0.255. It has **not** been installed in Keyman yet; see Status.
+`source/new_kana.kmn` here is generated from the syllable table (`python keyboard/build_kmn.py`), so it cannot drift from the font. The folder is a Keyman Developer project (`new_kana.kpj`) whose package (`source/new_kana.kps`) bundles the compiled keyboard, the font and the licenses into `new_kana.kmp`. It compiles and packages cleanly with `kmc` 18.0.255, with warnings treated as errors. It has **not** been run inside Keyman yet; see Status.
 
 ## How it types
 
@@ -16,6 +16,8 @@ Type the Sino-Japanese reading in romaji. Letters stay as letters until they com
 | `s` `h` `i` | *shi* (`si` works too; so do `ti tu hu zi sya tya zya`) |
 | `k` `a` `n` | *kan*; typing a vowel next (`kana`) moves the n to the next syllable: *ka* *na* |
 | `k` `i` `'` `c` `h` `i` | *ki* *chi*; without the apostrophe or hyphen, `kichi` is one character |
+| `g` `a` `k` `k` `o` `u` | *gaq* + *kou*: the second `k` turns the first into the doubled-consonant final of *ga* (extension). `gaq` and `gaxtsu` also type it |
+| `p` `a` | *pa* (extension) |
 
 Because the keyboard cannot look ahead, it always takes the longest character at each step, so `kokuu` types *koku* + *u*. Type `ko-kuu` for *ko* + *kuu*. The input page reads a whole run before deciding and takes the cheaper split, so the two differ in about one random two-or-three-syllable run in five hundred; see `python keyboard/check.py`.
 
@@ -23,26 +25,27 @@ Lowercase only so far. The long-vowel macrons (`ō`, `ū`) are accepted as spell
 
 ## How the rules are built
 
-Four families, all written longest context first, which is also how Keyman prefers them:
+Five families, all written longest context first, which is also how Keyman prefers them:
 
 1. **Spelling.** `"sh" + "i" > <shi>`: a spelling typed from nothing.
 2. **Extension.** `<ko> "k" + "u" > <koku>`: a character followed by more letters becomes the longer character whose spelling extends it. This covers long vowels, finals (*ku, ki, tsu, chi*), *ai*, *ui*, and *n*.
 3. **n resplit.** `<kan> + "a" > <ka><na>`: an n-final character followed by a vowel or `y` gives its n to the next syllable.
 4. **Boundary.** An apostrophe or hyphen types nothing but leaves a deadkey, so the next letters cannot extend the character before it.
+5. **Doubled consonant** (extension). `<ga> "k" + "k" > <gaq> "k"`: a consonant typed twice makes the first one the final of the syllable before it, and the second starts the next.
 
-About 1,150 rules in all.
+About 3,200 rules in all, most of them family 5 (every doubled-consonant syllable by each doubling letter).
 
 ## Status
 
-- Compiles cleanly with `kmc` (the Keyman command-line compiler).
-- `keyboard/simulate.py` reads the generated `.kmn` and plays typed keys through it with Keyman's longest-context-first matching. `keyboard/check.py` runs it: every one of the font's spellings types to its one character; the 23 sample jukugo and the tricky words match the input page; 1,996 of 2,000 random runs match.
-- That tests the generator, not Keyman. Not yet done: install it in Keyman Developer or on Windows and type into a real app, check that Keyman's rule ordering agrees with the simulator's, and package it (`.kmp`) with the font.
+- Compiles and packages cleanly with `kmc` 18.0.255: `npx @keymanapp/kmc@18.0.255 build keyboard/new_kana.kpj` writes `keyboard/build/new_kana.kmp` (keyboard, font, licenses; copied to `dist/new_kana.kmp`).
+- `keyboard/simulate.py` reads the generated `.kmn` and plays typed keys through it with Keyman's longest-context-first matching. `keyboard/check.py` runs it: every one of the font's spellings types to its one character; the sample jukugo, the tricky words and the doubled-consonant words match the input page; 1,997 of 2,000 random runs match.
+- That tests the generator, not Keyman. Not yet done: installing the package in Keyman and typing into a real app, which needs Keyman for Windows on a machine with a desktop session. Nothing in this repository can do that unattended.
 
 ## Using it
 
-1. Install `dist/NewKana.ttf` (right-click, Install). Apps need the font to show the characters.
-2. Install [Keyman for Windows](https://keyman.com/windows/), then open `new_kana.kmn` in Keyman Developer, compile, and install the keyboard. (Or build a package there: add `new_kana.kmn` and `NewKana.ttf` to a new keyboard package project.)
-3. Pick *New Kana (romaji)* from the Keyman menu and type.
+1. Install [Keyman for Windows](https://keyman.com/windows/).
+2. Double-click `dist/new_kana.kmp` and choose Install. The package carries the New Kana font and installs it with the keyboard.
+3. Pick *New Kana (romaji)* from the Keyman menu (or the language bar) and type, for example `toukyou daigaku` and `gakkou`. If the characters show as empty boxes, install `dist/NewKana.ttf` by hand and restart the app.
 
 ## Alternatives considered
 
