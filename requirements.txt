@@ -1,0 +1,6 @@
+fonttools
+shapely
+pillow
+# only for scripts/trace_fig9.py, which needs the paper's Fig. 9 crop (see source/README.md)
+numpy
+opencv-python-headless

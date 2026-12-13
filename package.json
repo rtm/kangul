@@ -1,8 +1,11 @@
 {
   "name": "new-kana",
+  "version": "0.2.0",
   "private": true,
-  "description": "Font and input page for New Kana, a third kana for Chinese loanwords",
+  "license": "MIT",
+  "description": "Font and input tools for New Kana, a third kana for Chinese loanwords",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "build": "python build_font.py && python keyboard/build_kmn.py"
   }
 }
