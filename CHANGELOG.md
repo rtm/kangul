@@ -6,6 +6,9 @@
 - Every character the paper draws compared side by side with its scan, and redrawn where it differed: the nigori strokes (longer and farther apart), the *n* hook (a cup at the top left of the initial; no doubled stroke before *a*), the *r*, *y*, *w* and vowel-only initials, the *i*, *e*, *ei*, *you*, *yu* and *yo* marks, and where finals sit after *ui*.
 - Finals in combinations the paper does not draw given more room, so they no longer run into *i*, *u*, *e* or *o*.
 - Nigori are now two straight strokes, closer to each other and farther from the stem (the scan turns their tails down).
+- *h* (and *b*, *p*): the left stem stands clear of the vowel mark instead of touching its loop.
+- The *ku* final's two arms meet in a single point above the stem; the slot between them clogged.
+- Finals join their vowel: after *i* the bowl's end carries up into the final's bar, and after *yu* and *yo* the bar starts on the upright. It used to float beside them.
 - The *u* and *e* mapping is unchanged: it follows Fig. 4 (*e* is the *ei* shape plus the vowel remover, *u* the *uu* shape plus the remover).
 
 ## 0.2.0

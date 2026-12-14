@@ -41,6 +41,10 @@ def spline(points, n=10):
 
 # --- initials (Fig. 2): decorations on the stem; the stem itself is drawn by the rime ---
 
+# h's left stem stands clear of the vowel marks' loops, which reach x = -44: the author's choice, the
+# paper draws them touching
+H_LEFT = -60
+
 INITIAL_MARKS = {
     # A: the stem curls over to the right into an open loop
     "": [spline([(0, 14), (7, 5), (18, 0), (32, 1), (43, 10), (43, 23), (34, 32), (22, 35), (13, 33), (12, 25)], 6)],
@@ -48,7 +52,7 @@ INITIAL_MARKS = {
     "s": [[(-75, 30), (0, 0)]],
     "t": [[(0, 38), (65, 38)]],
     "n": [[(-36, 0), (-36, 85), (0, 5)]],
-    "h": [[(-44, 0), (-44, STEM_END)]],
+    "h": [[(H_LEFT, 0), (H_LEFT, STEM_END)]],
     "m": [[(-38, 28), (38, 28)], [(-38, 60), (38, 60)]],
     "r": [[(-40, 0), (46, 0)], [(46, 0), (14, 30)]],          # neither the stem nor the diagonal touches the other
     "y": [spline([(-26, 120), (-21, 82), (-12, 55), (3, 36), (14, 28), (25, 28), (38, 36), (51, 54)])],
@@ -70,7 +74,7 @@ DIACRITIC_MARKS = {"nigori": NIGORI_DOTS, "handakuten": HANDAKUTEN}
 
 # The n hook is a cup hanging at the top left of a stem, whose own top is the cup's right arm (Fig. 8, Table 3).
 # For each initial: the x of that stem and the y of the cup's top.
-N_CUP = {"": (0, 3), "k": (0, -5), "t": (0, -5), "w": (0, -5), "n": (-36, -5), "h": (-44, -5), "m": (0, -22)}
+N_CUP = {"": (0, 3), "k": (0, -5), "t": (0, -5), "w": (0, -5), "n": (-36, -5), "h": (H_LEFT, -5), "m": (0, -22)}
 N_STEM_TOP = {"m": -20}          # m's stem grows upward to make room above its bars
 # s and r have no stem top free: the cup is cut into the left end of the bar, replacing the plain initial.
 N_INITIAL_MARKS = {
@@ -102,7 +106,10 @@ def _a(short_tick=False):
 def _i():
     bowl = spline([(0, 75), (-17, 81), (-35, 96), (-42, 117), (-35, 134), (-14, 146), (16, 147), (39, 137),
                    (50, 122), (52, 106)], 6)
-    return {"stem_end": 75, "lines": [bowl], "right": 52}
+    # before a final on the top line, the bowl's end carries on up into the lead-in bar
+    lead = spline([(52, 106), (54, 94), (60, 87), (68, 85)], 6)
+    return {"stem_end": 75, "lines": [bowl], "right": 52, "final_right": 66, "lead": lead,
+            "top_attach": 68, "bottom_attach": 16}
 
 
 def _d_bowl():
@@ -118,7 +125,7 @@ def _uu(bar_len=40):
 def _u():
     # UU with the vowel remover: the bar turns down
     return {"stem_end": 127, "lines": [_d_bowl(), [(0, 85), (40, 85), (40, STEM_END)]], "right": 40,
-            "bottom_attach": 40, "final_right": 45}
+            "top_attach": 40, "bottom_attach": 40, "final_right": 45}
 
 
 EI_STROKE = [(0, 112), (22, 90), (30, 89), (56, 137), (64, 143), (77, 142), (99, 92)]
@@ -221,8 +228,10 @@ FIG9 = {
                       [(56, 2), (49, 12), (46, 20), (46, 32), (53, 41), (60, 49), (58, 53), (46, 64), (45, 82), (53, 90), (65, 97), (86, 97), (103, 87)],
                       [(60, 49), (83, 48)]],
             "join": 56, "left": 45, "from": "top"},
-    "ku": {"lines": [[(0, 0), (22, 1), (47, 25), (59, 45), (63, 56), (64, 71), (70, 76), (70, 93)],
-                     [(70, 76), (76, 71), (77, 57), (82, 44), (92, 27), (99, 20), (110, 14), (126, 14)]],
+    # the scan's arms run side by side just above the stem; at the font's weight that slot clogs, so
+    # they meet in one point
+    "ku": {"lines": [[(0, 0), (22, 1), (47, 25), (59, 45), (65, 60), (70, 76), (70, 93)],
+                     [(70, 76), (75, 60), (82, 44), (92, 27), (99, 20), (110, 14), (126, 14)]],
            "join": 22, "from": "top"},
     "ki": {"lines": [[(0, 0), (16, -5), (38, -27), (49, -41), (50, -62)],
                      [(49, -41), (53, -38), (58, -34), (61, -27), (79, -9), (92, -3), (123, -4)]],
@@ -257,9 +266,12 @@ def final_after(name, vowel):
     start = right + FINAL_GAP - spec.get("left", spec["join"]) * FINAL_SX
     lines = [[(x + start, yy + y) for x, yy in line] for line in _scaled(spec["lines"])]
     if top:
-        # the mark's bar is the lead-in: it begins where it meets the vowel mark, not at the figure's left end
+        # the mark's bar is the lead-in: it begins where it meets the vowel mark (at "top_attach" where the
+        # vowel mark names a point), not at the figure's left end
         (x0, y0), *rest = lines[0]
-        lines[0] = [(max(min(x0, right), attach), y0), *rest]
+        lines[0] = [(attach or max(min(x0, right), 0), y0), *rest]
+        if "lead" in vowel:
+            lines.append(vowel["lead"])
     elif start > attach:
         lines.append([(attach, y), (start, y)])
     return lines
