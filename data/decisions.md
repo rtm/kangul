@@ -18,18 +18,18 @@ Table 1 labels its columns A, I, E, U, O. The column labeled E holds the oval-wi
 
 ### 2. Where the final marks go (evidence for *ai* and *ui*, inference for the rest)
 
-Fig. 9 draws each final with a dotted lead-in. The 300 dpi scan of Table 2 shows what the lead-in means: in *ai* and *ui* the final's top bar is a continuation of the vowel mark, level with the top of the *a* ellipse (and of the *uu* mark's own bar), and the curve hangs from it about nine pixels clear of the vowel. In *ai* the *a* mark's S-flick is gone; only a stub of its first stroke shows above the bar. So the lead-in is the connection to the vowel mark, not a separate stroke.
+Fig. 9 draws each final with a dotted lead-in. The 300 dpi scan of Table 2 shows what the lead-in means: in *ai* and *ui* the final's top bar is a continuation of the vowel mark, level with the top of the *a* ellipse (and of the *uu* mark's own bar), and the curve hangs from it about nine pixels clear of the vowel. In *ai* the *a* stroke has no tail; only the tick it starts from shows above the bar. So the lead-in is the connection to the vowel mark, not a separate stroke.
 
 **Decision:**
 
 - Finals that lead in at the top (*i*, *ku*, *tsu*, *chi*) start level with the top of the vowel mark (y = 85 page pixels) and run as a bar from the vowel mark to where their own shape begins. The *ki* mark, whose lead-in is at the bottom in Fig. 9, starts level with the bottom of the vowel mark (the stem's end).
-- The *a* mark drops its flick whenever it takes a final (the Table 2 *ai* rule, applied to *aku*, *aki*, and the rest).
+- The *a* mark drops its tail whenever it takes a final (the Table 2 *ai* rule, applied to *aku*, *aki*, and the rest).
 - The five marks are the centerlines of Fig. 9 (`scripts/trace_fig9.py`), drawn 0.85 wide and 0.66 tall of the figure, which is the size they have beside a vowel in the *ai* and *ui* cells.
 - After the *e* and *o* marks, whose own strokes end at the right, the bar starts at that end instead of at the stem, so it does not cross them.
 
 Only *ai* and *ui* are drawn in the paper; everything else about placement is **inference** from those two cells. The *ki* placement (bottom lead-in, small rising shape) rests on Fig. 9 alone **(guess)**.
 
-**To change:** `FINAL_TOP_Y`, `FINAL_GAP`, `FINAL_SX`, `FINAL_SY`, the `top_attach` and `bottom_attach` values on the vowel marks, and the flick line in `syllable_lines`, all in `src/glyphs.py`.
+**To change:** `FINAL_TOP_Y`, `FINAL_GAP`, `FINAL_SX`, `FINAL_SY`, the `top_attach` and `bottom_attach` values on the vowel marks, and `final_lines` on the vowel marks, all in `src/glyphs.py`.
 
 ### 3. *u*, *e*, *o* before a consonant final (inference)
 
@@ -96,6 +96,6 @@ Coverage against the on'yomi in the Kanjiism readings list: 307 of 307 distinct 
 
 ## Still drawn by eye
 
-- The *a* mark's bowl, tick and tail and the *uu* mark's d-shaped bowl (both from Fig. 4), the *y* arc, the direction of the *r* diagonal, where the n hook goes on *s* and *r* (on the first stroke, as the paper says), and the length of the second stem of *h* in the combinations. All read from the Figures and Tables at 260 dpi.
+- The shapes of the vowel and small *ya*, *yu*, *yo* marks (from Figs. 4, 6 and 7), the *y* arc, the direction of the *r* diagonal, where the n hook goes on *s* and *r* (on the first stroke, as the paper says), and the length of the second stem of *h* in the combinations. All read from the Figures and Tables at 260 dpi.
 - The statistical diagrams (Dia. 1–7) are bar charts with no legible counts; none of the numbers were recovered.
 - `kana-mat.pl` is a generic adjacent-character bigram counter. Nothing in it classifies pronunciations by initial, vowel and final, which is what the paper's analysis does, so its link to the paper is unconfirmed.

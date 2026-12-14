@@ -41,124 +41,152 @@ def spline(points, n=10):
 
 # --- initials (Fig. 2): decorations on the stem; the stem itself is drawn by the rime ---
 
-# Where the n hook sits for each initial: the x of the stroke it stands on, and that stroke's top y.
-N_ANCHOR = {"": (0, 0), "k": (0, 0), "s": (-75, 30), "t": (0, 0), "n": (-36, 0), "h": (-44, 0),
-            "m": (0, 0), "r": (-40, 0), "y": (0, 0), "w": (0, 0)}
-
 INITIAL_MARKS = {
-    "": [arc(20, 20, 20, 20, 180, 180 - 360, 40)],                     # the loop on top of the stem (A)
+    # A: the stem curls over to the right into an open loop
+    "": [spline([(0, 14), (7, 5), (18, 0), (32, 1), (43, 10), (43, 23), (34, 32), (22, 35), (13, 33), (12, 25)], 6)],
     "k": [],
     "s": [[(-75, 30), (0, 0)]],
     "t": [[(0, 38), (65, 38)]],
     "n": [[(-36, 0), (-36, 85), (0, 5)]],
     "h": [[(-44, 0), (-44, STEM_END)]],
     "m": [[(-38, 28), (38, 28)], [(-38, 60), (38, 60)]],
-    "r": [[(-40, 0), (46, 0)], [(46, 0), (8, 34)]],
-    "y": [spline([(-26, 82), (-22, 58), (-12, 36), (6, 19), (22, 15), (38, 22), (47, 38)])],
-    # W is a whole syllable (wa): the loop and sweeping tail stand in for the vowel.
-    "w": [arc(0, 110, 37, 31, 90, 90 + 360, 40),
-          spline([(0, 141), (30, 144), (62, 133), (95, 112)])],
+    "r": [[(-40, 0), (46, 0)], [(46, 0), (14, 30)]],          # neither the stem nor the diagonal touches the other
+    "y": [spline([(-26, 120), (-21, 82), (-12, 55), (3, 36), (14, 28), (25, 28), (38, 36), (51, 54)])],
+    # W is a whole syllable (wa): an e-shaped loop across the stem, with a sweeping tail, stands in for the vowel.
+    "w": [spline([(-8, 117), (20, 117), (31, 112), (34, 103), (30, 93), (14, 84), (-3, 83), (-24, 90), (-39, 103),
+                  (-42, 117), (-35, 129), (-20, 138), (-3, 143), (14, 142), (41, 138), (68, 129), (88, 120),
+                  (102, 109)], 6)],
 }
-INITIAL_STEM_TOP = {"": 20}      # A's stem starts where the loop closes on it
-NIGORI_DOTS = [[(11, -3), (21, 11)], [(23, -3), (33, 11)]]
+INITIAL_STEM_TOP = {"": 14, "r": 13}      # A's stem starts where the loop begins; r's stops short of the bar
+# over the a and uu loops the y arc is flatter and wider, to stay clear of them (Table 1)
+Y_FLAT = [spline([(-50, 76), (-32, 54), (-10, 34), (12, 25), (35, 32), (52, 52)])]
+NIGORI_DOTS = [[(21, 2), (35, 16), (36, 25)], [(49, -14), (63, 0), (64, 9)]]
 # Extension, not in the paper: the p sounds take a small circle in the nigori position, as hiragana and
 # katakana do (handakuten).
-HANDAKUTEN = [arc(27, 6, 10, 10, 0, 360, 24)]
+HANDAKUTEN = [arc(36, 6, 12, 12, 0, 360, 24)]
 DIACRITIC_MARKS = {"nigori": NIGORI_DOTS, "handakuten": HANDAKUTEN}
 
 
-def n_hook(initial):
-    ax, ay = N_ANCHOR[initial]
-    return [[(ax - 23, ay - 25), (ax - 23, ay), (ax, ay)], [(ax, ay - 25), (ax, ay)]]
+# The n hook is a cup hanging at the top left of a stem, whose own top is the cup's right arm (Fig. 8, Table 3).
+# For each initial: the x of that stem and the y of the cup's top.
+N_CUP = {"": (0, 3), "k": (0, -5), "t": (0, -5), "w": (0, -5), "n": (-36, -5), "h": (-44, -5), "m": (0, -22)}
+N_STEM_TOP = {"m": -20}          # m's stem grows upward to make room above its bars
+# s and r have no stem top free: the cup is cut into the left end of the bar, replacing the plain initial.
+N_INITIAL_MARKS = {
+    "s": [[(-78, 13), (-78, 49), (-46, 49), (-46, 19), (0, 0)]],
+    "r": [[(-68, 0), (-68, 31), (-36, 31), (-36, 0), (46, 0)], [(46, 0), (14, 30)]],
+}
+
+
+def cup(x, top):
+    return [(x - 33, top), (x - 33, top + 35), (x, top + 35)]
 
 
 # --- vowels (Figs. 4, 6, 7) -------------------------------------------------------------
 
-def _a():
-    # Fig. 4: up the right side from the stem's foot to a tick, then round the left side and over the top
-    # into a tail. The tail is kept apart because a final's bar takes its place.
-    tick = [(48, 58), (46, 84), (43, 100)]
-    bowl = spline([(43, 100), (38, 122), (27, 134), (13, 144), (0, 145), (-15, 145), (-29, 137), (-40, 127),
-                   (-42, 116), (-39, 107), (-29, 96), (-15, 86), (0, 85), (18, 87), (31, 94), (43, 100)], 6)
-    tail = spline([(43, 100), (54, 105), (62, 111), (73, 119)], 6)
-    return {"stem_end": STEM_END, "lines": [tick + bowl, tail], "right": 55}
+def _a(short_tick=False):
+    # Fig. 4: one curved stroke over the stem. From a tick at the upper right it runs down to the stem's
+    # foot, round the left side, over the top and out into a tail.
+    stroke = [(49, 59), (50, 71), (44, 86), (41, 96), (34, 115), (23, 130), (10, 142), (-3, 145), (-16, 143),
+              (-30, 135), (-40, 124), (-41, 113), (-34, 100), (-16, 88), (0, 85), (22, 87), (41, 96), (53, 102),
+              (63, 112), (72, 118)]
+    if short_tick:          # under y the tick is cut short to clear the arc (Table 1)
+        stroke[:2] = [(49, 74)]
+    top = stroke.index((0, 85))
+    # before a final the tail and the curve over the top give way to one straight bar (Table 2, ai)
+    return {"stem_end": STEM_END, "lines": [spline(stroke, 6)],
+            "final_lines": [spline(stroke[:top + 1], 6), [(0, 85), (55, 85)]], "right": 55}
 
 
 def _i():
-    bowl = arc(0, 110, 44, 30, 90, 90 + 270 + 35, 40)
-    return {"stem_end": 80, "lines": [bowl], "right": 40}
+    bowl = spline([(0, 75), (-17, 81), (-35, 96), (-42, 117), (-35, 134), (-14, 146), (16, 147), (39, 137),
+                   (50, 122), (52, 106)], 6)
+    return {"stem_end": 75, "lines": [bowl], "right": 52}
 
 
 def _d_bowl():
-    """Fig. 4's UU: the stem does not run to the foot but curls round through the bowl into the bar, as in a d."""
-    return spline([(0, 120), (-4, 135), (-17, 145), (-29, 144), (-40, 133), (-46, 121), (-46, 108),
-                   (-38, 96), (-27, 87), (-10, 85), (0, 85)], 6)
+    """Fig. 4's UU: a loop down and to the left, coming back up to cross the stem."""
+    return spline([(0, 127), (-4, 135), (-14, 142), (-23, 145), (-32, 141), (-40, 132), (-44, 122), (-44, 111),
+                   (-37, 100), (-28, 92), (-16, 86), (0, 85)], 6)
 
 
 def _uu(bar_len=40):
-    return {"stem_end": 120, "lines": [_d_bowl(), [(0, 85), (bar_len, 85)]], "right": bar_len}
+    return {"stem_end": 127, "lines": [_d_bowl(), [(0, 85), (bar_len, 85)]], "right": bar_len, "final_right": 18}
 
 
 def _u():
-    return {"stem_end": 120, "lines": [_d_bowl(), [(0, 85), (40, 85), (40, STEM_END)]], "right": 40,
-            "bottom_attach": 40}
+    # UU with the vowel remover: the bar turns down
+    return {"stem_end": 127, "lines": [_d_bowl(), [(0, 85), (40, 85), (40, STEM_END)]], "right": 40,
+            "bottom_attach": 40, "final_right": 45}
+
+
+EI_STROKE = [(0, 112), (22, 90), (30, 89), (56, 137), (64, 143), (77, 142), (99, 92)]
 
 
 def _ei():
-    return {"stem_end": STEM_END, "lines": [[(0, 85), (38, 136), (95, 80)]], "right": 95}
+    return {"stem_end": STEM_END, "lines": [EI_STROKE], "right": 99}
 
 
 def _e():
-    d = _ei()
-    d["lines"].append([(95, 80), (95, STEM_END)])
-    d.update(top_attach=95, bottom_attach=95)
-    return d
+    # the remover: the second rise goes on as high as the first, then drops well below the foot
+    return {"stem_end": STEM_END, "lines": [[*EI_STROKE, (108, 83), (108, 162)]], "right": 108, "final_right": 113,
+            "top_attach": 108, "bottom_attach": 108}
 
 
 def _ou():
-    return {"stem_end": STEM_END, "lines": [[(0, STEM_END), (72, 90)]], "right": 72}
+    return {"stem_end": STEM_END, "lines": [[(0, STEM_END), (78, 85)]], "right": 78}
 
 
 def _o():
-    return {"stem_end": STEM_END, "lines": [[(0, STEM_END - 5), (70, 95), (70, STEM_END + 5)]], "right": 70,
-            "top_attach": 70, "bottom_attach": 70}
+    return {"stem_end": STEM_END, "lines": [[(0, STEM_END - 5), (74, 85), (74, 160)]], "right": 74, "final_right": 79,
+            "top_attach": 74, "bottom_attach": 74}
 
 
-def _loop(cx, cy, r=13):
-    return arc(cx, cy, r, r, 0, 360, 24)
+def _cup(left, right):
+    """Fig. 7's small ya and yuu: a little loop hanging under the bar."""
+    w = right - left
+    return [(left, 85), (left + 0.05 * w, 97), (left + 0.32 * w, 108), (left + 0.64 * w, 109), (right - 0.03 * w, 99),
+            (right, 85)]
 
 
 def _ya():
     a = _a()
-    a["lines"] = [a["lines"][0], [(0, 85), (78, 85)], arc(46, 85, 16, 14, 180, 360, 16)]
-    a["right"] = 78
+    bowl, loop = a["final_lines"][0], _cup(56, 90)
+    a.update(lines=[bowl, [(0, 85), (115, 85)], loop], final_lines=[bowl, [(0, 85), (96, 85)], loop], right=96)
     return a
 
 
 def _yuu():
-    d = _uu(78)
-    d["lines"].append(arc(46, 85, 16, 14, 180, 360, 16))
+    d = _uu(91)
+    d["final_lines"] = [d["lines"][0], [(0, 85), (70, 85)], _cup(28, 64)]
+    d["lines"].append(_cup(28, 64))
+    d["right"] = d["final_right"] = 70
     return d
 
 
 def _you():
-    d = _ou()
-    d["lines"].append(_loop(76, 80))
-    d["right"] = 90
-    return d
+    # the diagonal carries on into a loop, crosses itself and leaves a short tail
+    stroke = spline([(61, 97), (74, 84), (88, 78), (98, 65), (96, 52), (85, 45), (73, 45), (61, 50), (56, 62),
+                     (61, 75), (73, 82), (91, 86), (109, 90)], 6)
+    return {"stem_end": STEM_END, "lines": [[(0, STEM_END), (61, 97)], stroke], "right": 109}
 
 
 def _yu():
+    # the remover's foot loops to the left, crosses itself and turns down on the right
     d = _u()
-    d["lines"].append(_loop(53, STEM_END + 4, 11))
-    d["right"] = 64
+    d["lines"] = [d["lines"][0], [(0, 85), (40, 85), (40, 121)],
+                  spline([(40, 121), (39, 134), (36, 143), (26, 147), (19, 143), (17, 133), (23, 125), (33, 121),
+                          (48, 120), (59, 125), (63, 133), (63, 147)], 6)]
+    d["right"], d["final_right"] = 63, 68
     return d
 
 
 def _yo():
     d = _o()
-    d["lines"].append(_loop(83, STEM_END + 12, 11))
-    d["right"] = 94
+    d["lines"] = [[(0, STEM_END - 5), (74, 85), (74, 132)],
+                  spline([(74, 132), (74, 148), (69, 158), (58, 160), (54, 153), (55, 143), (63, 137), (74, 134),
+                          (87, 134), (95, 141), (98, 149), (98, 161)], 6)]
+    d["right"], d["final_right"] = 98, 103
     return d
 
 
@@ -191,7 +219,7 @@ FIG9 = {
     "tsu": {"lines": [[(0, 0), (89, 0)],
                       [(56, 2), (49, 12), (46, 20), (46, 32), (53, 41), (60, 49), (58, 53), (46, 64), (45, 82), (53, 90), (65, 97), (86, 97), (103, 87)],
                       [(60, 49), (83, 48)]],
-            "join": 56, "from": "top"},
+            "join": 56, "left": 45, "from": "top"},
     "ku": {"lines": [[(0, 0), (22, 1), (47, 25), (59, 45), (63, 56), (64, 71), (70, 76), (70, 93)],
                      [(70, 76), (76, 71), (77, 57), (82, 44), (92, 27), (99, 20), (110, 14), (126, 14)]],
            "join": 22, "from": "top"},
@@ -199,10 +227,10 @@ FIG9 = {
                      [(49, -41), (53, -38), (58, -34), (61, -27), (79, -9), (92, -3), (123, -4)]],
            "join": 0, "from": "bottom"},
     "chi": {"lines": [[(0, 0), (44, 0), (45, 40), (42, 42), (23, 42), (14, 45), (5, 53), (2, 70), (3, 85), (10, 95), (19, 99), (40, 101), (55, 99), (70, 94), (87, 83)]],
-            "join": 44, "from": "top"},
+            "join": 44, "left": 2, "from": "top"},
     # Extension, not in the paper: a doubled consonant (small tsu in kana). A bar with a short stroke hanging
     # from its middle, unlike any of the five above.
-    "q": {"lines": [[(0, 0), (60, 0)], [(34, 0), (34, 56)]], "join": 34, "from": "top"},
+    "q": {"lines": [[(0, 0), (60, 0)], [(34, 0), (34, 56)]], "join": 34, "left": 26, "from": "top"},
 }
 
 
@@ -223,13 +251,14 @@ def final_after(name, vowel):
     top = spec["from"] == "top"
     y = FINAL_TOP_Y if top else STEM_END
     attach = vowel["top_attach"] if top else vowel["bottom_attach"]
-    # the mark's own shape (from its join on) must clear the vowel mark
-    start = max(vowel["right"] + FINAL_GAP - spec["join"] * FINAL_SX, 0)
+    # the mark's own shape must clear the vowel mark: from its join on, or from "left" where it reaches back
+    right = vowel.get("final_right", vowel["right"])
+    start = right + FINAL_GAP - spec.get("left", spec["join"]) * FINAL_SX
     lines = [[(x + start, yy + y) for x, yy in line] for line in _scaled(spec["lines"])]
     if top:
         # the mark's bar is the lead-in: it begins where it meets the vowel mark, not at the figure's left end
         (x0, y0), *rest = lines[0]
-        lines[0] = [(max(x0, attach), y0), *rest]
+        lines[0] = [(max(min(x0, right), attach), y0), *rest]
     elif start > attach:
         lines.append([(attach, y), (start, y)])
     return lines
@@ -242,23 +271,27 @@ def syllable_lines(initial, rime):
     if initial == "w":
         # W is a whole syllable: its loop and tail stand in for the vowel.
         lines = [[(0, 0), (0, STEM_END)], *INITIAL_MARKS["w"]]
-        v = {"right": 118, "top_attach": 0, "bottom_attach": 0}    # clear of the tail's tip at x = 95
+        v = {"right": 122, "top_attach": 0, "bottom_attach": 0}    # clear of the tail's tip at x = 102
     else:
-        v = VOWEL_MARKS[rime.vowel + ("_y" if rime.palatal else "")]()
+        key = rime.vowel + ("_y" if rime.palatal else "")
+        v = _a(short_tick=True) if base == "y" and key == "A" else VOWEL_MARKS[key]()
         v.setdefault("top_attach", 0)
         v.setdefault("bottom_attach", 0)
-        stem_top = INITIAL_STEM_TOP.get(base, 0)
-        # With the n hook the stem itself runs up to the hook's top, unless the hook sits on another stroke.
-        top = N_ANCHOR[base][1] - 25 if rime.n and N_ANCHOR[base][0] == 0 else stem_top
-        vowel_lines = v["lines"]
-        if rime.final and rime.vowel == "A" and not rime.palatal:
-            vowel_lines = vowel_lines[:1]     # Table 2's ai: the final's bar takes the place of the a mark's flick
+        top = INITIAL_STEM_TOP.get(base, 0)
+        if rime.n:
+            top = N_STEM_TOP.get(base, top)
+        vowel_lines = v.get("final_lines", v["lines"]) if rime.final else v["lines"]
         lines = [[(0, top), (0, v["stem_end"])]]
-        lines += INITIAL_MARKS[base]
+        if base == "y" and rime.vowel in ("A", "U", "UU"):
+            lines += Y_FLAT
+        elif rime.n and base in N_INITIAL_MARKS:
+            lines += N_INITIAL_MARKS[base]
+        else:
+            lines += INITIAL_MARKS[base]
         lines += vowel_lines
         lines += DIACRITIC_MARKS.get(DIACRITIC.get(initial), [])
-    if rime.n:
-        lines += n_hook(base)
+    if rime.n and base in N_CUP:
+        lines.append(cup(*N_CUP[base]))
     if rime.final:
         lines += final_after(rime.final, v)
     return lines

@@ -94,7 +94,7 @@ def loose_marks():
         out.append((f"vowel-{v.lower()}", 0xE020 + i, [[(0, 0), (0, d["stem_end"])], *d["lines"]]))
     for i, f in enumerate(["i", "ku", "ki", "tsu", "chi", "q"]):
         out.append((f"final-{f}", 0xE030 + i, G.final_mark(f)))
-    out.append(("n-hook", 0xE040, [[(-23, 0), (-23, 25), (0, 25)], [(0, 0), (0, 25)]]))
+    out.append(("n-hook", 0xE040, [G.cup(0, 0), [(0, 0), (0, 35)]]))
     out.append(("nigori", 0xE041, G.NIGORI_DOTS))
     out.append(("handakuten", 0xE042, G.HANDAKUTEN))
     return out

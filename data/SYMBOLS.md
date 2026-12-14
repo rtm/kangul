@@ -19,16 +19,16 @@ Foreign loanwords stay in katakana; particles, endings and native words go to hi
 
 | Mark | Sound | Shape | PUA |
 |---|---|---|---|
-| A | none | small loop on top of the stem, like ρ | U+E000 |
+| A | none | stem curling over into an open loop, like ρ | U+E000 |
 | K | *k* | bare vertical stem | U+E001 |
 | S | *s* | bar sloping down to the left from the stem top | U+E002 |
 | T | *t* | short horizontal bar to the right near the top | U+E003 |
 | N | *n* | short left vertical joined to the stem top by a diagonal | U+E004 |
 | H | *h* | two parallel stems | U+E005 |
 | M | *m* | two short horizontal bars crossing the stem | U+E006 |
-| R | *r* | top bar with a diagonal back to the stem | U+E007 |
+| R | *r* | top bar with a diagonal back toward the stem; neither reaches the other | U+E007 |
 | Y | *y* | an arc crossing the stem | U+E008 |
-| W | *w* | loop around the stem's lower end with a sweeping tail; carries its own vowel (*wa*; the paper adds only *wan*) | U+E009 |
+| W | *w* | an e-shaped loop across the stem's lower end, with a sweeping tail; carries its own vowel (*wa*; the paper adds only *wan*) | U+E009 |
 | G Z D B | *g z d b* | K S T H plus the two nigori ticks | U+E00A–E00D |
 
 K and S are the simplest because they are the most frequent initials. T and M borrow a bar from katakana *to* and hiragana *ma*.
@@ -37,20 +37,20 @@ K and S are the simplest because they are the most frequent initials. T and M bo
 
 | Mark | Sound | Shape | PUA |
 |---|---|---|---|
-| A | *a* | stem through an ellipse, S-shaped flick across its right side | U+E010 |
+| A | *a* | one curved stroke over the stem: from a tick at the upper right down to the stem's foot, round the left side, over the top and out into a tail | U+E010 |
 | I | *i* | stem curling into a three-quarter bowl | U+E011 |
-| U | *u* (no lengthening) | the UU mark with its bar turned down into a vertical stroke | U+E012 |
+| U | *u* (no lengthening) | the UU loop with its bar turned down into a vertical stroke | U+E012 |
 | E | *e* (no final) | the EI mark with a vertical stroke dropped from its right tip | U+E013 |
 | O | *o* (no lengthening) | the OU mark with a vertical stroke dropped from its diagonal's tip | U+E014 |
-| UU | *uu* | stem, small oval at lower left, bar to the right | U+E015 |
-| EI | *ei* | stem with a shallow V branching off to the right | U+E016 |
+| UU | *uu* | a loop down and to the left from the stem, coming back up to cross the stem | U+E015 |
+| EI | *ei* | a zigzag from the stem: up, down to a flat foot, and up again | U+E016 |
 | OU | *ou* | stem ending in a rising diagonal | U+E017 |
 
 *ou*, *ei*, *uu* are the standard forms because they are the commonest endings; the plain *o*, *e*, *u* are made by adding a vertical stroke, the "final sound remover" (Fig. 6). *a* and *i* have no such pair because no particular final dominates them.
 
 ## Small ya, yu, yo (Fig. 7)
 
-A small loop on the vowel mark. On the *a*, *uu* and *ou* marks it sits at the top right; on the remover forms *u* and *o* it goes at the bottom.
+A small loop on the vowel mark. On *a* and *uu* it hangs under the bar; on *ou* the diagonal carries on into it; on the remover forms *u* and *o* it is at the foot of the remover.
 
 | Mark | Sound | PUA |
 |---|---|---|
@@ -84,7 +84,7 @@ Fig. 9 draws each final with a dotted lead-in; in Table 2's *ai* and *ui* the le
 
 *wai* and *waku* (W plus ..I and ..KU) are also extensions. See [decisions.md](decisions.md).
 
-The n hook sits on top of the first stroke of the initial. It replaces any other final, and with *uu*, *ei*, *ou* it also removes the lengthening, so *un*, *en*, *on* are written on the UU, EI, OU marks (p. 12). Nothing beginning with *y* takes it.
+The n hook is a cup at the top left of the initial's first stroke (cut into the bar on s and r). It replaces any other final, and with *uu*, *ei*, *ou* it also removes the lengthening, so *un*, *en*, *on* are written on the UU, EI, OU marks (p. 12). Nothing beginning with *y* takes it.
 
 ## Rules (pp. 10–12)
 

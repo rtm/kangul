@@ -3,6 +3,9 @@
 ## Unreleased
 
 - *a* and *uu* (and the *u* built on it) redrawn to Fig. 4: *a* is a single bowl with a tick and a tail, and the *uu* stem curls round into its bar instead of crossing a separate oval.
+- Every character the paper draws compared side by side with its scan, and redrawn where it differed: the nigori strokes (longer and farther apart), the *n* hook (a cup at the top left of the initial; no doubled stroke before *a*), the *r*, *y*, *w* and vowel-only initials, the *i*, *e*, *ei*, *you*, *yu* and *yo* marks, and where finals sit after *ui*.
+- Finals in combinations the paper does not draw given more room, so they no longer run into *i*, *u*, *e* or *o*.
+- The *u* and *e* mapping is unchanged: it follows Fig. 4 (*e* is the *ei* shape plus the vowel remover, *u* the *uu* shape plus the remover).
 
 ## 0.2.0
 

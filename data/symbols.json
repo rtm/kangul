@@ -10,47 +10,47 @@
   },
   "structure": "One tall character per Sino-Japanese syllable, written top to bottom: [n hook] initial, vowel mark continuing down the same stem, [final mark placed after the vowel].",
   "initials": [
-    {"id": "a",  "sound": "(none)", "figure": "Fig. 2", "shape": "stem with a small loop at its top, like a rho", "pua": "E000"},
+    {"id": "a",  "sound": "(none)", "figure": "Fig. 2", "shape": "stem curling over to the right into an open loop, like a rho", "pua": "E000"},
     {"id": "k",  "sound": "k",      "figure": "Fig. 2", "shape": "bare vertical stem (simplest, for the most frequent initial)", "pua": "E001"},
     {"id": "s",  "sound": "s",      "figure": "Fig. 2", "shape": "stem with a bar sloping down to the left from its top", "pua": "E002"},
     {"id": "t",  "sound": "t",      "figure": "Fig. 2", "shape": "stem with a short horizontal bar to the right near the top (recalls katakana to)", "pua": "E003"},
     {"id": "n",  "sound": "n",      "figure": "Fig. 2", "shape": "stem with a short left vertical joined to the stem top by a diagonal", "pua": "E004"},
     {"id": "h",  "sound": "h",      "figure": "Fig. 2", "shape": "two parallel vertical stems", "pua": "E005"},
     {"id": "m",  "sound": "m",      "figure": "Fig. 2", "shape": "stem crossed by two short horizontal bars (recalls hiragana ma)", "pua": "E006"},
-    {"id": "r",  "sound": "r",      "figure": "Fig. 2", "shape": "stem under a top bar, with a diagonal from the bar's right end back to the stem", "pua": "E007"},
+    {"id": "r",  "sound": "r",      "figure": "Fig. 2", "shape": "stem under a top bar, with a diagonal from the bar's right end back toward the stem; neither reaches the other", "pua": "E007"},
     {"id": "y",  "sound": "y",      "figure": "Fig. 2", "shape": "an arc crossing the stem, rising from lower left over the top to the right", "pua": "E008"},
-    {"id": "w",  "sound": "w (wa)", "figure": "Fig. 2", "shape": "loop around the stem's lower end with a long tail sweeping up to the right; it carries its own vowel, so the paper shows only wa and wan (wai and waku are extensions)", "pua": "E009"},
-    {"id": "g",  "sound": "g",      "figure": "Fig. 3", "shape": "k plus the two nigori ticks at the stem's upper right", "pua": "E00A"},
-    {"id": "z",  "sound": "z",      "figure": "Fig. 3", "shape": "s plus the two nigori ticks", "pua": "E00B"},
-    {"id": "d",  "sound": "d",      "figure": "Fig. 3", "shape": "t plus the two nigori ticks", "pua": "E00C"},
-    {"id": "b",  "sound": "b",      "figure": "Fig. 3", "shape": "h plus the two nigori ticks", "pua": "E00D"}
+    {"id": "w",  "sound": "w (wa)", "figure": "Fig. 2", "shape": "an e-shaped loop across the stem's lower end with a long tail sweeping up to the right; it carries its own vowel, so the paper shows only wa and wan (wai and waku are extensions)", "pua": "E009"},
+    {"id": "g",  "sound": "g",      "figure": "Fig. 3", "shape": "k plus the two nigori strokes at the stem's upper right", "pua": "E00A"},
+    {"id": "z",  "sound": "z",      "figure": "Fig. 3", "shape": "s plus the two nigori strokes", "pua": "E00B"},
+    {"id": "d",  "sound": "d",      "figure": "Fig. 3", "shape": "t plus the two nigori strokes", "pua": "E00C"},
+    {"id": "b",  "sound": "b",      "figure": "Fig. 3", "shape": "h plus the two nigori strokes", "pua": "E00D"}
   ],
   "vowels": [
-    {"id": "a",  "sound": "a",  "figure": "Fig. 4", "shape": "stem through an ellipse, with an S-shaped flick crossing the ellipse's right side", "standard_for": "a with no final", "pua": "E010"},
+    {"id": "a",  "sound": "a",  "figure": "Fig. 4", "shape": "one curved stroke over the stem: from a tick at the upper right down to the stem's foot, round the left side, over the top and out into a tail", "standard_for": "a with no final", "pua": "E010"},
     {"id": "i",  "sound": "i",  "figure": "Fig. 4", "shape": "stem curling into a three-quarter bowl opening to the upper right", "standard_for": "i with no final", "pua": "E011"},
-    {"id": "u",  "sound": "u",  "figure": "Fig. 6", "shape": "the uu mark with its bar turned down into a vertical stroke (the final sound remover)", "pua": "E012"},
-    {"id": "e",  "sound": "e",  "figure": "Fig. 6", "shape": "the ei mark with a vertical stroke dropped from its right tip", "pua": "E013"},
+    {"id": "u",  "sound": "u",  "figure": "Fig. 6", "shape": "the uu loop with its bar turned down into the vowel remover", "pua": "E012"},
+    {"id": "e",  "sound": "e",  "figure": "Fig. 6", "shape": "the ei zigzag with the vowel remover dropped from its tip", "pua": "E013"},
     {"id": "o",  "sound": "o",  "figure": "Fig. 6", "shape": "the ou mark with a vertical stroke dropped from its diagonal's tip", "pua": "E014"},
-    {"id": "uu", "sound": "uu", "figure": "Fig. 4", "shape": "stem with a small oval at its lower left and a bar to the right at the oval's top", "standard_for": "u followed by the lengthening u", "pua": "E015"},
-    {"id": "ei", "sound": "ei", "figure": "Fig. 4", "shape": "stem with a shallow V branching from it and rising to the right", "standard_for": "e followed by i (the most common e)", "pua": "E016"},
+    {"id": "uu", "sound": "uu", "figure": "Fig. 4", "shape": "a loop down and to the left from the stem, coming back up to cross the stem", "standard_for": "u followed by the lengthening u", "pua": "E015"},
+    {"id": "ei", "sound": "ei", "figure": "Fig. 4", "shape": "a zigzag from the stem: up, down to a flat foot, and up again", "standard_for": "e followed by i (the most common e)", "pua": "E016"},
     {"id": "ou", "sound": "ou", "figure": "Fig. 4", "shape": "stem ending in a rising diagonal to the right", "standard_for": "o followed by the lengthening u (the most common syllable class)", "pua": "E017"}
   ],
   "palatal_vowels": [
-    {"id": "ya",  "sound": "ya",  "figure": "Fig. 7", "shape": "a mark plus a bar with a small loop hanging under it", "pua": "E020"},
-    {"id": "yu",  "sound": "yu",  "figure": "Fig. 7", "shape": "u with a small loop at the bottom right", "pua": "E021"},
-    {"id": "yo",  "sound": "yo",  "figure": "Fig. 7", "shape": "o with a small loop at the bottom right", "pua": "E022"},
+    {"id": "ya",  "sound": "ya",  "figure": "Fig. 7", "shape": "the a stroke without its tail, the top carried on into a bar with a small loop hanging under it", "pua": "E020"},
+    {"id": "yu",  "sound": "yu",  "figure": "Fig. 7", "shape": "u with the remover's foot looped round and turned down to the right", "pua": "E021"},
+    {"id": "yo",  "sound": "yo",  "figure": "Fig. 7", "shape": "o with the remover's foot looped round and turned down to the right", "pua": "E022"},
     {"id": "yuu", "sound": "yuu", "figure": "Fig. 7", "shape": "uu with a small loop hanging under its bar", "pua": "E023"},
-    {"id": "you", "sound": "you", "figure": "Fig. 7", "shape": "ou with a small loop at the end of its diagonal", "pua": "E024"}
+    {"id": "you", "sound": "you", "figure": "Fig. 7", "shape": "ou with its diagonal carried on into a loop that crosses itself", "pua": "E024"}
   ],
   "finals": [
     {"id": "i",   "sound": "i",   "figure": "Fig. 9", "shape": "short bar leading into a bowl, like a 'c'", "pua": "E030"},
-    {"id": "ku",  "sound": "ku",  "figure": "Fig. 9", "shape": "short bar leading into a V", "pua": "E031"},
-    {"id": "ki",  "sound": "ki",  "figure": "Fig. 9", "shape": "an inverted V standing on a baseline", "pua": "E032"},
+    {"id": "ku",  "sound": "ku",  "figure": "Fig. 9", "shape": "short bar leading into a V with a short stem below and a curled right arm", "pua": "E031"},
+    {"id": "ki",  "sound": "ki",  "figure": "Fig. 9", "shape": "an inverted Y: a short upright on the apex, the feet turning out flat", "pua": "E032"},
     {"id": "tsu", "sound": "tsu", "figure": "Fig. 9", "shape": "bar leading into a backwards 3", "pua": "E033"},
     {"id": "chi", "sound": "chi", "figure": "Fig. 9", "shape": "bar leading into a reversed S (extremely rare, as in hachi)", "pua": "E034"}
   ],
-  "n_hook": {"sound": "n (final)", "figure": "Fig. 8", "shape": "a small cup on top of the initial's stem, with the stem's own top as its right arm", "pua": "E040", "note": "Replaces any other final. With uu, ei, ou it also removes the lengthening, so un, en, on use the uu, ei, ou marks."},
-  "nigori": {"figure": "Fig. 3", "shape": "two short diagonal ticks at the upper right of the stem, as in kana", "pua": "E041", "applies_to": ["k", "s", "t", "h"]},
+  "n_hook": {"sound": "n (final)", "figure": "Fig. 8", "shape": "a cup hanging at the top left of the initial's stem, the stem's top being its right arm; on s and r it is cut into the left end of the bar", "pua": "E040", "note": "Replaces any other final. With uu, ei, ou it also removes the lengthening, so un, en, on use the uu, ei, ou marks."},
+  "nigori": {"figure": "Fig. 3", "shape": "two short strokes, well apart, at the upper right of the stem, as in kana", "pua": "E041", "applies_to": ["k", "s", "t", "h"]},
   "extensions": {
     "note": "Not in the paper. Added so that ordinary Sino-Japanese can be written; each is decided in data/decisions.md and is a one-line change to reverse.",
     "initials": [
