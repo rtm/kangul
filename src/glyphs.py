@@ -24,18 +24,20 @@ def arc(cx, cy, rx, ry, a0, a1, n=28):
     return pts
 
 
-def spline(points, n=10):
-    """Catmull-Rom curve through the points, for the hand-drawn curves."""
-    p = [points[0], *points, points[-1]]
-    out = []
-    for i in range(1, len(p) - 2):
-        p0, p1, p2, p3 = p[i - 1], p[i], p[i + 1], p[i + 2]
-        for j in range(n):
-            t = j / n
-            out.append(tuple(0.5 * ((2 * p1[k]) + (-p0[k] + p2[k]) * t +
-                                    (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t * t +
-                                    (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t ** 3) for k in (0, 1)))
-    out.append(points[-1])
+def bezier(start, *parts, steps=48):
+    """A stroke as a chain of cubic Béziers. Each part is (control, control, end) for a curve, or a point
+    for a straight run. Neighbouring controls are kept in line with their joint, so the stroke stays smooth."""
+    out = [start]
+    for part in parts:
+        if not isinstance(part[0], tuple):
+            out.append(part)
+            continue
+        p0, (c1, c2, p3) = out[-1], part
+        for i in range(1, steps + 1):
+            t = i / steps
+            u = 1 - t
+            out.append(tuple(u ** 3 * p0[k] + 3 * u * u * t * c1[k] + 3 * u * t * t * c2[k] + t ** 3 * p3[k]
+                             for k in (0, 1)))
     return out
 
 
@@ -47,7 +49,8 @@ H_LEFT = -60
 
 INITIAL_MARKS = {
     # A: the stem curls over to the right into an open loop
-    "": [spline([(0, 14), (7, 5), (18, 0), (32, 1), (43, 10), (43, 23), (34, 32), (22, 35), (13, 33), (12, 25)], 6)],
+    "": [bezier((0, 14), ((0, 6), (10, 0), (23, 0)), ((34, 0), (44, 7), (44, 18)), ((44, 28), (35, 35), (24, 35)),
+                ((16, 35), (12, 31), (12, 25)))],
     "k": [],
     "s": [[(-75, 30), (0, 0)]],
     "t": [[(0, 38), (65, 38)]],
@@ -55,15 +58,15 @@ INITIAL_MARKS = {
     "h": [[(H_LEFT, 0), (H_LEFT, STEM_END)]],
     "m": [[(-38, 28), (38, 28)], [(-38, 60), (38, 60)]],
     "r": [[(-40, 0), (46, 0)], [(46, 0), (14, 30)]],          # neither the stem nor the diagonal touches the other
-    "y": [spline([(-26, 120), (-21, 82), (-12, 55), (3, 36), (14, 28), (25, 28), (38, 36), (51, 54)])],
+    "y": [bezier((-26, 120), ((-23, 78), (-12, 48), (5, 34)), ((16, 25), (34, 25), (51, 54)))],
     # W is a whole syllable (wa): an e-shaped loop across the stem, with a sweeping tail, stands in for the vowel.
-    "w": [spline([(-8, 117), (20, 117), (31, 112), (34, 103), (30, 93), (14, 84), (-3, 83), (-24, 90), (-39, 103),
-                  (-42, 117), (-35, 129), (-20, 138), (-3, 143), (14, 142), (41, 138), (68, 129), (88, 120),
-                  (102, 109)], 6)],
+    "w": [bezier((-8, 117), (18, 117), ((28, 117), (34, 111), (34, 102)), ((34, 91), (18, 83), (0, 83)),
+                 ((-23, 83), (-42, 99), (-42, 116)), ((-42, 132), (-20, 143), (2, 143)),
+                 ((40, 143), (80, 128), (102, 109)))],
 }
 INITIAL_STEM_TOP = {"": 14, "r": 13}      # A's stem starts where the loop begins; r's stops short of the bar
 # over the a and uu loops the y arc is flatter and wider, to stay clear of them (Table 1)
-Y_FLAT = [spline([(-50, 76), (-32, 54), (-10, 34), (12, 25), (35, 32), (52, 52)])]
+Y_FLAT = [bezier((-50, 76), ((-34, 52), (-14, 26), (10, 26)), ((26, 26), (40, 36), (52, 52)))]
 # two straight strokes, the author's choice: the scan of Fig. 3 turns their tails down
 NIGORI_DOTS = [[(29, 3), (45, 21)], [(49, -9), (65, 9)]]
 # Extension, not in the paper: the p sounds take a small circle in the nigori position, as hiragana and
@@ -78,13 +81,15 @@ N_CUP = {"": (0, 3), "k": (0, -5), "t": (0, -5), "w": (0, -5), "n": (-36, -5), "
 N_STEM_TOP = {"m": -20}          # m's stem grows upward to make room above its bars
 # s and r have no stem top free: the cup is cut into the left end of the bar, replacing the plain initial.
 N_INITIAL_MARKS = {
-    "s": [[(-78, 13), (-78, 49), (-46, 49), (-46, 19), (0, 0)]],
-    "r": [[(-68, 0), (-68, 31), (-36, 31), (-36, 0), (46, 0)], [(46, 0), (14, 30)]],
+    "s": [bezier((-78, 13), ((-78, 61), (-46, 61), (-46, 19)), (0, 0))],
+    "r": [bezier((-68, 0), ((-68, 41), (-36, 41), (-36, 0)), (46, 0)), [(46, 0), (14, 30)]],
 }
 
 
 def cup(x, top):
-    return [(x - 33, top), (x - 33, top + 35), (x, top + 35)]
+    """Down the left, round the bottom and up into the stem. Rounded as handwriting would have it, the
+    author's choice: the paper's plotter drew it nearly square."""
+    return bezier((x - 33, top), ((x - 33, top + 46), (x, top + 46), (x, top + 14)))
 
 
 # --- vowels (Figs. 4, 6, 7) -------------------------------------------------------------
@@ -92,30 +97,31 @@ def cup(x, top):
 def _a(short_tick=False):
     # Fig. 4: one curved stroke over the stem. From a tick at the upper right it runs down to the stem's
     # foot, round the left side, over the top and out into a tail.
-    stroke = [(49, 59), (50, 71), (44, 86), (41, 96), (34, 115), (23, 130), (10, 142), (-3, 145), (-16, 143),
-              (-30, 135), (-40, 124), (-41, 113), (-34, 100), (-16, 88), (0, 85), (22, 87), (41, 96), (53, 102),
-              (63, 112), (72, 118)]
     if short_tick:          # under y the tick is cut short to clear the arc (Table 1)
-        stroke[:2] = [(49, 74)]
-    top = stroke.index((0, 85))
+        start, tick = (48, 74), ((47, 81), (44, 89), (41, 96))
+    else:
+        start, tick = (49, 59), ((51, 72), (46, 84), (41, 96))
+    body = [tick, ((34, 113), (19, 145), (-4, 145)), ((-24, 145), (-41, 130), (-41, 115)),
+            ((-41, 99), (-22, 85), (0, 85))]
+    tail = [((30, 85), (48, 96), (56, 104)), ((62, 110), (66, 114), (73, 118))]
     # before a final the tail and the curve over the top give way to one straight bar (Table 2, ai)
-    return {"stem_end": STEM_END, "lines": [spline(stroke, 6)],
-            "final_lines": [spline(stroke[:top + 1], 6), [(0, 85), (55, 85)]], "right": 55}
+    return {"stem_end": STEM_END, "lines": [bezier(start, *body, *tail)],
+            "final_lines": [bezier(start, *body), [(0, 85), (55, 85)]], "right": 55}
 
 
 def _i():
-    bowl = spline([(0, 75), (-17, 81), (-35, 96), (-42, 117), (-35, 134), (-14, 146), (16, 147), (39, 137),
-                   (50, 122), (52, 106)], 6)
+    bowl = bezier((0, 75), ((-24, 80), (-42, 97), (-42, 117)), ((-42, 135), (-22, 147), (3, 147)),
+                  ((31, 147), (52, 131), (52, 106)))
     # before a final on the top line, the bowl's end carries on up into the lead-in bar
-    lead = spline([(52, 106), (54, 94), (60, 87), (68, 85)], 6)
+    lead = bezier((52, 106), ((52, 92), (58, 85), (70, 85)))
     return {"stem_end": 75, "lines": [bowl], "right": 52, "final_right": 66, "lead": lead,
             "top_attach": 68, "bottom_attach": 16}
 
 
 def _d_bowl():
     """Fig. 4's UU: a loop down and to the left, coming back up to cross the stem."""
-    return spline([(0, 127), (-4, 135), (-14, 142), (-23, 145), (-32, 141), (-40, 132), (-44, 122), (-44, 111),
-                   (-37, 100), (-28, 92), (-16, 86), (0, 85)], 6)
+    return bezier((0, 127), ((0, 136), (-12, 145), (-22, 145)), ((-33, 145), (-44, 130), (-44, 117)),
+                  ((-44, 99), (-24, 85), (0, 85)))
 
 
 def _uu(bar_len=40):
@@ -128,7 +134,8 @@ def _u():
             "top_attach": 40, "bottom_attach": 40, "final_right": 45}
 
 
-EI_STROKE = [(0, 112), (22, 90), (30, 89), (56, 137), (64, 143), (77, 142), (99, 92)]
+EI_STROKE = bezier((0, 112), (19, 93), ((24, 88), (31, 87), (35, 95)), (55, 133),
+                   ((59, 141), (63, 143), (69, 143)), ((76, 143), (79, 140), (82, 133)), (99, 92))
 
 
 def _ei():
@@ -152,9 +159,7 @@ def _o():
 
 def _cup(left, right):
     """Fig. 7's small ya and yuu: a little loop hanging under the bar."""
-    w = right - left
-    return [(left, 85), (left + 0.05 * w, 97), (left + 0.32 * w, 108), (left + 0.64 * w, 109), (right - 0.03 * w, 99),
-            (right, 85)]
+    return bezier((left, 85), ((left, 117), (right, 117), (right, 85)))
 
 
 def _ya():
@@ -174,17 +179,17 @@ def _yuu():
 
 def _you():
     # the diagonal carries on into a loop, crosses itself and leaves a short tail
-    stroke = spline([(61, 97), (74, 84), (88, 78), (98, 65), (96, 52), (85, 45), (73, 45), (61, 50), (56, 62),
-                     (61, 75), (73, 82), (91, 86), (109, 90)], 6)
-    return {"stem_end": STEM_END, "lines": [[(0, STEM_END), (61, 97)], stroke], "right": 109}
+    loop = bezier((61, 97), ((73, 88), (99, 80), (99, 61)), ((99, 51), (89, 45), (78, 45)),
+                  ((66, 45), (56, 52), (56, 63)), ((56, 80), (84, 86), (109, 90)))
+    return {"stem_end": STEM_END, "lines": [[(0, STEM_END), (61, 97)], loop], "right": 109}
 
 
 def _yu():
     # the remover's foot loops to the left, crosses itself and turns down on the right
     d = _u()
     d["lines"] = [d["lines"][0], [(0, 85), (40, 85), (40, 121)],
-                  spline([(40, 121), (39, 134), (36, 143), (26, 147), (19, 143), (17, 133), (23, 125), (33, 121),
-                          (48, 120), (59, 125), (63, 133), (63, 147)], 6)]
+                  bezier((40, 121), ((40, 137), (37, 147), (27, 147)), ((21, 147), (17, 142), (17, 135)),
+                         ((17, 126), (30, 120), (45, 120)), ((57, 120), (63, 128), (63, 136)), (63, 147))]
     d["right"], d["final_right"] = 63, 68
     return d
 
@@ -192,8 +197,8 @@ def _yu():
 def _yo():
     d = _o()
     d["lines"] = [[(0, STEM_END - 5), (74, 85), (74, 132)],
-                  spline([(74, 132), (74, 148), (69, 158), (58, 160), (54, 153), (55, 143), (63, 137), (74, 134),
-                          (87, 134), (95, 141), (98, 149), (98, 161)], 6)]
+                  bezier((74, 132), ((74, 150), (72, 160), (63, 160)), ((57, 160), (54, 156), (54, 150)),
+                         ((54, 141), (66, 134), (80, 134)), ((92, 134), (98, 141), (98, 149)), (98, 161))]
     d["right"], d["final_right"] = 98, 103
     return d
 
@@ -206,8 +211,8 @@ VOWEL_MARKS = {
 
 # --- final sounds (Fig. 9) ---------------------------------------------------------------
 #
-# Each mark is the centerline of the scan's Fig. 9, found by scripts/trace_fig9.py and trimmed by
-# hand where the thinning left spurs. Coordinates are scan pixels, y down, with the origin at the
+# Each mark follows the centerline of the scan's Fig. 9 (scripts/trace_fig9.py prints it), redrawn
+# as Béziers. Coordinates are scan pixels, y down, with the origin at the
 # far end of the dotted lead-in: the left end of the solid bar (i, tsu, ku, chi), or the foot of the
 # rising stroke (ki). The lead-in itself is not drawn. It says where the stroke joins the vowel mark,
 # so a final starts level with the top of the vowel mark (y = FINAL_TOP_Y), or, for ki, with its
@@ -222,21 +227,24 @@ FINAL_GAP = 8
 FIG9 = {
     # lines, join = x (scan px) where the lead-in bar ends and the mark's own shape begins, from = "top" | "bottom"
     "i": {"lines": [[(0, 0), (94, 0)],
-                    [(67, 6), (52, 18), (43, 34), (43, 56), (53, 74), (61, 81), (75, 86), (87, 91), (103, 91), (123, 84), (128, 80)]],
+                    bezier((68, 2), ((52, 12), (43, 27), (43, 45)), ((43, 70), (65, 91), (95, 91)),
+                           ((108, 91), (119, 87), (128, 80)))],
           "join": 58, "from": "top"},
     "tsu": {"lines": [[(0, 0), (89, 0)],
-                      [(56, 2), (49, 12), (46, 20), (46, 32), (53, 41), (60, 49), (58, 53), (46, 64), (45, 82), (53, 90), (65, 97), (86, 97), (103, 87)],
+                      bezier((58, 1), ((49, 10), (46, 18), (46, 27)), ((46, 38), (52, 44), (61, 49))),
+                      bezier((61, 49), ((51, 55), (45, 63), (45, 73)), ((45, 88), (57, 97), (73, 97)),
+                             ((85, 97), (95, 93), (103, 87))),
                       [(60, 49), (83, 48)]],
             "join": 56, "left": 45, "from": "top"},
-    # the scan's arms run side by side just above the stem; at the font's weight that slot clogs, so
-    # they meet in one point
-    "ku": {"lines": [[(0, 0), (22, 1), (47, 25), (59, 45), (65, 60), (70, 76), (70, 93)],
-                     [(70, 76), (75, 60), (82, 44), (92, 27), (99, 20), (110, 14), (126, 14)]],
+    "ku": {"lines": [bezier((0, 0), (22, 0), ((40, 3), (70, 46), (70, 76)), (70, 93)),
+                     bezier((70, 76), ((70, 48), (94, 14), (126, 14)))],
            "join": 22, "from": "top"},
-    "ki": {"lines": [[(0, 0), (16, -5), (38, -27), (49, -41), (50, -62)],
-                     [(49, -41), (53, -38), (58, -34), (61, -27), (79, -9), (92, -3), (123, -4)]],
+    "ki": {"lines": [bezier((0, 0), ((26, -2), (49, -22), (49, -41)), (49, -62)),
+                     bezier((49, -41), ((49, -20), (78, -3), (123, -3)))],
            "join": 0, "from": "bottom"},
-    "chi": {"lines": [[(0, 0), (44, 0), (45, 40), (42, 42), (23, 42), (14, 45), (5, 53), (2, 70), (3, 85), (10, 95), (19, 99), (40, 101), (55, 99), (70, 94), (87, 83)]],
+    "chi": {"lines": [bezier((0, 0), (44, 0), (45, 38), ((45, 41), (43, 42), (40, 42)), (24, 42),
+                             ((10, 43), (2, 55), (2, 72)), ((2, 92), (16, 101), (38, 101)),
+                             ((56, 101), (74, 94), (87, 83)))],
             "join": 44, "left": 2, "from": "top"},
     # Extension, not in the paper: a doubled consonant (small tsu in kana). A bar with a short stroke hanging
     # from its middle, unlike any of the five above.

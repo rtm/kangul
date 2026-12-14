@@ -9,6 +9,8 @@
 - *h* (and *b*, *p*): the left stem stands clear of the vowel mark instead of touching its loop.
 - The *ku* final's two arms meet in a single point above the stem; the slot between them clogged.
 - Finals join their vowel: after *i* the bowl's end carries up into the final's bar, and after *yu* and *yo* the bar starts on the upright. It used to float beside them.
+- Every curved stroke is now drawn as Bézier curves and the font stores true curves, not polygons; it is also smaller.
+- The *n* hook is a rounded, handwritten cup (the paper draws it nearly square).
 - The *u* and *e* mapping is unchanged: it follows Fig. 4 (*e* is the *ei* shape plus the vowel remover, *u* the *uu* shape plus the remover).
 
 ## 0.2.0
