@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from fontTools.fontBuilder import FontBuilder          # noqa: E402
 from fontTools.pens.ttGlyphPen import TTGlyphPen       # noqa: E402
+from shapely.affinity import translate                 # noqa: E402
 from shapely.geometry import LineString, Point         # noqa: E402
 from shapely.geometry.polygon import orient            # noqa: E402
 from shapely.ops import unary_union                    # noqa: E402
@@ -120,7 +121,8 @@ def advance(geom):
 
 
 def syllable_geometry(initial, rime):
-    return outline(place(G.syllable_lines(initial, rime)))
+    geom = outline(place(G.syllable_lines(initial, rime)))
+    return translate(geom, max(0, -geom.bounds[0]))     # keep a wide initial off the letter before
 
 
 # --- loose marks ---------------------------------------------------------------------
@@ -146,7 +148,7 @@ def loose_marks():
         out.append((f"vowel-{v.lower()}", 0xE020 + i, [[(0, 0), (0, d["stem_end"])], *d["lines"]]))
     for i, f in enumerate(["i", "ku", "ki", "tsu", "chi", "q"]):
         out.append((f"final-{f}", 0xE030 + i, G.final_mark(f)))
-    out.append(("n-hook", 0xE040, [G.cup(0, 0), [(0, 0), (0, 14)]]))
+    out.append(("n-hook", 0xE040, [G.free_cup(0, 0)]))
     out.append(("nigori", 0xE041, G.NIGORI_DOTS))
     out.append(("handakuten", 0xE042, G.HANDAKUTEN))
     return out

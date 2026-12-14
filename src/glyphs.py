@@ -43,9 +43,15 @@ def bezier(start, *parts, steps=48):
 
 # --- initials (Fig. 2): decorations on the stem; the stem itself is drawn by the rime ---
 
-# h's left stem stands clear of the vowel marks' loops, which reach x = -44: the author's choice, the
-# paper draws them touching
-H_LEFT = -60
+H_LEFT = -32    # h's left stem, as near the main one as the paper has it
+H_CLEAR = 16    # but at least this far beyond a vowel mark that reaches left
+N_GAP = 20      # from h's left stem to the n cup beside it
+
+
+def h_stem(x):
+    return [(x, 0), (x, STEM_END)]
+
+
 
 INITIAL_MARKS = {
     # A: the stem curls over to the right into an open loop
@@ -55,7 +61,7 @@ INITIAL_MARKS = {
     "s": [[(-75, 30), (0, 0)]],
     "t": [[(0, 38), (65, 38)]],
     "n": [[(-36, 0), (-36, 85), (0, 5)]],
-    "h": [[(H_LEFT, 0), (H_LEFT, STEM_END)]],
+    "h": [h_stem(H_LEFT)],
     "m": [[(-38, 28), (38, 28)], [(-38, 60), (38, 60)]],
     "r": [[(-40, 0), (46, 0)], [(46, 0), (14, 30)]],          # neither the stem nor the diagonal touches the other
     "y": [bezier((-26, 120), ((-23, 78), (-12, 48), (5, 34)), ((16, 25), (34, 25), (51, 54)))],
@@ -77,7 +83,7 @@ DIACRITIC_MARKS = {"nigori": NIGORI_DOTS, "handakuten": HANDAKUTEN}
 
 # The n hook is a cup hanging at the top left of a stem, whose own top is the cup's right arm (Fig. 8, Table 3).
 # For each initial: the x of that stem and the y of the cup's top.
-N_CUP = {"": (0, 3), "k": (0, -5), "t": (0, -5), "w": (0, -5), "n": (-36, -5), "h": (H_LEFT, -5), "m": (0, -22)}
+N_CUP = {"": (0, 3), "k": (0, -5), "t": (0, -5), "w": (0, -5), "n": (-36, -5), "m": (0, -22)}
 N_STEM_TOP = {"m": -20}          # m's stem grows upward to make room above its bars
 # s and r have no stem top free: the cup is cut into the left end of the bar, replacing the plain initial.
 N_INITIAL_MARKS = {
@@ -90,6 +96,11 @@ def cup(x, top):
     """Down the left, round the bottom and up into the stem. Rounded as handwriting would have it, the
     author's choice: the paper's plotter drew it nearly square."""
     return bezier((x - 33, top), ((x - 33, top + 46), (x, top + 46), (x, top + 14)))
+
+
+def free_cup(x, top):
+    """The cup on its own, its right arm drawn to the top where a stem would otherwise serve."""
+    return cup(x, top) + [(x, top)]
 
 
 # --- vowels (Figs. 4, 6, 7) -------------------------------------------------------------
@@ -307,6 +318,11 @@ def syllable_lines(initial, rime):
             lines += Y_FLAT
         elif rime.n and base in N_INITIAL_MARKS:
             lines += N_INITIAL_MARKS[base]
+        elif base == "h":
+            x = min(H_LEFT, min(x for line in vowel_lines for x, _ in line) - H_CLEAR)
+            lines.append(h_stem(x))
+            if rime.n:
+                lines.append(free_cup(x - N_GAP, -5))
         else:
             lines += INITIAL_MARKS[base]
         lines += vowel_lines

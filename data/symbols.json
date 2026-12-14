@@ -49,7 +49,7 @@
     {"id": "tsu", "sound": "tsu", "figure": "Fig. 9", "shape": "bar leading into a backwards 3", "pua": "E033"},
     {"id": "chi", "sound": "chi", "figure": "Fig. 9", "shape": "bar leading into a reversed S (extremely rare, as in hachi)", "pua": "E034"}
   ],
-  "n_hook": {"sound": "n (final)", "figure": "Fig. 8", "shape": "a cup hanging at the top left of the initial's stem, the stem's top being its right arm; on s and r it is cut into the left end of the bar", "pua": "E040", "note": "Replaces any other final. With uu, ei, ou it also removes the lengthening, so un, en, on use the uu, ei, ou marks."},
+  "n_hook": {"sound": "n (final)", "figure": "Fig. 8", "shape": "a cup hanging at the top left of the initial's stem, the stem's top being its right arm; on s and r it is cut into the left end of the bar; beside the left stem of h it stands free", "pua": "E040", "note": "Replaces any other final. With uu, ei, ou it also removes the lengthening, so un, en, on use the uu, ei, ou marks."},
   "nigori": {"figure": "Fig. 3", "shape": "two short straight strokes, side by side, at the upper right of the stem, as in kana", "pua": "E041", "applies_to": ["k", "s", "t", "h"]},
   "extensions": {
     "note": "Not in the paper. Added so that ordinary Sino-Japanese can be written; each is decided in data/decisions.md and is a one-line change to reverse.",

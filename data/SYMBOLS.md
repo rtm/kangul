@@ -84,7 +84,7 @@ Fig. 9 draws each final with a dotted lead-in; in Table 2's *ai* and *ui* the le
 
 *wai* and *waku* (W plus ..I and ..KU) are also extensions. See [decisions.md](decisions.md).
 
-The n hook is a cup at the top left of the initial's first stroke (cut into the bar on s and r). It replaces any other final, and with *uu*, *ei*, *ou* it also removes the lengthening, so *un*, *en*, *on* are written on the UU, EI, OU marks (p. 12). Nothing beginning with *y* takes it.
+The n hook is a cup at the top left of the initial's first stroke (cut into the bar on s and r, standing free beside the left stem of h). It replaces any other final, and with *uu*, *ei*, *ou* it also removes the lengthening, so *un*, *en*, *on* are written on the UU, EI, OU marks (p. 12). Nothing beginning with *y* takes it.
 
 ## Rules (pp. 10–12)
 
