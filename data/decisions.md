@@ -96,6 +96,6 @@ Coverage against the on'yomi in the Kanjiism readings list: 307 of 307 distinct 
 
 ## Still drawn by eye
 
-- The *a* mark's flick, the *y* arc, the direction of the *r* diagonal, where the n hook goes on *s* and *r* (on the first stroke, as the paper says), and the length of the second stem of *h* in the combinations. All read from the Figures and Tables at 260 dpi.
+- The *a* mark's bowl, tick and tail and the *uu* mark's d-shaped bowl (both from Fig. 4), the *y* arc, the direction of the *r* diagonal, where the n hook goes on *s* and *r* (on the first stroke, as the paper says), and the length of the second stem of *h* in the combinations. All read from the Figures and Tables at 260 dpi.
 - The statistical diagrams (Dia. 1–7) are bar charts with no legible counts; none of the numbers were recovered.
 - `kana-mat.pl` is a generic adjacent-character bigram counter. Nothing in it classifies pronunciations by initial, vowel and final, which is what the paper's analysis does, so its link to the paper is unconfirmed.

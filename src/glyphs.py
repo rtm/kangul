@@ -75,9 +75,13 @@ def n_hook(initial):
 # --- vowels (Figs. 4, 6, 7) -------------------------------------------------------------
 
 def _a():
-    ell = arc(0, 115, 40, 30, 90, 90 + 360, 40)
-    flick = spline([(38, 72), (24, 94), (16, 108), (30, 114), (52, 120)])
-    return {"stem_end": STEM_END, "lines": [ell, flick], "right": 55}
+    # Fig. 4: up the right side from the stem's foot to a tick, then round the left side and over the top
+    # into a tail. The tail is kept apart because a final's bar takes its place.
+    tick = [(48, 58), (46, 84), (43, 100)]
+    bowl = spline([(43, 100), (38, 122), (27, 134), (13, 144), (0, 145), (-15, 145), (-29, 137), (-40, 127),
+                   (-42, 116), (-39, 107), (-29, 96), (-15, 86), (0, 85), (18, 87), (31, 94), (43, 100)], 6)
+    tail = spline([(43, 100), (54, 105), (62, 111), (73, 119)], 6)
+    return {"stem_end": STEM_END, "lines": [tick + bowl, tail], "right": 55}
 
 
 def _i():
@@ -85,14 +89,18 @@ def _i():
     return {"stem_end": 80, "lines": [bowl], "right": 40}
 
 
+def _d_bowl():
+    """Fig. 4's UU: the stem does not run to the foot but curls round through the bowl into the bar, as in a d."""
+    return spline([(0, 120), (-4, 135), (-17, 145), (-29, 144), (-40, 133), (-46, 121), (-46, 108),
+                   (-38, 96), (-27, 87), (-10, 85), (0, 85)], 6)
+
+
 def _uu(bar_len=40):
-    circle = arc(-20, 115, 20, 30, 0, 360, 36)
-    return {"stem_end": STEM_END, "lines": [circle, [(0, 85), (bar_len, 85)]], "right": bar_len}
+    return {"stem_end": 120, "lines": [_d_bowl(), [(0, 85), (bar_len, 85)]], "right": bar_len}
 
 
 def _u():
-    circle = arc(-20, 115, 20, 30, 0, 360, 36)
-    return {"stem_end": STEM_END, "lines": [circle, [(0, 85), (40, 85), (40, STEM_END)]], "right": 40,
+    return {"stem_end": 120, "lines": [_d_bowl(), [(0, 85), (40, 85), (40, STEM_END)]], "right": 40,
             "bottom_attach": 40}
 
 

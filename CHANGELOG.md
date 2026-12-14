@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- *a* and *uu* (and the *u* built on it) redrawn to Fig. 4: *a* is a single bowl with a tick and a tail, and the *uu* stem curls round into its bar instead of crossing a separate oval.
+
 ## 0.2.0
 
 - Decisions recorded for every question the paper leaves open (`data/decisions.md`, replacing `open-questions.md`).
