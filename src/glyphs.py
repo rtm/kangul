@@ -60,7 +60,8 @@ INITIAL_MARKS = {
 INITIAL_STEM_TOP = {"": 14, "r": 13}      # A's stem starts where the loop begins; r's stops short of the bar
 # over the a and uu loops the y arc is flatter and wider, to stay clear of them (Table 1)
 Y_FLAT = [spline([(-50, 76), (-32, 54), (-10, 34), (12, 25), (35, 32), (52, 52)])]
-NIGORI_DOTS = [[(21, 2), (35, 16), (36, 25)], [(49, -14), (63, 0), (64, 9)]]
+# two straight strokes, the author's choice: the scan of Fig. 3 turns their tails down
+NIGORI_DOTS = [[(29, 3), (45, 21)], [(49, -9), (65, 9)]]
 # Extension, not in the paper: the p sounds take a small circle in the nigori position, as hiragana and
 # katakana do (handakuten).
 HANDAKUTEN = [arc(36, 6, 12, 12, 0, 360, 24)]
