@@ -59,6 +59,8 @@ The paper rules out *n* after an *initial* y ("no sound beginning with y ends in
 
 Everything here is an addition so that ordinary Sino-Japanese can be written. All are marked as extensions in the data (`"source": "extension"`), in the specimen (tinted cells) and in `data/symbols.json`. New code points are appended after the paper's, so none of the paper's characters moved.
 
+E1–E3 are settled as drawn, shapes included.
+
 ### E1. Doubled consonants (small tsu) (design)
 
 Sino-Japanese doubles a consonant only where a final (*ku*, *ki*, *tsu*, *chi*) meets a voiceless consonant: *gakkou*, *ippon*, *shuppatsu*. The syllable that carries it is still one syllable, and the Kanjiism readings list has eight of them standing alone (*gaxtsu*, *haxtsu*, ...).
