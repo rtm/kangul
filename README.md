@@ -28,7 +28,7 @@ Windows: right-click `dist/NewKana.ttf`, choose Install. macOS: open it and choo
 
 **The input page.** Open `ime/index.html`. Type the reading in Hepburn or kunrei romaji: `kou`, `shou`, `kyaku`, `kan`, `jukugo`. `kou`, `koo` and `kō` are all *ou*. A final *n* belongs to the next syllable if a vowel follows (`shina` is *shi na*). An apostrophe or hyphen splits a run that would be one character (`ki'chi` is two; `kichi` is one). A doubled consonant (or `q`, or `xtsu`) is the final of the syllable before it: `gakkou` is *gak* + *kou*. The page copies the text, ready to paste.
 
-**The Keyman keyboard.** Install [Keyman](https://keyman.com), then open `dist/new_kana.kmp` (double-click). It installs the keyboard and the font and turns romaji into New Kana as you type, in any app. See [`keyboard/README.md`](keyboard/README.md); it has been compiled and its rules simulated, but not yet run inside Keyman itself.
+**The Keyman keyboard.** Install [Keyman](https://keyman.com), then open `dist/new_kana.kmp` (double-click). It installs the keyboard and the font and turns romaji into New Kana as you type, in any app. See [`keyboard/README.md`](keyboard/README.md). It converts in Keyman for Windows; the font has no Latin letters yet, so letters still waiting to convert do not show in the New Kana font.
 
 ## Building
 
@@ -59,4 +59,4 @@ python scripts/preview.py     # redraws Tables 1-3 and others into build/
 
 ## Status
 
-Version 0.2. Before 1.0: run the keyboard in Keyman, hand-refine the strokes the paper draws only once, and have the extensions looked over (`data/decisions.md`).
+Version 0.2. Before 1.0: give the font Latin letters, check more of the keyboard by hand in Keyman, hand-refine the strokes the paper draws only once, and have the extensions looked over (`data/decisions.md`).

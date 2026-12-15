@@ -2,7 +2,7 @@
 
 The input page in `ime/` only types into itself. To type New Kana into any other app, the proposal is a [Keyman](https://keyman.com) keyboard: it runs on Windows, macOS, Linux and phones, takes ordinary keys, and replaces what you type with New Kana characters as you go. This is the route the Sēbō Script project already identified for the same reason.
 
-`source/new_kana.kmn` here is generated from the syllable table (`python keyboard/build_kmn.py`), so it cannot drift from the font. The folder is a Keyman Developer project (`new_kana.kpj`) whose package (`source/new_kana.kps`) bundles the compiled keyboard, the font and the licenses into `new_kana.kmp`. It compiles and packages cleanly with `kmc` 18.0.255, with warnings treated as errors. It has **not** been run inside Keyman yet; see Status.
+`source/new_kana.kmn` here is generated from the syllable table (`python keyboard/build_kmn.py`), so it cannot drift from the font. The folder is a Keyman Developer project (`new_kana.kpj`) whose package (`source/new_kana.kps`) bundles the compiled keyboard, the font and the licenses into `new_kana.kmp`. It compiles and packages cleanly with `kmc` 18.0.255, with warnings treated as errors. It converts in Keyman for Windows; see Status for how far that has been tried.
 
 ## How it types
 
@@ -39,7 +39,8 @@ About 3,200 rules in all, most of them family 5 (every doubled-consonant syllabl
 
 - Compiles and packages cleanly with `kmc` 18.0.255: `npx @keymanapp/kmc@18.0.255 build keyboard/new_kana.kpj` writes `keyboard/build/new_kana.kmp` (keyboard, font, licenses; copied to `dist/new_kana.kmp`).
 - `keyboard/simulate.py` reads the generated `.kmn` and plays typed keys through it with Keyman's longest-context-first matching. `keyboard/check.py` runs it: every one of the font's spellings types to its one character; the sample jukugo, the tricky words and the doubled-consonant words match the input page; 1,997 of 2,000 random runs match.
-- That tests the generator, not Keyman. Not yet done: installing the package in Keyman and typing into a real app, which needs Keyman for Windows on a machine with a desktop session. Nothing in this repository can do that unattended.
+- That tests the generator, not Keyman. By hand, on Windows 11 with Keyman 18.0.255, typing into Notepad produces New Kana characters. The spellings and words above have not been checked one by one in Keyman.
+- The font has no Latin letters, so in an app set to the New Kana font the letters still waiting to convert can show as nothing.
 
 ## Using it
 

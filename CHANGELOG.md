@@ -13,6 +13,7 @@
 - The *n* hook is a rounded, handwritten cup (the paper draws it nearly square).
 - *h* (and *b*, *p*): the two stems are as close as in the paper wherever the vowel mark leaves room, and the *n* cup stands free of the left one (the paper joins them).
 - The *u* and *e* mapping is unchanged: it follows Fig. 4 (*e* is the *ei* shape plus the vowel remover, *u* the *uu* shape plus the remover).
+- The Keyman keyboard has now been run: it converts in Notepad on Windows 11 with Keyman 18.0.255.
 
 ## 0.2.0
 
