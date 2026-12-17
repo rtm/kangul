@@ -160,6 +160,6 @@ test("a doubled letter only counts as a doubled consonant when the same consonan
   assert.strictEqual(explain("kak")[1].entry, null);
 });
 
-test("every reading in the Kanjiism list that the paper's rules leave out is now one character", () => {
+test("every on'yomi reading that the paper's rules leave out is now one character", () => {
   for (const r of ["gaxtsu", "kaxtsu", "jixtsu", "saxtsu", "naxtsu", "haxtsu", "hoxtsu", "boxtsu", "pa", "wai", "waku"]) one(r);
 });

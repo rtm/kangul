@@ -1,6 +1,6 @@
 # Typing New Kana anywhere: a Keyman keyboard
 
-The input page in `ime/` only types into itself. To type New Kana into any other app, the proposal is a [Keyman](https://keyman.com) keyboard: it runs on Windows, macOS, Linux and phones, takes ordinary keys, and replaces what you type with New Kana characters as you go. This is the route the Sēbō Script project already identified for the same reason.
+The input page in `ime/` only types into itself. To type New Kana into any other app, the proposal is a [Keyman](https://keyman.com) keyboard: it runs on Windows, macOS, Linux and phones, takes ordinary keys, and replaces what you type with New Kana characters as you go.
 
 `source/new_kana.kmn` here is generated from the syllable table (`python keyboard/build_kmn.py`), so it cannot drift from the font. The folder is a Keyman Developer project (`new_kana.kpj`) whose package (`source/new_kana.kps`) bundles the compiled keyboard, the font and the licenses into `new_kana.kmp`. It compiles and packages cleanly with `kmc` 18.0.255, with warnings treated as errors. It converts in Keyman for Windows; see Status for how far that has been tried.
 

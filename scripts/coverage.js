@@ -1,5 +1,5 @@
-// Dev aid: how much of a list of on'yomi (Hepburn romaji, one per line or a Kanjiism readings.tsv)
-// the font covers. Usage: node scripts/coverage.js path/to/readings.tsv
+// Dev aid: how much of a list of on'yomi the font covers. The list is a TSV with a header row,
+// the Hepburn reading in column 3 and "On" in column 4. Usage: node scripts/coverage.js readings.tsv
 const fs = require("fs");
 const { explain } = require("../src/romanize.js");
 

@@ -63,7 +63,7 @@ E1–E3 are settled as drawn, shapes included.
 
 ### E1. Doubled consonants (small tsu) (design)
 
-Sino-Japanese doubles a consonant only where a final (*ku*, *ki*, *tsu*, *chi*) meets a voiceless consonant: *gakkou*, *ippon*, *shuppatsu*. The syllable that carries it is still one syllable, and the Kanjiism readings list has eight of them standing alone (*gaxtsu*, *haxtsu*, ...).
+Sino-Japanese doubles a consonant only where a final (*ku*, *ki*, *tsu*, *chi*) meets a voiceless consonant: *gakkou*, *ippon*, *shuppatsu*. The syllable that carries it is still one syllable, and eight of them occur as readings on their own (*gaxtsu*, *haxtsu*, ...).
 
 **Decision:** a new final mark, **..Q**, a bar with a short stroke hanging from its middle, after the vowel mark like any other final. It is a final in the model, so it takes the plain vowel marks (item 3) and all initials. One character per syllable is kept: *gakkou* is two characters, *ga*+..Q and *kou*. Typing: `gaq`, `gaxtsu`, `galtu`, or the usual doubled letter (`gakkou`, `ippon`, `matcha`).
 
@@ -81,7 +81,7 @@ The paper has nigori ticks only. Hiragana and katakana write *p* as *h* with a s
 
 ### E3. *wai* and *waku* (design)
 
-The W mark carries its own *a*, and the paper shows *wa* and *wan* only. The Kanjiism readings need *wai* (歪) and *waku* (惑).
+The W mark carries its own *a*, and the paper shows *wa* and *wan* only. Kanji readings need *wai* (歪) and *waku* (惑).
 
 **Decision:** W takes ..I and ..KU like any other vowel-carrying mark, joined at the top of the loop. No other W syllables (*wi*, *we*, *wo* are archaic and *wo* is a hiragana particle; *watsu*, *wachi* do not occur).
 
@@ -94,10 +94,9 @@ The W mark carries its own *a*, and the paper shows *wa* and *wan* only. The Kan
 - **Lengthened *a*, *i*, *e*:** the paper has no mark; *aa*, *ii*, *ee* do not occur in Sino-Japanese.
 - **Punctuation, digits, Latin text:** pass through unchanged.
 
-Coverage against the on'yomi in the Kanjiism readings list: 307 of 307 distinct readings (2,356 of 2,356 kanji readings) are a single New Kana character (`node scripts/coverage.js ../kanjiism/data/readings.tsv`).
+Coverage against a list of on'yomi readings: 307 of 307 distinct readings (2,356 of 2,356 kanji readings) are a single New Kana character (measured with `scripts/coverage.js`).
 
 ## Still drawn by eye
 
 - The shapes of the vowel and small *ya*, *yu*, *yo* marks (from Figs. 4, 6 and 7), the *y* arc, the direction of the *r* diagonal, where the n hook goes on *s* and *r* (on the first stroke, as the paper says), and the length of the second stem of *h* in the combinations. All read from the Figures and Tables at 260 dpi.
 - The statistical diagrams (Dia. 1–7) are bar charts with no legible counts; none of the numbers were recovered.
-- `kana-mat.pl` is a generic adjacent-character bigram counter. Nothing in it classifies pronunciations by initial, vowel and final, which is what the paper's analysis does, so its link to the paper is unconfirmed.

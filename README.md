@@ -18,7 +18,7 @@ Both pages open straight from disk; no server needed.
 
 ## What is the paper's and what is not
 
-The paper defines the marks and draws 125 characters (Tables 1–3). The font adds the rest of the grid by the paper's own rules (455 characters) and a few things the paper does not define, so that ordinary Sino-Japanese can be written. These are **extensions**, marked as such in the data and in the specimen: the **p** row (an *h* with a small circle), a **doubled-consonant** final (*gakkou*, *ippon*), and **wai** and **waku**. With them, every on'yomi reading in the Kanjiism reading list (307 of 307) is a single character. [`data/decisions.md`](data/decisions.md) gives the reasoning for each choice and says which are guesses.
+The paper defines the marks and draws 125 characters (Tables 1–3). The font adds the rest of the grid by the paper's own rules (455 characters) and a few things the paper does not define, so that ordinary Sino-Japanese can be written. These are **extensions**, marked as such in the data and in the specimen: the **p** row (an *h* with a small circle), a **doubled-consonant** final (*gakkou*, *ippon*), and **wai** and **waku**. With them, each of the 307 distinct on'yomi readings in a list of 2,356 kanji readings is a single character. [`data/decisions.md`](data/decisions.md) gives the reasoning for each choice and says which are guesses.
 
 ## Install the font
 
@@ -50,7 +50,6 @@ python scripts/preview.py     # redraws Tables 1-3 and others into build/
 - **The script** is Robert T. Myers's, from the paper above.
 - **Font, tools and keyboard**: 2026, built from the paper's figures and tables by Robert T. Myers with Claude (Anthropic).
 - The paper's scans and text are not redistributed here (`source/README.md`).
-- The same route for typing an invented script (a Keyman keyboard over the Private Use Area) is the one the Sēbō Script project identified.
 
 ## Licenses
 
@@ -59,4 +58,4 @@ python scripts/preview.py     # redraws Tables 1-3 and others into build/
 
 ## Status
 
-Version 0.2. Before 1.0: give the font Latin letters, check more of the keyboard by hand in Keyman, hand-refine the strokes the paper draws only once, and have the extensions looked over (`data/decisions.md`).
+Version 0.2. Before 1.0: give the font Latin letters, check more of the keyboard by hand in Keyman, and hand-refine the strokes the paper draws only once.
