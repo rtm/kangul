@@ -64,8 +64,8 @@ def stem(vowel, top=0):
 
 # --- initials (Fig. 2): decorations on the stem; the stem itself is drawn with the vowel ---
 
-H_LEFT = -32    # h's left stem
-H_CLEAR = 16    # but at least this far beyond a vowel mark that reaches left
+H_LEFT = -46    # h's left stem
+H_CLEAR = 28    # but at least this far beyond a vowel mark that reaches left
 N_LEFT = -50    # n's left downstroke
 
 
