@@ -58,4 +58,4 @@ python scripts/preview.py     # redraws Tables 1-3 and others into build/
 
 ## Status
 
-Version 0.2. Before 1.0: give the font Latin letters, check more of the keyboard by hand in Keyman, and hand-refine the strokes the paper draws only once.
+Version 0.3. Before 1.0: give the font Latin letters, check more of the keyboard by hand in Keyman, and hand-refine the strokes the paper draws only once.

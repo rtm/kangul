@@ -29,7 +29,7 @@ from shapely.ops import unary_union                    # noqa: E402
 import glyphs as G                                     # noqa: E402
 import model as M                                      # noqa: E402
 
-VERSION = "0.2"
+VERSION = "0.3"
 UPM = 1000
 K = 3.4              # font units per page pixel
 STEM_X = 370         # x of the stem
