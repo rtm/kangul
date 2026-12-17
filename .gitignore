@@ -1,7 +1,6 @@
 __pycache__/
 node_modules/
 build/
-keyboard/build/
 
 # The paper's scans and text are not redistributed (see source/README.md); kept locally for tracing.
 source/*

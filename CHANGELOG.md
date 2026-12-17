@@ -7,6 +7,7 @@
 - *n* is wider, so *ni* is easier to read.
 - The little tsu is now a loop on the syllable as it is said (*ga* in *gakkou*, *ju* in *juppon*). It replaces the separate doubled-consonant final; each such syllable is still one character (*gaq*), with the same code points as in 0.4. Type `gakkou` or `gaqkou`.
 - Characters stand as tall as the kanji beside them (they were about half that), with even space on both sides and a pen as heavy as the hiragana's.
+- The Keyman keyboard is gone: switching input mode in the middle of a sentence is too awkward to type with. Kangul is typed through Japanese input instead, with `dist/kangul-ime.txt`, a Microsoft IME user dictionary (three words to start with).
 - Before a final, the top bar always starts at the stem (it stopped short, or was missing after *ya*), and after *wa* it leaves from the loop instead of floating.
 
 ## 0.4.0

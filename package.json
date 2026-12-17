@@ -6,6 +6,6 @@
   "description": "Font and input tools for Kangul, a third kana for Chinese loanwords",
   "scripts": {
     "test": "node --test",
-    "build": "python build_font.py && python keyboard/build_kmn.py"
+    "build": "python build_font.py"
   }
 }
