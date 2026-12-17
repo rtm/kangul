@@ -24,9 +24,10 @@ BASE_MARK = {**NIGORI, **SEMIVOICED}                    # modified initial -> th
 DIACRITIC = {**{i: "nigori" for i in NIGORI}, **{i: "handakuten" for i in SEMIVOICED}}
 PALATALIZABLE = set("k s t n h m r g z b p".split())   # the small ya/yu/yo can follow these
 FINALS = ["ku", "ki", "tsu", "chi"]                     # consonant finals (paper's Fig. 9, less the plain i)
-DOUBLED = "q"                                           # extension: the final of a doubled consonant (small tsu)
-SMALL_TSU = ["xtsu", "xtu", "ltsu", "ltu"]              # how IME romaji types a small tsu
-DOUBLING = "kstpgzdbhfjmrw"                             # consonants that, typed twice, double (gakkou, ippon)
+# Extension: the little tsu. The syllable keeps its full spelling and a loop mark follows it.
+TSU_MARK = 0xE035
+TSU_SPELLINGS = ["q", "xtsu", "xtu", "ltsu", "ltu"]     # typed after the syllable: gakuqkou, ichixtsupon
+DOUBLING = "kstp"                                       # typed twice, these clip the syllable before (gakkou)
 VOWELS = ["a", "i", "u", "e", "o"]
 
 
@@ -67,16 +68,10 @@ def _rimes():
     # Small ya/yu/yo with terminal n (jun, shun). The paper rules out n after the *initial* y and
     # does not mention this case; the n hook turns the yu mark into yuu, as it does for plain u.
     rimes.append(Rime("yun", "UU", palatal=True, n=True))
-    # Extension: the doubled-consonant final (gakkou, ippon), a final like any other, so it takes the plain
-    # vowel marks. Appended last so that the paper's rimes keep their code points.
-    for v in VOWELS:
-        rimes.append(Rime(v + DOUBLED, v.upper(), final=DOUBLED))
-    for v in "auo":
-        rimes.append(Rime("y" + v + DOUBLED, v.upper(), palatal=True, final=DOUBLED))
     return rimes
 
 
-RIMES = _rimes()
+RIMES = _rimes()            # slots 50-57 held a doubled-consonant final in 0.4; don't reuse them lightly
 RIME_INDEX = {r.key: i for i, r in enumerate(RIMES)}
 assert len(RIMES) <= 64, "the code point scheme gives each initial 64 slots"
 
@@ -102,7 +97,7 @@ PAPER_ROWS = ["", "k", "s", "t", "n", "h", "m", "r", "y", "w"]
 def source(initial, rime):
     """Where a syllable comes from: "paper" (drawn in Tables 1-3), "rules" (follows from the paper's
     rules but is not drawn there) or "extension" (needs something the paper does not define)."""
-    if initial == "p" or rime.final == DOUBLED or (initial == "w" and rime.key in ("ai", "aku")):
+    if initial == "p" or (initial == "w" and rime.key in ("ai", "aku")):
         return "extension"
     drawn = (initial in PAPER_ROWS and rime.key in PAPER_COLUMNS and legal(initial, rime)
              and not (initial in ("n", "h", "m") and rime.key == "ui"))     # Table 2 leaves these three blank
@@ -147,11 +142,35 @@ def spellings(initial, rime):
     for src, extra in (("ou", ["oo", "ō", "ô"]), ("uu", ["ū", "û"])):
         if canon.endswith(src):
             aliases += [canon[:-2] + e for e in extra]
-    # The doubled-consonant final is also typed as a small tsu (gaxtsu, as in IME romaji); doubling the
-    # next consonant (gakkou) is handled by the romanizer, which can look ahead.
-    if k.endswith(DOUBLED):
-        aliases += [stem[:-1] + small for stem in (canon, *aliases) for small in SMALL_TSU]
     return canon, aliases
+
+
+def takes_tsu(rime):
+    """Can the syllable be cut short? Endings ku, ki, tsu, chi, and long u and o (juu in juppun)."""
+    return rime.final in FINALS or (not rime.final and not rime.n and rime.vowel in ("UU", "OU"))
+
+
+def clipped_by(initial, rime, consonant):
+    """Which fuller syllable is meant when a short one is followed by a doubled consonant.
+
+    "gakkou" does not say whether the first character is gaku or gaki, so this takes the usual one:
+    ichi and nichi; hatsu; eki, seki, teki; otherwise ku before k and tsu before s, t, p.
+    Returns a rime key, or None.
+    """
+    plain = rime.key
+    if plain not in ("a", "i", "u", "e", "o", "ya", "yu", "yo"):
+        return None
+    if plain == "i" and initial in ("", "n"):
+        first = "chi"
+    elif consonant != "k" or (plain == "a" and initial == "h"):
+        first = "tsu"
+    else:
+        first = "ki" if plain == "e" else "ku"
+    for final in (first, "ku", "tsu", "ki", "chi"):
+        full = RIME_INDEX.get(plain + final)
+        if full is not None and legal(initial, RIMES[full]):
+            return plain + final
+    return None
 
 
 def codepoint(initial, rime):
@@ -166,8 +185,15 @@ def syllables():
             if not legal(ini, rime):
                 continue
             canon, aliases = spellings(ini, rime)
-            out.append({"initial": ini, "rime": rime.key, "romaji": canon, "aliases": aliases,
-                        "cp": codepoint(ini, rime), "source": source(ini, rime)})
+            entry = {"initial": ini, "rime": rime.key, "romaji": canon, "aliases": aliases,
+                     "cp": codepoint(ini, rime), "source": source(ini, rime)}
+            if takes_tsu(rime):
+                entry["tsu"] = True
+            doubles = {c: clipped_by(ini, rime, c) for c in DOUBLING}
+            doubles = {c: codepoint(ini, RIMES[RIME_INDEX[k]]) for c, k in doubles.items() if k}
+            if doubles:
+                entry["doubles"] = doubles
+            out.append(entry)
     return out
 
 

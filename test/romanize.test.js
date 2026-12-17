@@ -140,16 +140,23 @@ test("extension: wai and waku, but only those beside wa and wan", () => {
   assert.ok(!syl("wi") && !syl("wou") && !syl("watsu"));
 });
 
-test("extension: a doubled consonant is a final on the syllable before it", () => {
-  const gakkou = explain("gakkou").filter((p) => p.entry);
-  assert.deepStrictEqual(gakkou.map((p) => p.text), ["gak", "kou"]);
-  assert.strictEqual(toKangul("gakkou").length, 2);
-  assert.strictEqual(toKangul("gakkou"), toKangul("gaqkou"));
-  assert.strictEqual(toKangul("gakkou"), toKangul("gaxtsukou"));
-  assert.strictEqual(toKangul("gakkou"), toKangul("galtukou"));
+test("extension: the little tsu is a loop mark after the full syllable", () => {
+  const mark = String.fromCodePoint(0xE035);
+  assert.strictEqual(toKangul("gakkou"), toKangul("gaku") + mark + toKangul("kou"));
+  assert.strictEqual(toKangul("gakkou"), toKangul("gakuqkou"));
+  assert.strictEqual(toKangul("gakkou"), toKangul("gakuxtsukou"));
+  assert.strictEqual(toKangul("gakkou"), toKangul("gakultukou"));
+  assert.strictEqual(toKangul("juuqpun"), toKangul("juu") + mark + toKangul("pun"));
   assert.deepStrictEqual(explain("ippon").filter((p) => p.entry).map((p) => p.text), ["ip", "pon"]);
-  assert.deepStrictEqual(explain("shuppatsu").filter((p) => p.entry).map((p) => p.text), ["shup", "patsu"]);
   assert.deepStrictEqual(explain("matcha").filter((p) => p.entry).map((p) => p.text), ["mat", "cha"]);
+});
+
+test("a doubled consonant takes the usual full syllable", () => {
+  const mark = String.fromCodePoint(0xE035);
+  for (const [typed, full, next] of [["ippon", "ichi", "pon"], ["nikki", "nichi", "ki"], ["sekki", "seki", "ki"],
+    ["zasshi", "zatsu", "shi"], ["shuppatsu", "shutsu", "patsu"], ["hakkou", "hatsu", "kou"], ["kokka", "koku", "ka"]]) {
+    assert.strictEqual(toKangul(typed), toKangul(full) + mark + toKangul(next), typed);
+  }
 });
 
 test("a doubled letter only counts as a doubled consonant when the same consonant follows", () => {
@@ -161,5 +168,5 @@ test("a doubled letter only counts as a doubled consonant when the same consonan
 });
 
 test("every on'yomi reading that the paper's rules leave out is now one character", () => {
-  for (const r of ["gaxtsu", "kaxtsu", "jixtsu", "saxtsu", "naxtsu", "haxtsu", "hoxtsu", "boxtsu", "pa", "wai", "waku"]) one(r);
+  for (const r of ["pa", "wai", "waku"]) one(r);
 });

@@ -308,10 +308,6 @@ FINALS = {
                               ((10, 45), (2, 56), (2, 72)), ((2, 92), (16, 101), (38, 101)),
                               ((56, 101), (74, 94), (89, 81))),
             "lines": [], "join": 44, "left": 2, "from": "top"},
-    # Extension, not in the paper: a doubled consonant (small tsu in kana). A bar with a short stroke hanging
-    # from its middle, unlike any of the five above.
-    "q": {"bar": 60, "on": (), "lines": [((34, 0), ((36, 18), (36, 38), (33, 57)))],
-          "join": 34, "left": 26, "from": "top"},
 }
 
 
@@ -360,8 +356,52 @@ def final_after(name, vowel):
     return _final(spec, start, y, min(attach, start))
 
 
-def syllable_lines(initial, rime):
-    """All strokes of one syllable in page pixels."""
+# --- the little tsu (extension) ----------------------------------------------------------
+#
+# A syllable keeps its full spelling (gaku in gakkou). That it is cut short is shown by its last
+# stroke carrying on round in a loop, without the pen lifting.
+
+CURL_RADIUS = 15
+
+
+def curl(stroke, over_the_top):
+    """Extend the stroke round a full ring, back to where the ring began.
+
+    A stroke that arrives along the top curls down and around; one that arrives along the bottom
+    curls up and around.
+    """
+    end = stroke[-1]
+    before = next(p for p in reversed(stroke) if math.dist(p, end) > 3)
+    d = math.dist(before, end)
+    t = ((end[0] - before[0]) / d, (end[1] - before[1]) / d)
+    n = (-t[1], t[0]) if over_the_top else (t[1], -t[0])
+
+    r = CURL_RADIUS
+    for i in range(1, 65):
+        a = math.tau * i / 64
+        along, across = r * math.sin(a), r * (1 - math.cos(a))
+        stroke.append((end[0] + t[0] * along + n[0] * across, end[1] + t[1] * along + n[1] * across))
+    stroke.flick = False
+
+
+def curl_final(name, strokes):
+    """Put the loop on a final: on ku, at the tip of the arm, the last stroke written."""
+    if name == "ku":
+        curl(strokes[1], over_the_top=True)
+    else:
+        low = [s for s in strokes if s[-1][1] > 125]
+        curl(max(low, key=lambda s: s[-1][0]), over_the_top=False)
+
+
+def tsu_mark():
+    """The loop on its own, at the end of a short stroke."""
+    stroke = pen((0, 130), ((5, 130), (9, 130), (14, 130)))
+    curl(stroke, over_the_top=False)
+    return [stroke]
+
+
+def syllable_lines(initial, rime, clipped=False):
+    """All strokes of one syllable in page pixels; `clipped` adds the little tsu's loop."""
     from model import BASE_MARK, DIACRITIC
     base = BASE_MARK.get(initial, initial)
     if initial == "w":
@@ -399,5 +439,10 @@ def syllable_lines(initial, rime):
     if rime.n and base in N_CUP:
         lines.append(cup(*N_CUP[base]))
     if rime.final:
-        lines += final_after(rime.final, v)
+        final = final_after(rime.final, v)
+        if clipped:
+            curl_final(rime.final, final)
+        lines += final
+    elif clipped:
+        curl(lines[0], over_the_top=True)       # a long vowel: the loop ends the vowel mark's stroke
     return lines

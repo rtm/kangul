@@ -44,11 +44,18 @@ def main():
             if got != chr(int(s["cp"], 16)):
                 failures += 1
                 print("SPELLING", sp, "->", [hex(ord(c)) for c in got])
+            if s.get("tsu"):
+                for t in TABLE["tsu"]["spellings"]:
+                    got = simulate.type_keys(sp + t, rules)
+                    if got != chr(int(s["cp"], 16)) + chr(int(TABLE["tsu"]["mark"], 16)):
+                        failures += 1
+                        print("SPELLING", sp + t, "->", [hex(ord(c)) for c in got])
     print(f"spellings checked, {failures} failures")
 
     # 2. Examples and tricky words.
     tricky = ["shikai", "shina", "kanai", "ki'chi", "kichi", "kanya", "shin-a", "jukugo", "toukyou",
-              "gakkou", "ippon", "shuppatsu", "matcha", "hakkou", "gaxtsukou", "gaqkou", "kakku", "atsu", "hatsu",
+              "gakkou", "ippon", "shuppatsu", "matcha", "hakkou", "gakuxtsukou", "hatsuqkou", "juuqpun", "sekki", "zasshi",
+              "gouqpei", "nikki", "kakku", "atsu", "hatsu",
               "nippon", "waku", "wai", "pa"]
     words = [e["romaji"] for e in EXAMPLES] + tricky
     for w, js in zip(words, js_convert(words)):

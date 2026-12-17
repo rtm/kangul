@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "src"))
 
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString  # noqa: E402
 from fontTools.fontBuilder import FontBuilder          # noqa: E402
 from fontTools.pens.ttGlyphPen import TTGlyphPen       # noqa: E402
 from shapely.affinity import translate                 # noqa: E402
@@ -158,8 +159,8 @@ def advance(geom):
     return max(MIN_ADVANCE, round(geom.bounds[2]) + SIDE)
 
 
-def syllable_geometry(initial, rime):
-    geom = outline(place(G.syllable_lines(initial, rime)))
+def syllable_geometry(initial, rime, clipped=False):
+    geom = outline(place(G.syllable_lines(initial, rime, clipped)))
     return translate(geom, max(0, -geom.bounds[0]))     # keep a wide initial off the letter before
 
 
@@ -182,8 +183,9 @@ def loose_marks():
         out.append((f"vowel-{v.lower()}", 0xE010 + i, G.vowel_strokes(G.VOWEL_MARKS[v]())))
     for i, v in enumerate(["A_y", "U_y", "O_y", "UU_y", "OU_y"]):
         out.append((f"vowel-{v.lower()}", 0xE020 + i, G.vowel_strokes(G.VOWEL_MARKS[v]())))
-    for i, f in enumerate(["i", "ku", "ki", "tsu", "chi", "q"]):
+    for i, f in enumerate(["i", "ku", "ki", "tsu", "chi"]):
         out.append((f"final-{f}", 0xE030 + i, G.final_mark(f)))
+    out.append(("little-tsu", M.TSU_MARK, G.tsu_mark()))
     out.append(("n-hook", 0xE040, [G.free_cup(0, 0)]))
     out.append(("nigori", 0xE041, G.NIGORI_DOTS))
     out.append(("handakuten", 0xE042, G.HANDAKUTEN))
@@ -202,6 +204,18 @@ def build():
         glyphs[name] = (geom, advance(geom))
         cmap[s["cp"]] = name
         boxes.append((geom.bounds, s["romaji"]))
+    # A clipped syllable is two characters in the text (the syllable, then the loop mark), drawn as one:
+    # the syllable with its last stroke carried round.
+    ligatures = []
+    for s in syl:
+        if not s.get("tsu"):
+            continue
+        rime = next(r for r in M.RIMES if r.key == s["rime"])
+        name = f"uni{s['cp']:04X}.tsu"
+        geom = syllable_geometry(s["initial"], rime, clipped=True)
+        glyphs[name] = (geom, advance(geom))
+        ligatures.append(f"    sub uni{s['cp']:04X} uni{M.TSU_MARK:04X} by {name};")
+        boxes.append((geom.bounds, s["romaji"] + "q"))
     for label, cp, lines in loose_marks():
         name = f"uni{cp:04X}"
         geom = outline(place(lines))
@@ -236,6 +250,8 @@ def build():
     fb.setupOS2(sTypoAscender=950, sTypoDescender=-100, usWinAscent=950, usWinDescent=100,
                 ulCodePageRange1=1)
     fb.setupPost()
+    addOpenTypeFeaturesFromString(fb.font, "languagesystem DFLT dflt;\nlanguagesystem latn dflt;\n"
+                                  "feature ccmp {\n" + "\n".join(ligatures) + "\n} ccmp;\n")
 
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
@@ -246,9 +262,17 @@ def build():
         "@font-face { font-family: 'Kangul'; "
         f"src: url(data:font/ttf;base64,{data}) format('truetype'); }}\n", encoding="utf-8", newline="\n")
 
-    table = {"syllables": [{"romaji": s["romaji"], "aliases": s["aliases"], "initial": s["initial"],
-                            "rime": s["rime"], "cp": f"{s['cp']:04X}", "source": s["source"]} for s in syl],
-             "doubling": M.DOUBLING,
+    def row(s):
+        out = {k: s[k] for k in ("romaji", "aliases", "initial", "rime", "source")}
+        out["cp"] = f"{s['cp']:04X}"
+        if s.get("tsu"):
+            out["tsu"] = True
+        if "doubles" in s:
+            out["doubles"] = {c: f"{cp:04X}" for c, cp in s["doubles"].items()}
+        return out
+
+    table = {"syllables": [row(s) for s in syl],
+             "tsu": {"mark": f"{M.TSU_MARK:04X}", "spellings": M.TSU_SPELLINGS},
              "marks": {label: f"{cp:04X}" for label, cp, _ in loose_marks()}}
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "syllables.json").write_text(json.dumps(table, ensure_ascii=False, indent=1) + "\n",

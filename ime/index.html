@@ -68,7 +68,7 @@
     <tr><td><code>kan</code> <code>shin</code></td><td>syllables ending in n; <code>n</code> before a vowel starts the next syllable (<code>shina</code> is shi na)</td></tr>
     <tr><td><code>kaku</code> <code>shiki</code> <code>shitsu</code> <code>hachi</code></td><td>syllables ending in ku, ki, tsu or chi are one character</td></tr>
     <tr><td><code>ki'chi</code> or <code>ki-chi</code></td><td>an apostrophe or hyphen splits a run that would otherwise be read as one character: <code>kichi</code> is one, <code>ki'chi</code> is two</td></tr>
-    <tr><td><code>gakkou</code> <code>ippon</code> <code>matcha</code> <code>gaxtsu</code></td><td>a doubled consonant (or <code>xtsu</code>, or <code>q</code>) is the final of the syllable before it: <code>gak|kou</code>, <code>ip|pon</code>. An extension; the paper does not define it</td></tr>
+    <tr><td><code>gakkou</code> <code>ippon</code> <code>zasshi</code></td><td>a doubled consonant cuts short the syllable before it, shown by a loop: <code>gaku</code>, <code>ichi</code>, <code>zatsu</code>. The usual one is taken; to say which, type it in full with <code>q</code> or <code>xtsu</code> (<code>hatsuqkou</code>). An extension; the paper does not define it</td></tr>
     <tr><td><code>pa pi pu pe po</code> <code>wai</code> <code>waku</code></td><td>p sounds (a small circle) and these two <i>w</i> syllables: extensions too</td></tr>
     <tr><td>anything else</td><td>passes through unchanged, foreign sounds included; the paper leaves those to katakana</td></tr>
   </table>
@@ -89,7 +89,7 @@
       const g = Object.assign(document.createElement("div"), { className: "g", textContent: p.entry ? p.entry.char : "" });
       const r = Object.assign(document.createElement("div"), { className: "r", textContent: p.text });
       const u = Object.assign(document.createElement("div"), {
-        className: "u", textContent: p.entry ? "U+" + p.entry.char.codePointAt(0).toString(16).toUpperCase() : "as typed" });
+        className: "u", textContent: p.entry ? [...p.entry.char].map((c) => "U+" + c.codePointAt(0).toString(16).toUpperCase()).join(" ") : "as typed" });
       chip.append(g, r, u);
       return chip;
     }));

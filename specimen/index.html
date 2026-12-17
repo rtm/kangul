@@ -58,7 +58,7 @@
   <p class="note">The initial's downstroke runs straight into the vowel mark's. A hook on top stands for a final n and also removes the lengthening, so <i>un, en, on</i> use the <i>uu, ei, ou</i> marks. A loop on the vowel mark is small ya, yu, yo.</p></div>
 
   <h2>The characters</h2>
-  <p class="note" style="margin:0 0 8px">The paper draws 125 of these (Tables 1–3). <span class="key" style="outline:1px dashed #c9b79a;outline-offset:-3px"></span>follows from the paper's rules but is not drawn there. <span class="key" style="outline:1px dashed var(--accent);outline-offset:-3px;background:#fbf3ee"></span>an extension: needs a mark the paper does not define (p sounds, the doubled consonant, <i>wai</i>, <i>waku</i>).</p>
+  <p class="note" style="margin:0 0 8px">The paper draws 125 of these (Tables 1–3). <span class="key" style="outline:1px dashed #c9b79a;outline-offset:-3px"></span>follows from the paper's rules but is not drawn there. <span class="key" style="outline:1px dashed var(--accent);outline-offset:-3px;background:#fbf3ee"></span>an extension: needs a mark the paper does not define (p sounds, the little tsu, <i>wai</i>, <i>waku</i>).</p>
   <div id="charts"></div>
 
   <h2>Jukugo</h2>
@@ -102,7 +102,7 @@
   const build = [
     ["ko", "K + o  (u removed)", "ko"], ["kou", "K + ou", "kou"], ["kan", "K + a + n hook", "kan"],
     ["shou", "S + small yo + ou", "shou"], ["gaku", "G (K + nigori) + a + ku", "gaku"], ["shitsu", "S + i + tsu", "shitsu"],
-    ["pon", "P (H + circle) + o + n hook", "pon"], ["gak|kou", "G + a + doubled consonant", "gaq"],
+    ["pon", "P (H + circle) + o + n hook", "pon"], ["gak|kou", "G + a + ku + the little tsu's loop", "gakuq"],
   ];
   for (const [rom, formula, spell] of build) {
     const box = el("div", "step");
@@ -118,10 +118,10 @@
     ["With final n", ["an", "in", "un", "en", "on", "yun"]],
     ["With a final ku, ki, tsu, chi", ["aku", "iku", "uku", "eku", "oku", "aki", "iki", "uki", "eki", "oki", "atsu", "itsu", "utsu", "etsu", "otsu", "achi", "ichi", "uchi", "echi", "ochi"]],
     ["Small ya, yu, yo", ["ya", "yu", "yo", "yuu", "you", "yaku", "yuku", "yoku", "yaki", "yuki", "yoki", "yatsu", "yutsu", "yotsu"]],
-    ["With the doubled-consonant final (extension)", ["aq", "iq", "uq", "eq", "oq", "yaq", "yuq", "yoq"]],
+    ["Cut short by a little tsu: the loop (extension)", ["aku", "iki", "utsu", "ichi", "uu", "ou", "yaku", "you"], true],
   ];
   const charts = document.getElementById("charts");
-  for (const [title, keys] of rimeGroups) {
+  for (const [title, keys, clipped] of rimeGroups) {
     const wrap = el("div", "card chart");
     wrap.style.marginBottom = "12px";
     wrap.append(el("div", "note", title));
@@ -138,9 +138,9 @@
         const s = index.get(ini + "|" + k);
         const td = el("td");
         if (s) {
-          td.append(el("span", "", ch(s.cp)));
-          td.title = s.romaji;
-          if (s.source !== "paper") td.className = s.source;
+          td.append(el("span", "", ch(s.cp) + (clipped ? ch(T.tsu.mark) : "")));
+          td.title = s.romaji + (clipped ? "q" : "");
+          if (clipped || s.source !== "paper") td.className = clipped ? "extension" : s.source;
         }
         row.append(td);
       }

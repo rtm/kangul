@@ -35,7 +35,7 @@ Only *ai* and *ui* are drawn in the paper; everything else about placement is **
 
 Page 10: the standard marks *uu*, *ei*, *ou* carry the lengthening; a mark that removes it gives plain *u*, *e*, *o*, and "the final sound remover" is how one writes *o* without its *u*. A consonant final is not the lengthening, so *oku* needs plain *o*, and *ouku* would be a different word.
 
-**Decision:** *oku* is O (with the remover stroke) plus ..KU; *eki* is E plus ..KI; *utsu* is U plus ..TSU. The same holds for the doubled consonant (extension 1). No table draws one, but the rule leaves no other reading.
+**Decision:** *oku* is O (with the remover stroke) plus ..KU; *eki* is E plus ..KI; *utsu* is U plus ..TSU. No table draws one, but the rule leaves no other reading.
 
 **To change:** the vowel marks used in `_rimes()` in `src/model.py`.
 
@@ -61,15 +61,15 @@ Everything here is an addition so that ordinary Sino-Japanese can be written. Al
 
 E1–E3 are settled as drawn, shapes included.
 
-### E1. Doubled consonants (small tsu) (design)
+### E1. The little tsu (design)
 
-Sino-Japanese doubles a consonant only where a final (*ku*, *ki*, *tsu*, *chi*) meets a voiceless consonant: *gakkou*, *ippon*, *shuppatsu*. The syllable that carries it is still one syllable, and eight of them occur as readings on their own (*gaxtsu*, *haxtsu*, ...).
+A final (*ku*, *ki*, *tsu*, *chi*), or an old long vowel, can be cut short before *k*, *s*, *t* or *p*: *gakkou*, *ippon*, *zasshi*, *juppun*.
 
-**Decision:** a new final mark, **..Q**, a bar with a short stroke hanging from its middle, after the vowel mark like any other final. It is a final in the model, so it takes the plain vowel marks (item 3) and all initials. One character per syllable is kept: *gakkou* is two characters, *ga*+..Q and *kou*. Typing: `gaq`, `gaxtsu`, `galtu`, or the usual doubled letter (`gakkou`, `ippon`, `matcha`).
+**Decision:** the syllable keeps its full spelling, so that the word for study is always *gaku*, and a **loop** shows that it is cut short: the ending's last stroke carries on round without the pen lifting. A stroke arriving along the top curls down and around; one along the bottom curls up and around. On *ku* the loop is at the tip of the arm. In text it is the syllable followed by one mark, U+E035, and the font draws the two as one, so no syllable code points are needed for it.
 
-The mark's **shape is a guess**: it is a distinct, easy stroke, unlike the five finals and unlike the T initial. The decision that the doubled consonant is a final rather than a separate character is **inference** from the paper's one-syllable, one-character design.
+Typing: the full syllable and `q` or `xtsu` (`gakuqkou`). The usual doubled letter (`gakkou`) does not say which ending was clipped, so the common one is taken: *ichi* and *nichi*, *hatsu*, *ki* after *e* (*seki*), otherwise *ku* before *k* and *tsu* before *s*, *t* and *p*.
 
-**To change:** the `"q"` entry in `FIG9` (`src/glyphs.py`) for the shape; `DOUBLED` and `DOUBLING` in `src/model.py` for how it is spelled.
+**To change:** `curl` in `src/glyphs.py` for the loop; `takes_tsu` and `clipped_by` in `src/model.py` for where it can go and what a doubled letter means.
 
 ### E2. P sounds (design)
 
