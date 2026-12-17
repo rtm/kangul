@@ -38,7 +38,7 @@ K and S are the simplest because they are the most frequent initials. T and M bo
 | Mark | Sound | Shape | PUA |
 |---|---|---|---|
 | A | *a* | one curved stroke over the stem: from a tick at the upper right down to the stem's foot, round the left side, over the top and out into a tail | U+E010 |
-| I | *i* | stem curling into a three-quarter bowl | U+E011 |
+| I | *i* | straight stem, a corner down to the left, then a three-quarter bowl | U+E011 |
 | U | *u* (no lengthening) | the UU loop with its bar turned down into a vertical stroke | U+E012 |
 | E | *e* (no final) | the EI mark with a vertical stroke dropped from its right tip | U+E013 |
 | O | *o* (no lengthening) | the OU mark with a vertical stroke dropped from its diagonal's tip | U+E014 |

@@ -57,7 +57,8 @@ def stem(vowel, top=0):
     """The downstroke of a character, carried on into the vowel where the vowel begins with it."""
     x, y = vowel.get("foot", (-1, STEM_END + 1))
     h = y - top
-    down = ((2.5, top + h * .3), (2.5, top + h * .7), (x, y))
+    bow = 0 if vowel.get("straight") else 2.5       # a hand's slight curve, or dead straight to a corner
+    down = ((bow, top + h * .3), (bow, top + h * .7), (x, y))
     return pen((0, top), down, *vowel.get("tail", ()), flick=vowel.get("flick", False))
 
 
@@ -167,11 +168,12 @@ def _a(final=False, under_bar=False, short_tick=False):
 
 
 def _i(final=False, under_bar=False):
-    tail = [((-18, 88), (-43, 94), (-43, 118)), ((-42, 141), (-20, 149), (4, 147)),
+    # straight down, then a definite corner: the pen stops and sets off down to the left
+    tail = [((-13, 91), (-43, 98), (-43, 121)), ((-42, 142), (-20, 149), (4, 147)),
             ((34, 145), (54, 130), (52, 104))]
     if under_bar:            # the bowl's end carries on up into the lead-in bar
         tail.append(((52, 92), (58, 85), (70, 84)))
-    return {"foot": (-4, 74), "tail": tail, "flick": not under_bar, "lines": [], "right": 52, "final_right": 66,
+    return {"foot": (0, 82), "straight": True, "tail": tail, "flick": not under_bar, "lines": [], "right": 52, "final_right": 66,
             "top_attach": 66, "bottom_attach": 16}
 
 

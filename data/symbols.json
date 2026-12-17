@@ -27,7 +27,7 @@
   ],
   "vowels": [
     {"id": "a",  "sound": "a",  "figure": "Fig. 4", "shape": "one curved stroke over the stem: from a tick at the upper right down to the stem's foot, round the left side, over the top and out into a tail", "standard_for": "a with no final", "pua": "E010"},
-    {"id": "i",  "sound": "i",  "figure": "Fig. 4", "shape": "stem curling into a three-quarter bowl opening to the upper right", "standard_for": "i with no final", "pua": "E011"},
+    {"id": "i",  "sound": "i",  "figure": "Fig. 4", "shape": "straight stem that turns a corner down to the left into a bowl opening to the upper right", "standard_for": "i with no final", "pua": "E011"},
     {"id": "u",  "sound": "u",  "figure": "Fig. 6", "shape": "the uu loop with its bar turned down into the vowel remover", "pua": "E012"},
     {"id": "e",  "sound": "e",  "figure": "Fig. 6", "shape": "the ei zigzag with the vowel remover dropped from its tip", "pua": "E013"},
     {"id": "o",  "sound": "o",  "figure": "Fig. 6", "shape": "the ou mark with a vertical stroke dropped from its diagonal's tip", "pua": "E014"},
