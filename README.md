@@ -2,7 +2,7 @@
 
 A font and input tools for **Kangul** (called New Kana in the paper), a third kana set for writing Chinese loanwords (Sino-Japanese compounds), proposed by Robert T. Myers in *A New Kana: A Modest Proposal Based on Statistical Analysis of Chinese Loanword Pronunciations* (Department of Information Science, Faculty of Science, University of Tokyo; 1987 or later).
 
-Each character is one Sino-Japanese syllable, written top to bottom: an initial, a vowel mark that continues down the same stem, and a final sound after it, with the simplest shapes given to the commonest sounds. Hiragana and katakana stay as they are for native words, endings and foreign words. Kangul covers only words read kanji by kanji in their Chinese (*on*) readings, so it does not apply to *kun* readings, *ateji* (出鱈目 *detarame*) or *jukujikun* (大人 *otona*). The paper calls its design "one possible interpretation" of its statistical findings, so this is a reading of that proposal, not a canon.
+Each character is one Sino-Japanese syllable, written top to bottom: an initial, a vowel mark that continues down the same stem, and a final sound after it, with the simplest shapes given to the commonest sounds. Hiragana and katakana stay as they are for native words, endings and foreign words. The paper calls its design "one possible interpretation" of its statistical findings, so this is a reading of that proposal, not a canon.
 
 ## What is here
 
@@ -60,3 +60,7 @@ python scripts/preview.py     # redraws Tables 1-3 and others into build/
 ## Status
 
 Version 0.5. Before 1.0: give the font Latin letters and check more of the keyboard by hand in Keyman.
+
+---
+
+Kangul covers only words read kanji by kanji in their Chinese (*on*) readings, so it does not apply to *kun* readings, *ateji* or *jukujikun*.
