@@ -7,12 +7,7 @@
    "rime": "a",
    "source": "paper",
    "cp": "E100",
-   "doubles": {
-    "k": "E10F",
-    "s": "E111",
-    "t": "E111",
-    "p": "E111"
-   }
+   "tsu": true
   },
   {
    "romaji": "i",
@@ -21,12 +16,7 @@
    "rime": "i",
    "source": "paper",
    "cp": "E101",
-   "doubles": {
-    "k": "E116",
-    "s": "E116",
-    "t": "E116",
-    "p": "E116"
-   }
+   "tsu": true
   },
   {
    "romaji": "u",
@@ -35,12 +25,7 @@
    "rime": "u",
    "source": "paper",
    "cp": "E102",
-   "doubles": {
-    "k": "E117",
-    "s": "E119",
-    "t": "E119",
-    "p": "E119"
-   }
+   "tsu": true
   },
   {
    "romaji": "e",
@@ -49,12 +34,7 @@
    "rime": "e",
    "source": "paper",
    "cp": "E103",
-   "doubles": {
-    "k": "E11C",
-    "s": "E11D",
-    "t": "E11D",
-    "p": "E11D"
-   }
+   "tsu": true
   },
   {
    "romaji": "o",
@@ -63,12 +43,7 @@
    "rime": "o",
    "source": "paper",
    "cp": "E104",
-   "doubles": {
-    "k": "E11F",
-    "s": "E121",
-    "t": "E121",
-    "p": "E121"
-   }
+   "tsu": true
   },
   {
    "romaji": "uu",
@@ -79,8 +54,7 @@
    "initial": "",
    "rime": "uu",
    "source": "paper",
-   "cp": "E105",
-   "tsu": true
+   "cp": "E105"
   },
   {
    "romaji": "ei",
@@ -100,8 +74,7 @@
    "initial": "",
    "rime": "ou",
    "source": "paper",
-   "cp": "E107",
-   "tsu": true
+   "cp": "E107"
   },
   {
    "romaji": "an",
@@ -165,8 +138,7 @@
    "initial": "",
    "rime": "aku",
    "source": "rules",
-   "cp": "E10F",
-   "tsu": true
+   "cp": "E10F"
   },
   {
    "romaji": "aki",
@@ -174,8 +146,7 @@
    "initial": "",
    "rime": "aki",
    "source": "rules",
-   "cp": "E110",
-   "tsu": true
+   "cp": "E110"
   },
   {
    "romaji": "atsu",
@@ -183,8 +154,7 @@
    "initial": "",
    "rime": "atsu",
    "source": "rules",
-   "cp": "E111",
-   "tsu": true
+   "cp": "E111"
   },
   {
    "romaji": "achi",
@@ -192,8 +162,7 @@
    "initial": "",
    "rime": "achi",
    "source": "rules",
-   "cp": "E112",
-   "tsu": true
+   "cp": "E112"
   },
   {
    "romaji": "iku",
@@ -201,8 +170,7 @@
    "initial": "",
    "rime": "iku",
    "source": "rules",
-   "cp": "E113",
-   "tsu": true
+   "cp": "E113"
   },
   {
    "romaji": "iki",
@@ -210,8 +178,7 @@
    "initial": "",
    "rime": "iki",
    "source": "rules",
-   "cp": "E114",
-   "tsu": true
+   "cp": "E114"
   },
   {
    "romaji": "itsu",
@@ -219,8 +186,7 @@
    "initial": "",
    "rime": "itsu",
    "source": "rules",
-   "cp": "E115",
-   "tsu": true
+   "cp": "E115"
   },
   {
    "romaji": "ichi",
@@ -228,8 +194,7 @@
    "initial": "",
    "rime": "ichi",
    "source": "rules",
-   "cp": "E116",
-   "tsu": true
+   "cp": "E116"
   },
   {
    "romaji": "uku",
@@ -237,8 +202,7 @@
    "initial": "",
    "rime": "uku",
    "source": "rules",
-   "cp": "E117",
-   "tsu": true
+   "cp": "E117"
   },
   {
    "romaji": "uki",
@@ -246,8 +210,7 @@
    "initial": "",
    "rime": "uki",
    "source": "rules",
-   "cp": "E118",
-   "tsu": true
+   "cp": "E118"
   },
   {
    "romaji": "utsu",
@@ -255,8 +218,7 @@
    "initial": "",
    "rime": "utsu",
    "source": "rules",
-   "cp": "E119",
-   "tsu": true
+   "cp": "E119"
   },
   {
    "romaji": "uchi",
@@ -264,8 +226,7 @@
    "initial": "",
    "rime": "uchi",
    "source": "rules",
-   "cp": "E11A",
-   "tsu": true
+   "cp": "E11A"
   },
   {
    "romaji": "eku",
@@ -273,8 +234,7 @@
    "initial": "",
    "rime": "eku",
    "source": "rules",
-   "cp": "E11B",
-   "tsu": true
+   "cp": "E11B"
   },
   {
    "romaji": "eki",
@@ -282,8 +242,7 @@
    "initial": "",
    "rime": "eki",
    "source": "rules",
-   "cp": "E11C",
-   "tsu": true
+   "cp": "E11C"
   },
   {
    "romaji": "etsu",
@@ -291,8 +250,7 @@
    "initial": "",
    "rime": "etsu",
    "source": "rules",
-   "cp": "E11D",
-   "tsu": true
+   "cp": "E11D"
   },
   {
    "romaji": "echi",
@@ -300,8 +258,7 @@
    "initial": "",
    "rime": "echi",
    "source": "rules",
-   "cp": "E11E",
-   "tsu": true
+   "cp": "E11E"
   },
   {
    "romaji": "oku",
@@ -309,8 +266,7 @@
    "initial": "",
    "rime": "oku",
    "source": "rules",
-   "cp": "E11F",
-   "tsu": true
+   "cp": "E11F"
   },
   {
    "romaji": "oki",
@@ -318,8 +274,7 @@
    "initial": "",
    "rime": "oki",
    "source": "rules",
-   "cp": "E120",
-   "tsu": true
+   "cp": "E120"
   },
   {
    "romaji": "otsu",
@@ -327,8 +282,7 @@
    "initial": "",
    "rime": "otsu",
    "source": "rules",
-   "cp": "E121",
-   "tsu": true
+   "cp": "E121"
   },
   {
    "romaji": "ochi",
@@ -336,8 +290,7 @@
    "initial": "",
    "rime": "ochi",
    "source": "rules",
-   "cp": "E122",
-   "tsu": true
+   "cp": "E122"
   },
   {
    "romaji": "ka",
@@ -346,12 +299,7 @@
    "rime": "a",
    "source": "paper",
    "cp": "E140",
-   "doubles": {
-    "k": "E14F",
-    "s": "E151",
-    "t": "E151",
-    "p": "E151"
-   }
+   "tsu": true
   },
   {
    "romaji": "ki",
@@ -360,12 +308,7 @@
    "rime": "i",
    "source": "paper",
    "cp": "E141",
-   "doubles": {
-    "k": "E153",
-    "s": "E155",
-    "t": "E155",
-    "p": "E155"
-   }
+   "tsu": true
   },
   {
    "romaji": "ku",
@@ -374,12 +317,7 @@
    "rime": "u",
    "source": "paper",
    "cp": "E142",
-   "doubles": {
-    "k": "E157",
-    "s": "E159",
-    "t": "E159",
-    "p": "E159"
-   }
+   "tsu": true
   },
   {
    "romaji": "ke",
@@ -388,12 +326,7 @@
    "rime": "e",
    "source": "paper",
    "cp": "E143",
-   "doubles": {
-    "k": "E15C",
-    "s": "E15D",
-    "t": "E15D",
-    "p": "E15D"
-   }
+   "tsu": true
   },
   {
    "romaji": "ko",
@@ -402,12 +335,7 @@
    "rime": "o",
    "source": "paper",
    "cp": "E144",
-   "doubles": {
-    "k": "E15F",
-    "s": "E161",
-    "t": "E161",
-    "p": "E161"
-   }
+   "tsu": true
   },
   {
    "romaji": "kuu",
@@ -418,8 +346,7 @@
    "initial": "k",
    "rime": "uu",
    "source": "paper",
-   "cp": "E145",
-   "tsu": true
+   "cp": "E145"
   },
   {
    "romaji": "kei",
@@ -439,8 +366,7 @@
    "initial": "k",
    "rime": "ou",
    "source": "paper",
-   "cp": "E147",
-   "tsu": true
+   "cp": "E147"
   },
   {
    "romaji": "kan",
@@ -504,8 +430,7 @@
    "initial": "k",
    "rime": "aku",
    "source": "rules",
-   "cp": "E14F",
-   "tsu": true
+   "cp": "E14F"
   },
   {
    "romaji": "kaki",
@@ -513,8 +438,7 @@
    "initial": "k",
    "rime": "aki",
    "source": "rules",
-   "cp": "E150",
-   "tsu": true
+   "cp": "E150"
   },
   {
    "romaji": "katsu",
@@ -522,8 +446,7 @@
    "initial": "k",
    "rime": "atsu",
    "source": "rules",
-   "cp": "E151",
-   "tsu": true
+   "cp": "E151"
   },
   {
    "romaji": "kachi",
@@ -531,8 +454,7 @@
    "initial": "k",
    "rime": "achi",
    "source": "rules",
-   "cp": "E152",
-   "tsu": true
+   "cp": "E152"
   },
   {
    "romaji": "kiku",
@@ -540,8 +462,7 @@
    "initial": "k",
    "rime": "iku",
    "source": "rules",
-   "cp": "E153",
-   "tsu": true
+   "cp": "E153"
   },
   {
    "romaji": "kiki",
@@ -549,8 +470,7 @@
    "initial": "k",
    "rime": "iki",
    "source": "rules",
-   "cp": "E154",
-   "tsu": true
+   "cp": "E154"
   },
   {
    "romaji": "kitsu",
@@ -558,8 +478,7 @@
    "initial": "k",
    "rime": "itsu",
    "source": "rules",
-   "cp": "E155",
-   "tsu": true
+   "cp": "E155"
   },
   {
    "romaji": "kichi",
@@ -567,8 +486,7 @@
    "initial": "k",
    "rime": "ichi",
    "source": "rules",
-   "cp": "E156",
-   "tsu": true
+   "cp": "E156"
   },
   {
    "romaji": "kuku",
@@ -576,8 +494,7 @@
    "initial": "k",
    "rime": "uku",
    "source": "rules",
-   "cp": "E157",
-   "tsu": true
+   "cp": "E157"
   },
   {
    "romaji": "kuki",
@@ -585,8 +502,7 @@
    "initial": "k",
    "rime": "uki",
    "source": "rules",
-   "cp": "E158",
-   "tsu": true
+   "cp": "E158"
   },
   {
    "romaji": "kutsu",
@@ -594,8 +510,7 @@
    "initial": "k",
    "rime": "utsu",
    "source": "rules",
-   "cp": "E159",
-   "tsu": true
+   "cp": "E159"
   },
   {
    "romaji": "kuchi",
@@ -603,8 +518,7 @@
    "initial": "k",
    "rime": "uchi",
    "source": "rules",
-   "cp": "E15A",
-   "tsu": true
+   "cp": "E15A"
   },
   {
    "romaji": "keku",
@@ -612,8 +526,7 @@
    "initial": "k",
    "rime": "eku",
    "source": "rules",
-   "cp": "E15B",
-   "tsu": true
+   "cp": "E15B"
   },
   {
    "romaji": "keki",
@@ -621,8 +534,7 @@
    "initial": "k",
    "rime": "eki",
    "source": "rules",
-   "cp": "E15C",
-   "tsu": true
+   "cp": "E15C"
   },
   {
    "romaji": "ketsu",
@@ -630,8 +542,7 @@
    "initial": "k",
    "rime": "etsu",
    "source": "rules",
-   "cp": "E15D",
-   "tsu": true
+   "cp": "E15D"
   },
   {
    "romaji": "kechi",
@@ -639,8 +550,7 @@
    "initial": "k",
    "rime": "echi",
    "source": "rules",
-   "cp": "E15E",
-   "tsu": true
+   "cp": "E15E"
   },
   {
    "romaji": "koku",
@@ -648,8 +558,7 @@
    "initial": "k",
    "rime": "oku",
    "source": "rules",
-   "cp": "E15F",
-   "tsu": true
+   "cp": "E15F"
   },
   {
    "romaji": "koki",
@@ -657,8 +566,7 @@
    "initial": "k",
    "rime": "oki",
    "source": "rules",
-   "cp": "E160",
-   "tsu": true
+   "cp": "E160"
   },
   {
    "romaji": "kotsu",
@@ -666,8 +574,7 @@
    "initial": "k",
    "rime": "otsu",
    "source": "rules",
-   "cp": "E161",
-   "tsu": true
+   "cp": "E161"
   },
   {
    "romaji": "kochi",
@@ -675,8 +582,7 @@
    "initial": "k",
    "rime": "ochi",
    "source": "rules",
-   "cp": "E162",
-   "tsu": true
+   "cp": "E162"
   },
   {
    "romaji": "kya",
@@ -685,12 +591,7 @@
    "rime": "ya",
    "source": "rules",
    "cp": "E163",
-   "doubles": {
-    "k": "E168",
-    "s": "E16A",
-    "t": "E16A",
-    "p": "E16A"
-   }
+   "tsu": true
   },
   {
    "romaji": "kyu",
@@ -699,12 +600,7 @@
    "rime": "yu",
    "source": "rules",
    "cp": "E164",
-   "doubles": {
-    "k": "E16B",
-    "s": "E16D",
-    "t": "E16D",
-    "p": "E16D"
-   }
+   "tsu": true
   },
   {
    "romaji": "kyo",
@@ -713,12 +609,7 @@
    "rime": "yo",
    "source": "rules",
    "cp": "E165",
-   "doubles": {
-    "k": "E16E",
-    "s": "E170",
-    "t": "E170",
-    "p": "E170"
-   }
+   "tsu": true
   },
   {
    "romaji": "kyuu",
@@ -729,8 +620,7 @@
    "initial": "k",
    "rime": "yuu",
    "source": "rules",
-   "cp": "E166",
-   "tsu": true
+   "cp": "E166"
   },
   {
    "romaji": "kyou",
@@ -742,8 +632,7 @@
    "initial": "k",
    "rime": "you",
    "source": "rules",
-   "cp": "E167",
-   "tsu": true
+   "cp": "E167"
   },
   {
    "romaji": "kyaku",
@@ -751,8 +640,7 @@
    "initial": "k",
    "rime": "yaku",
    "source": "rules",
-   "cp": "E168",
-   "tsu": true
+   "cp": "E168"
   },
   {
    "romaji": "kyaki",
@@ -760,8 +648,7 @@
    "initial": "k",
    "rime": "yaki",
    "source": "rules",
-   "cp": "E169",
-   "tsu": true
+   "cp": "E169"
   },
   {
    "romaji": "kyatsu",
@@ -769,8 +656,7 @@
    "initial": "k",
    "rime": "yatsu",
    "source": "rules",
-   "cp": "E16A",
-   "tsu": true
+   "cp": "E16A"
   },
   {
    "romaji": "kyuku",
@@ -778,8 +664,7 @@
    "initial": "k",
    "rime": "yuku",
    "source": "rules",
-   "cp": "E16B",
-   "tsu": true
+   "cp": "E16B"
   },
   {
    "romaji": "kyuki",
@@ -787,8 +672,7 @@
    "initial": "k",
    "rime": "yuki",
    "source": "rules",
-   "cp": "E16C",
-   "tsu": true
+   "cp": "E16C"
   },
   {
    "romaji": "kyutsu",
@@ -796,8 +680,7 @@
    "initial": "k",
    "rime": "yutsu",
    "source": "rules",
-   "cp": "E16D",
-   "tsu": true
+   "cp": "E16D"
   },
   {
    "romaji": "kyoku",
@@ -805,8 +688,7 @@
    "initial": "k",
    "rime": "yoku",
    "source": "rules",
-   "cp": "E16E",
-   "tsu": true
+   "cp": "E16E"
   },
   {
    "romaji": "kyoki",
@@ -814,8 +696,7 @@
    "initial": "k",
    "rime": "yoki",
    "source": "rules",
-   "cp": "E16F",
-   "tsu": true
+   "cp": "E16F"
   },
   {
    "romaji": "kyotsu",
@@ -823,8 +704,7 @@
    "initial": "k",
    "rime": "yotsu",
    "source": "rules",
-   "cp": "E170",
-   "tsu": true
+   "cp": "E170"
   },
   {
    "romaji": "kyun",
@@ -841,12 +721,7 @@
    "rime": "a",
    "source": "paper",
    "cp": "E180",
-   "doubles": {
-    "k": "E18F",
-    "s": "E191",
-    "t": "E191",
-    "p": "E191"
-   }
+   "tsu": true
   },
   {
    "romaji": "shi",
@@ -857,12 +732,7 @@
    "rime": "i",
    "source": "paper",
    "cp": "E181",
-   "doubles": {
-    "k": "E193",
-    "s": "E195",
-    "t": "E195",
-    "p": "E195"
-   }
+   "tsu": true
   },
   {
    "romaji": "su",
@@ -871,12 +741,7 @@
    "rime": "u",
    "source": "paper",
    "cp": "E182",
-   "doubles": {
-    "k": "E197",
-    "s": "E199",
-    "t": "E199",
-    "p": "E199"
-   }
+   "tsu": true
   },
   {
    "romaji": "se",
@@ -885,12 +750,7 @@
    "rime": "e",
    "source": "paper",
    "cp": "E183",
-   "doubles": {
-    "k": "E19C",
-    "s": "E19D",
-    "t": "E19D",
-    "p": "E19D"
-   }
+   "tsu": true
   },
   {
    "romaji": "so",
@@ -899,12 +759,7 @@
    "rime": "o",
    "source": "paper",
    "cp": "E184",
-   "doubles": {
-    "k": "E19F",
-    "s": "E1A1",
-    "t": "E1A1",
-    "p": "E1A1"
-   }
+   "tsu": true
   },
   {
    "romaji": "suu",
@@ -915,8 +770,7 @@
    "initial": "s",
    "rime": "uu",
    "source": "paper",
-   "cp": "E185",
-   "tsu": true
+   "cp": "E185"
   },
   {
    "romaji": "sei",
@@ -936,8 +790,7 @@
    "initial": "s",
    "rime": "ou",
    "source": "paper",
-   "cp": "E187",
-   "tsu": true
+   "cp": "E187"
   },
   {
    "romaji": "san",
@@ -1003,8 +856,7 @@
    "initial": "s",
    "rime": "aku",
    "source": "rules",
-   "cp": "E18F",
-   "tsu": true
+   "cp": "E18F"
   },
   {
    "romaji": "saki",
@@ -1012,8 +864,7 @@
    "initial": "s",
    "rime": "aki",
    "source": "rules",
-   "cp": "E190",
-   "tsu": true
+   "cp": "E190"
   },
   {
    "romaji": "satsu",
@@ -1021,8 +872,7 @@
    "initial": "s",
    "rime": "atsu",
    "source": "rules",
-   "cp": "E191",
-   "tsu": true
+   "cp": "E191"
   },
   {
    "romaji": "sachi",
@@ -1030,8 +880,7 @@
    "initial": "s",
    "rime": "achi",
    "source": "rules",
-   "cp": "E192",
-   "tsu": true
+   "cp": "E192"
   },
   {
    "romaji": "shiku",
@@ -1041,8 +890,7 @@
    "initial": "s",
    "rime": "iku",
    "source": "rules",
-   "cp": "E193",
-   "tsu": true
+   "cp": "E193"
   },
   {
    "romaji": "shiki",
@@ -1052,8 +900,7 @@
    "initial": "s",
    "rime": "iki",
    "source": "rules",
-   "cp": "E194",
-   "tsu": true
+   "cp": "E194"
   },
   {
    "romaji": "shitsu",
@@ -1063,8 +910,7 @@
    "initial": "s",
    "rime": "itsu",
    "source": "rules",
-   "cp": "E195",
-   "tsu": true
+   "cp": "E195"
   },
   {
    "romaji": "shichi",
@@ -1074,8 +920,7 @@
    "initial": "s",
    "rime": "ichi",
    "source": "rules",
-   "cp": "E196",
-   "tsu": true
+   "cp": "E196"
   },
   {
    "romaji": "suku",
@@ -1083,8 +928,7 @@
    "initial": "s",
    "rime": "uku",
    "source": "rules",
-   "cp": "E197",
-   "tsu": true
+   "cp": "E197"
   },
   {
    "romaji": "suki",
@@ -1092,8 +936,7 @@
    "initial": "s",
    "rime": "uki",
    "source": "rules",
-   "cp": "E198",
-   "tsu": true
+   "cp": "E198"
   },
   {
    "romaji": "sutsu",
@@ -1101,8 +944,7 @@
    "initial": "s",
    "rime": "utsu",
    "source": "rules",
-   "cp": "E199",
-   "tsu": true
+   "cp": "E199"
   },
   {
    "romaji": "suchi",
@@ -1110,8 +952,7 @@
    "initial": "s",
    "rime": "uchi",
    "source": "rules",
-   "cp": "E19A",
-   "tsu": true
+   "cp": "E19A"
   },
   {
    "romaji": "seku",
@@ -1119,8 +960,7 @@
    "initial": "s",
    "rime": "eku",
    "source": "rules",
-   "cp": "E19B",
-   "tsu": true
+   "cp": "E19B"
   },
   {
    "romaji": "seki",
@@ -1128,8 +968,7 @@
    "initial": "s",
    "rime": "eki",
    "source": "rules",
-   "cp": "E19C",
-   "tsu": true
+   "cp": "E19C"
   },
   {
    "romaji": "setsu",
@@ -1137,8 +976,7 @@
    "initial": "s",
    "rime": "etsu",
    "source": "rules",
-   "cp": "E19D",
-   "tsu": true
+   "cp": "E19D"
   },
   {
    "romaji": "sechi",
@@ -1146,8 +984,7 @@
    "initial": "s",
    "rime": "echi",
    "source": "rules",
-   "cp": "E19E",
-   "tsu": true
+   "cp": "E19E"
   },
   {
    "romaji": "soku",
@@ -1155,8 +992,7 @@
    "initial": "s",
    "rime": "oku",
    "source": "rules",
-   "cp": "E19F",
-   "tsu": true
+   "cp": "E19F"
   },
   {
    "romaji": "soki",
@@ -1164,8 +1000,7 @@
    "initial": "s",
    "rime": "oki",
    "source": "rules",
-   "cp": "E1A0",
-   "tsu": true
+   "cp": "E1A0"
   },
   {
    "romaji": "sotsu",
@@ -1173,8 +1008,7 @@
    "initial": "s",
    "rime": "otsu",
    "source": "rules",
-   "cp": "E1A1",
-   "tsu": true
+   "cp": "E1A1"
   },
   {
    "romaji": "sochi",
@@ -1182,8 +1016,7 @@
    "initial": "s",
    "rime": "ochi",
    "source": "rules",
-   "cp": "E1A2",
-   "tsu": true
+   "cp": "E1A2"
   },
   {
    "romaji": "sha",
@@ -1194,12 +1027,7 @@
    "rime": "ya",
    "source": "rules",
    "cp": "E1A3",
-   "doubles": {
-    "k": "E1A8",
-    "s": "E1AA",
-    "t": "E1AA",
-    "p": "E1AA"
-   }
+   "tsu": true
   },
   {
    "romaji": "shu",
@@ -1210,12 +1038,7 @@
    "rime": "yu",
    "source": "rules",
    "cp": "E1A4",
-   "doubles": {
-    "k": "E1AB",
-    "s": "E1AD",
-    "t": "E1AD",
-    "p": "E1AD"
-   }
+   "tsu": true
   },
   {
    "romaji": "sho",
@@ -1226,12 +1049,7 @@
    "rime": "yo",
    "source": "rules",
    "cp": "E1A5",
-   "doubles": {
-    "k": "E1AE",
-    "s": "E1B0",
-    "t": "E1B0",
-    "p": "E1B0"
-   }
+   "tsu": true
   },
   {
    "romaji": "shuu",
@@ -1243,8 +1061,7 @@
    "initial": "s",
    "rime": "yuu",
    "source": "rules",
-   "cp": "E1A6",
-   "tsu": true
+   "cp": "E1A6"
   },
   {
    "romaji": "shou",
@@ -1257,8 +1074,7 @@
    "initial": "s",
    "rime": "you",
    "source": "rules",
-   "cp": "E1A7",
-   "tsu": true
+   "cp": "E1A7"
   },
   {
    "romaji": "shaku",
@@ -1268,8 +1084,7 @@
    "initial": "s",
    "rime": "yaku",
    "source": "rules",
-   "cp": "E1A8",
-   "tsu": true
+   "cp": "E1A8"
   },
   {
    "romaji": "shaki",
@@ -1279,8 +1094,7 @@
    "initial": "s",
    "rime": "yaki",
    "source": "rules",
-   "cp": "E1A9",
-   "tsu": true
+   "cp": "E1A9"
   },
   {
    "romaji": "shatsu",
@@ -1290,8 +1104,7 @@
    "initial": "s",
    "rime": "yatsu",
    "source": "rules",
-   "cp": "E1AA",
-   "tsu": true
+   "cp": "E1AA"
   },
   {
    "romaji": "shuku",
@@ -1301,8 +1114,7 @@
    "initial": "s",
    "rime": "yuku",
    "source": "rules",
-   "cp": "E1AB",
-   "tsu": true
+   "cp": "E1AB"
   },
   {
    "romaji": "shuki",
@@ -1312,8 +1124,7 @@
    "initial": "s",
    "rime": "yuki",
    "source": "rules",
-   "cp": "E1AC",
-   "tsu": true
+   "cp": "E1AC"
   },
   {
    "romaji": "shutsu",
@@ -1323,8 +1134,7 @@
    "initial": "s",
    "rime": "yutsu",
    "source": "rules",
-   "cp": "E1AD",
-   "tsu": true
+   "cp": "E1AD"
   },
   {
    "romaji": "shoku",
@@ -1334,8 +1144,7 @@
    "initial": "s",
    "rime": "yoku",
    "source": "rules",
-   "cp": "E1AE",
-   "tsu": true
+   "cp": "E1AE"
   },
   {
    "romaji": "shoki",
@@ -1345,8 +1154,7 @@
    "initial": "s",
    "rime": "yoki",
    "source": "rules",
-   "cp": "E1AF",
-   "tsu": true
+   "cp": "E1AF"
   },
   {
    "romaji": "shotsu",
@@ -1356,8 +1164,7 @@
    "initial": "s",
    "rime": "yotsu",
    "source": "rules",
-   "cp": "E1B0",
-   "tsu": true
+   "cp": "E1B0"
   },
   {
    "romaji": "shun",
@@ -1376,12 +1183,7 @@
    "rime": "a",
    "source": "paper",
    "cp": "E1C0",
-   "doubles": {
-    "k": "E1CF",
-    "s": "E1D1",
-    "t": "E1D1",
-    "p": "E1D1"
-   }
+   "tsu": true
   },
   {
    "romaji": "chi",
@@ -1392,12 +1194,7 @@
    "rime": "i",
    "source": "paper",
    "cp": "E1C1",
-   "doubles": {
-    "k": "E1D3",
-    "s": "E1D5",
-    "t": "E1D5",
-    "p": "E1D5"
-   }
+   "tsu": true
   },
   {
    "romaji": "tsu",
@@ -1408,12 +1205,7 @@
    "rime": "u",
    "source": "paper",
    "cp": "E1C2",
-   "doubles": {
-    "k": "E1D7",
-    "s": "E1D9",
-    "t": "E1D9",
-    "p": "E1D9"
-   }
+   "tsu": true
   },
   {
    "romaji": "te",
@@ -1422,12 +1214,7 @@
    "rime": "e",
    "source": "paper",
    "cp": "E1C3",
-   "doubles": {
-    "k": "E1DC",
-    "s": "E1DD",
-    "t": "E1DD",
-    "p": "E1DD"
-   }
+   "tsu": true
   },
   {
    "romaji": "to",
@@ -1436,12 +1223,7 @@
    "rime": "o",
    "source": "paper",
    "cp": "E1C4",
-   "doubles": {
-    "k": "E1DF",
-    "s": "E1E1",
-    "t": "E1E1",
-    "p": "E1E1"
-   }
+   "tsu": true
   },
   {
    "romaji": "tsuu",
@@ -1453,8 +1235,7 @@
    "initial": "t",
    "rime": "uu",
    "source": "paper",
-   "cp": "E1C5",
-   "tsu": true
+   "cp": "E1C5"
   },
   {
    "romaji": "tei",
@@ -1474,8 +1255,7 @@
    "initial": "t",
    "rime": "ou",
    "source": "paper",
-   "cp": "E1C7",
-   "tsu": true
+   "cp": "E1C7"
   },
   {
    "romaji": "tan",
@@ -1545,8 +1325,7 @@
    "initial": "t",
    "rime": "aku",
    "source": "rules",
-   "cp": "E1CF",
-   "tsu": true
+   "cp": "E1CF"
   },
   {
    "romaji": "taki",
@@ -1554,8 +1333,7 @@
    "initial": "t",
    "rime": "aki",
    "source": "rules",
-   "cp": "E1D0",
-   "tsu": true
+   "cp": "E1D0"
   },
   {
    "romaji": "tatsu",
@@ -1563,8 +1341,7 @@
    "initial": "t",
    "rime": "atsu",
    "source": "rules",
-   "cp": "E1D1",
-   "tsu": true
+   "cp": "E1D1"
   },
   {
    "romaji": "tachi",
@@ -1572,8 +1349,7 @@
    "initial": "t",
    "rime": "achi",
    "source": "rules",
-   "cp": "E1D2",
-   "tsu": true
+   "cp": "E1D2"
   },
   {
    "romaji": "chiku",
@@ -1583,8 +1359,7 @@
    "initial": "t",
    "rime": "iku",
    "source": "rules",
-   "cp": "E1D3",
-   "tsu": true
+   "cp": "E1D3"
   },
   {
    "romaji": "chiki",
@@ -1594,8 +1369,7 @@
    "initial": "t",
    "rime": "iki",
    "source": "rules",
-   "cp": "E1D4",
-   "tsu": true
+   "cp": "E1D4"
   },
   {
    "romaji": "chitsu",
@@ -1605,8 +1379,7 @@
    "initial": "t",
    "rime": "itsu",
    "source": "rules",
-   "cp": "E1D5",
-   "tsu": true
+   "cp": "E1D5"
   },
   {
    "romaji": "chichi",
@@ -1616,8 +1389,7 @@
    "initial": "t",
    "rime": "ichi",
    "source": "rules",
-   "cp": "E1D6",
-   "tsu": true
+   "cp": "E1D6"
   },
   {
    "romaji": "tsuku",
@@ -1627,8 +1399,7 @@
    "initial": "t",
    "rime": "uku",
    "source": "rules",
-   "cp": "E1D7",
-   "tsu": true
+   "cp": "E1D7"
   },
   {
    "romaji": "tsuki",
@@ -1638,8 +1409,7 @@
    "initial": "t",
    "rime": "uki",
    "source": "rules",
-   "cp": "E1D8",
-   "tsu": true
+   "cp": "E1D8"
   },
   {
    "romaji": "tsutsu",
@@ -1649,8 +1419,7 @@
    "initial": "t",
    "rime": "utsu",
    "source": "rules",
-   "cp": "E1D9",
-   "tsu": true
+   "cp": "E1D9"
   },
   {
    "romaji": "tsuchi",
@@ -1660,8 +1429,7 @@
    "initial": "t",
    "rime": "uchi",
    "source": "rules",
-   "cp": "E1DA",
-   "tsu": true
+   "cp": "E1DA"
   },
   {
    "romaji": "teku",
@@ -1669,8 +1437,7 @@
    "initial": "t",
    "rime": "eku",
    "source": "rules",
-   "cp": "E1DB",
-   "tsu": true
+   "cp": "E1DB"
   },
   {
    "romaji": "teki",
@@ -1678,8 +1445,7 @@
    "initial": "t",
    "rime": "eki",
    "source": "rules",
-   "cp": "E1DC",
-   "tsu": true
+   "cp": "E1DC"
   },
   {
    "romaji": "tetsu",
@@ -1687,8 +1453,7 @@
    "initial": "t",
    "rime": "etsu",
    "source": "rules",
-   "cp": "E1DD",
-   "tsu": true
+   "cp": "E1DD"
   },
   {
    "romaji": "techi",
@@ -1696,8 +1461,7 @@
    "initial": "t",
    "rime": "echi",
    "source": "rules",
-   "cp": "E1DE",
-   "tsu": true
+   "cp": "E1DE"
   },
   {
    "romaji": "toku",
@@ -1705,8 +1469,7 @@
    "initial": "t",
    "rime": "oku",
    "source": "rules",
-   "cp": "E1DF",
-   "tsu": true
+   "cp": "E1DF"
   },
   {
    "romaji": "toki",
@@ -1714,8 +1477,7 @@
    "initial": "t",
    "rime": "oki",
    "source": "rules",
-   "cp": "E1E0",
-   "tsu": true
+   "cp": "E1E0"
   },
   {
    "romaji": "totsu",
@@ -1723,8 +1485,7 @@
    "initial": "t",
    "rime": "otsu",
    "source": "rules",
-   "cp": "E1E1",
-   "tsu": true
+   "cp": "E1E1"
   },
   {
    "romaji": "tochi",
@@ -1732,8 +1493,7 @@
    "initial": "t",
    "rime": "ochi",
    "source": "rules",
-   "cp": "E1E2",
-   "tsu": true
+   "cp": "E1E2"
   },
   {
    "romaji": "cha",
@@ -1744,12 +1504,7 @@
    "rime": "ya",
    "source": "rules",
    "cp": "E1E3",
-   "doubles": {
-    "k": "E1E8",
-    "s": "E1EA",
-    "t": "E1EA",
-    "p": "E1EA"
-   }
+   "tsu": true
   },
   {
    "romaji": "chu",
@@ -1760,12 +1515,7 @@
    "rime": "yu",
    "source": "rules",
    "cp": "E1E4",
-   "doubles": {
-    "k": "E1EB",
-    "s": "E1ED",
-    "t": "E1ED",
-    "p": "E1ED"
-   }
+   "tsu": true
   },
   {
    "romaji": "cho",
@@ -1776,12 +1526,7 @@
    "rime": "yo",
    "source": "rules",
    "cp": "E1E5",
-   "doubles": {
-    "k": "E1EE",
-    "s": "E1F0",
-    "t": "E1F0",
-    "p": "E1F0"
-   }
+   "tsu": true
   },
   {
    "romaji": "chuu",
@@ -1793,8 +1538,7 @@
    "initial": "t",
    "rime": "yuu",
    "source": "rules",
-   "cp": "E1E6",
-   "tsu": true
+   "cp": "E1E6"
   },
   {
    "romaji": "chou",
@@ -1807,8 +1551,7 @@
    "initial": "t",
    "rime": "you",
    "source": "rules",
-   "cp": "E1E7",
-   "tsu": true
+   "cp": "E1E7"
   },
   {
    "romaji": "chaku",
@@ -1818,8 +1561,7 @@
    "initial": "t",
    "rime": "yaku",
    "source": "rules",
-   "cp": "E1E8",
-   "tsu": true
+   "cp": "E1E8"
   },
   {
    "romaji": "chaki",
@@ -1829,8 +1571,7 @@
    "initial": "t",
    "rime": "yaki",
    "source": "rules",
-   "cp": "E1E9",
-   "tsu": true
+   "cp": "E1E9"
   },
   {
    "romaji": "chatsu",
@@ -1840,8 +1581,7 @@
    "initial": "t",
    "rime": "yatsu",
    "source": "rules",
-   "cp": "E1EA",
-   "tsu": true
+   "cp": "E1EA"
   },
   {
    "romaji": "chuku",
@@ -1851,8 +1591,7 @@
    "initial": "t",
    "rime": "yuku",
    "source": "rules",
-   "cp": "E1EB",
-   "tsu": true
+   "cp": "E1EB"
   },
   {
    "romaji": "chuki",
@@ -1862,8 +1601,7 @@
    "initial": "t",
    "rime": "yuki",
    "source": "rules",
-   "cp": "E1EC",
-   "tsu": true
+   "cp": "E1EC"
   },
   {
    "romaji": "chutsu",
@@ -1873,8 +1611,7 @@
    "initial": "t",
    "rime": "yutsu",
    "source": "rules",
-   "cp": "E1ED",
-   "tsu": true
+   "cp": "E1ED"
   },
   {
    "romaji": "choku",
@@ -1884,8 +1621,7 @@
    "initial": "t",
    "rime": "yoku",
    "source": "rules",
-   "cp": "E1EE",
-   "tsu": true
+   "cp": "E1EE"
   },
   {
    "romaji": "choki",
@@ -1895,8 +1631,7 @@
    "initial": "t",
    "rime": "yoki",
    "source": "rules",
-   "cp": "E1EF",
-   "tsu": true
+   "cp": "E1EF"
   },
   {
    "romaji": "chotsu",
@@ -1906,8 +1641,7 @@
    "initial": "t",
    "rime": "yotsu",
    "source": "rules",
-   "cp": "E1F0",
-   "tsu": true
+   "cp": "E1F0"
   },
   {
    "romaji": "chun",
@@ -1926,12 +1660,7 @@
    "rime": "a",
    "source": "paper",
    "cp": "E200",
-   "doubles": {
-    "k": "E20F",
-    "s": "E211",
-    "t": "E211",
-    "p": "E211"
-   }
+   "tsu": true
   },
   {
    "romaji": "ni",
@@ -1940,12 +1669,7 @@
    "rime": "i",
    "source": "paper",
    "cp": "E201",
-   "doubles": {
-    "k": "E216",
-    "s": "E216",
-    "t": "E216",
-    "p": "E216"
-   }
+   "tsu": true
   },
   {
    "romaji": "nu",
@@ -1954,12 +1678,7 @@
    "rime": "u",
    "source": "paper",
    "cp": "E202",
-   "doubles": {
-    "k": "E217",
-    "s": "E219",
-    "t": "E219",
-    "p": "E219"
-   }
+   "tsu": true
   },
   {
    "romaji": "ne",
@@ -1968,12 +1687,7 @@
    "rime": "e",
    "source": "paper",
    "cp": "E203",
-   "doubles": {
-    "k": "E21C",
-    "s": "E21D",
-    "t": "E21D",
-    "p": "E21D"
-   }
+   "tsu": true
   },
   {
    "romaji": "no",
@@ -1982,12 +1696,7 @@
    "rime": "o",
    "source": "paper",
    "cp": "E204",
-   "doubles": {
-    "k": "E21F",
-    "s": "E221",
-    "t": "E221",
-    "p": "E221"
-   }
+   "tsu": true
   },
   {
    "romaji": "nuu",
@@ -1998,8 +1707,7 @@
    "initial": "n",
    "rime": "uu",
    "source": "paper",
-   "cp": "E205",
-   "tsu": true
+   "cp": "E205"
   },
   {
    "romaji": "nei",
@@ -2019,8 +1727,7 @@
    "initial": "n",
    "rime": "ou",
    "source": "paper",
-   "cp": "E207",
-   "tsu": true
+   "cp": "E207"
   },
   {
    "romaji": "nan",
@@ -2084,8 +1791,7 @@
    "initial": "n",
    "rime": "aku",
    "source": "rules",
-   "cp": "E20F",
-   "tsu": true
+   "cp": "E20F"
   },
   {
    "romaji": "naki",
@@ -2093,8 +1799,7 @@
    "initial": "n",
    "rime": "aki",
    "source": "rules",
-   "cp": "E210",
-   "tsu": true
+   "cp": "E210"
   },
   {
    "romaji": "natsu",
@@ -2102,8 +1807,7 @@
    "initial": "n",
    "rime": "atsu",
    "source": "rules",
-   "cp": "E211",
-   "tsu": true
+   "cp": "E211"
   },
   {
    "romaji": "nachi",
@@ -2111,8 +1815,7 @@
    "initial": "n",
    "rime": "achi",
    "source": "rules",
-   "cp": "E212",
-   "tsu": true
+   "cp": "E212"
   },
   {
    "romaji": "niku",
@@ -2120,8 +1823,7 @@
    "initial": "n",
    "rime": "iku",
    "source": "rules",
-   "cp": "E213",
-   "tsu": true
+   "cp": "E213"
   },
   {
    "romaji": "niki",
@@ -2129,8 +1831,7 @@
    "initial": "n",
    "rime": "iki",
    "source": "rules",
-   "cp": "E214",
-   "tsu": true
+   "cp": "E214"
   },
   {
    "romaji": "nitsu",
@@ -2138,8 +1839,7 @@
    "initial": "n",
    "rime": "itsu",
    "source": "rules",
-   "cp": "E215",
-   "tsu": true
+   "cp": "E215"
   },
   {
    "romaji": "nichi",
@@ -2147,8 +1847,7 @@
    "initial": "n",
    "rime": "ichi",
    "source": "rules",
-   "cp": "E216",
-   "tsu": true
+   "cp": "E216"
   },
   {
    "romaji": "nuku",
@@ -2156,8 +1855,7 @@
    "initial": "n",
    "rime": "uku",
    "source": "rules",
-   "cp": "E217",
-   "tsu": true
+   "cp": "E217"
   },
   {
    "romaji": "nuki",
@@ -2165,8 +1863,7 @@
    "initial": "n",
    "rime": "uki",
    "source": "rules",
-   "cp": "E218",
-   "tsu": true
+   "cp": "E218"
   },
   {
    "romaji": "nutsu",
@@ -2174,8 +1871,7 @@
    "initial": "n",
    "rime": "utsu",
    "source": "rules",
-   "cp": "E219",
-   "tsu": true
+   "cp": "E219"
   },
   {
    "romaji": "nuchi",
@@ -2183,8 +1879,7 @@
    "initial": "n",
    "rime": "uchi",
    "source": "rules",
-   "cp": "E21A",
-   "tsu": true
+   "cp": "E21A"
   },
   {
    "romaji": "neku",
@@ -2192,8 +1887,7 @@
    "initial": "n",
    "rime": "eku",
    "source": "rules",
-   "cp": "E21B",
-   "tsu": true
+   "cp": "E21B"
   },
   {
    "romaji": "neki",
@@ -2201,8 +1895,7 @@
    "initial": "n",
    "rime": "eki",
    "source": "rules",
-   "cp": "E21C",
-   "tsu": true
+   "cp": "E21C"
   },
   {
    "romaji": "netsu",
@@ -2210,8 +1903,7 @@
    "initial": "n",
    "rime": "etsu",
    "source": "rules",
-   "cp": "E21D",
-   "tsu": true
+   "cp": "E21D"
   },
   {
    "romaji": "nechi",
@@ -2219,8 +1911,7 @@
    "initial": "n",
    "rime": "echi",
    "source": "rules",
-   "cp": "E21E",
-   "tsu": true
+   "cp": "E21E"
   },
   {
    "romaji": "noku",
@@ -2228,8 +1919,7 @@
    "initial": "n",
    "rime": "oku",
    "source": "rules",
-   "cp": "E21F",
-   "tsu": true
+   "cp": "E21F"
   },
   {
    "romaji": "noki",
@@ -2237,8 +1927,7 @@
    "initial": "n",
    "rime": "oki",
    "source": "rules",
-   "cp": "E220",
-   "tsu": true
+   "cp": "E220"
   },
   {
    "romaji": "notsu",
@@ -2246,8 +1935,7 @@
    "initial": "n",
    "rime": "otsu",
    "source": "rules",
-   "cp": "E221",
-   "tsu": true
+   "cp": "E221"
   },
   {
    "romaji": "nochi",
@@ -2255,8 +1943,7 @@
    "initial": "n",
    "rime": "ochi",
    "source": "rules",
-   "cp": "E222",
-   "tsu": true
+   "cp": "E222"
   },
   {
    "romaji": "nya",
@@ -2265,12 +1952,7 @@
    "rime": "ya",
    "source": "rules",
    "cp": "E223",
-   "doubles": {
-    "k": "E228",
-    "s": "E22A",
-    "t": "E22A",
-    "p": "E22A"
-   }
+   "tsu": true
   },
   {
    "romaji": "nyu",
@@ -2279,12 +1961,7 @@
    "rime": "yu",
    "source": "rules",
    "cp": "E224",
-   "doubles": {
-    "k": "E22B",
-    "s": "E22D",
-    "t": "E22D",
-    "p": "E22D"
-   }
+   "tsu": true
   },
   {
    "romaji": "nyo",
@@ -2293,12 +1970,7 @@
    "rime": "yo",
    "source": "rules",
    "cp": "E225",
-   "doubles": {
-    "k": "E22E",
-    "s": "E230",
-    "t": "E230",
-    "p": "E230"
-   }
+   "tsu": true
   },
   {
    "romaji": "nyuu",
@@ -2309,8 +1981,7 @@
    "initial": "n",
    "rime": "yuu",
    "source": "rules",
-   "cp": "E226",
-   "tsu": true
+   "cp": "E226"
   },
   {
    "romaji": "nyou",
@@ -2322,8 +1993,7 @@
    "initial": "n",
    "rime": "you",
    "source": "rules",
-   "cp": "E227",
-   "tsu": true
+   "cp": "E227"
   },
   {
    "romaji": "nyaku",
@@ -2331,8 +2001,7 @@
    "initial": "n",
    "rime": "yaku",
    "source": "rules",
-   "cp": "E228",
-   "tsu": true
+   "cp": "E228"
   },
   {
    "romaji": "nyaki",
@@ -2340,8 +2009,7 @@
    "initial": "n",
    "rime": "yaki",
    "source": "rules",
-   "cp": "E229",
-   "tsu": true
+   "cp": "E229"
   },
   {
    "romaji": "nyatsu",
@@ -2349,8 +2017,7 @@
    "initial": "n",
    "rime": "yatsu",
    "source": "rules",
-   "cp": "E22A",
-   "tsu": true
+   "cp": "E22A"
   },
   {
    "romaji": "nyuku",
@@ -2358,8 +2025,7 @@
    "initial": "n",
    "rime": "yuku",
    "source": "rules",
-   "cp": "E22B",
-   "tsu": true
+   "cp": "E22B"
   },
   {
    "romaji": "nyuki",
@@ -2367,8 +2033,7 @@
    "initial": "n",
    "rime": "yuki",
    "source": "rules",
-   "cp": "E22C",
-   "tsu": true
+   "cp": "E22C"
   },
   {
    "romaji": "nyutsu",
@@ -2376,8 +2041,7 @@
    "initial": "n",
    "rime": "yutsu",
    "source": "rules",
-   "cp": "E22D",
-   "tsu": true
+   "cp": "E22D"
   },
   {
    "romaji": "nyoku",
@@ -2385,8 +2049,7 @@
    "initial": "n",
    "rime": "yoku",
    "source": "rules",
-   "cp": "E22E",
-   "tsu": true
+   "cp": "E22E"
   },
   {
    "romaji": "nyoki",
@@ -2394,8 +2057,7 @@
    "initial": "n",
    "rime": "yoki",
    "source": "rules",
-   "cp": "E22F",
-   "tsu": true
+   "cp": "E22F"
   },
   {
    "romaji": "nyotsu",
@@ -2403,8 +2065,7 @@
    "initial": "n",
    "rime": "yotsu",
    "source": "rules",
-   "cp": "E230",
-   "tsu": true
+   "cp": "E230"
   },
   {
    "romaji": "nyun",
@@ -2421,12 +2082,7 @@
    "rime": "a",
    "source": "paper",
    "cp": "E240",
-   "doubles": {
-    "k": "E251",
-    "s": "E251",
-    "t": "E251",
-    "p": "E251"
-   }
+   "tsu": true
   },
   {
    "romaji": "hi",
@@ -2435,12 +2091,7 @@
    "rime": "i",
    "source": "paper",
    "cp": "E241",
-   "doubles": {
-    "k": "E253",
-    "s": "E255",
-    "t": "E255",
-    "p": "E255"
-   }
+   "tsu": true
   },
   {
    "romaji": "fu",
@@ -2451,12 +2102,7 @@
    "rime": "u",
    "source": "paper",
    "cp": "E242",
-   "doubles": {
-    "k": "E257",
-    "s": "E259",
-    "t": "E259",
-    "p": "E259"
-   }
+   "tsu": true
   },
   {
    "romaji": "he",
@@ -2465,12 +2111,7 @@
    "rime": "e",
    "source": "paper",
    "cp": "E243",
-   "doubles": {
-    "k": "E25C",
-    "s": "E25D",
-    "t": "E25D",
-    "p": "E25D"
-   }
+   "tsu": true
   },
   {
    "romaji": "ho",
@@ -2479,12 +2120,7 @@
    "rime": "o",
    "source": "paper",
    "cp": "E244",
-   "doubles": {
-    "k": "E25F",
-    "s": "E261",
-    "t": "E261",
-    "p": "E261"
-   }
+   "tsu": true
   },
   {
    "romaji": "fuu",
@@ -2496,8 +2132,7 @@
    "initial": "h",
    "rime": "uu",
    "source": "paper",
-   "cp": "E245",
-   "tsu": true
+   "cp": "E245"
   },
   {
    "romaji": "hei",
@@ -2517,8 +2152,7 @@
    "initial": "h",
    "rime": "ou",
    "source": "paper",
-   "cp": "E247",
-   "tsu": true
+   "cp": "E247"
   },
   {
    "romaji": "han",
@@ -2586,8 +2220,7 @@
    "initial": "h",
    "rime": "aku",
    "source": "rules",
-   "cp": "E24F",
-   "tsu": true
+   "cp": "E24F"
   },
   {
    "romaji": "haki",
@@ -2595,8 +2228,7 @@
    "initial": "h",
    "rime": "aki",
    "source": "rules",
-   "cp": "E250",
-   "tsu": true
+   "cp": "E250"
   },
   {
    "romaji": "hatsu",
@@ -2604,8 +2236,7 @@
    "initial": "h",
    "rime": "atsu",
    "source": "rules",
-   "cp": "E251",
-   "tsu": true
+   "cp": "E251"
   },
   {
    "romaji": "hachi",
@@ -2613,8 +2244,7 @@
    "initial": "h",
    "rime": "achi",
    "source": "rules",
-   "cp": "E252",
-   "tsu": true
+   "cp": "E252"
   },
   {
    "romaji": "hiku",
@@ -2622,8 +2252,7 @@
    "initial": "h",
    "rime": "iku",
    "source": "rules",
-   "cp": "E253",
-   "tsu": true
+   "cp": "E253"
   },
   {
    "romaji": "hiki",
@@ -2631,8 +2260,7 @@
    "initial": "h",
    "rime": "iki",
    "source": "rules",
-   "cp": "E254",
-   "tsu": true
+   "cp": "E254"
   },
   {
    "romaji": "hitsu",
@@ -2640,8 +2268,7 @@
    "initial": "h",
    "rime": "itsu",
    "source": "rules",
-   "cp": "E255",
-   "tsu": true
+   "cp": "E255"
   },
   {
    "romaji": "hichi",
@@ -2649,8 +2276,7 @@
    "initial": "h",
    "rime": "ichi",
    "source": "rules",
-   "cp": "E256",
-   "tsu": true
+   "cp": "E256"
   },
   {
    "romaji": "fuku",
@@ -2660,8 +2286,7 @@
    "initial": "h",
    "rime": "uku",
    "source": "rules",
-   "cp": "E257",
-   "tsu": true
+   "cp": "E257"
   },
   {
    "romaji": "fuki",
@@ -2671,8 +2296,7 @@
    "initial": "h",
    "rime": "uki",
    "source": "rules",
-   "cp": "E258",
-   "tsu": true
+   "cp": "E258"
   },
   {
    "romaji": "futsu",
@@ -2682,8 +2306,7 @@
    "initial": "h",
    "rime": "utsu",
    "source": "rules",
-   "cp": "E259",
-   "tsu": true
+   "cp": "E259"
   },
   {
    "romaji": "fuchi",
@@ -2693,8 +2316,7 @@
    "initial": "h",
    "rime": "uchi",
    "source": "rules",
-   "cp": "E25A",
-   "tsu": true
+   "cp": "E25A"
   },
   {
    "romaji": "heku",
@@ -2702,8 +2324,7 @@
    "initial": "h",
    "rime": "eku",
    "source": "rules",
-   "cp": "E25B",
-   "tsu": true
+   "cp": "E25B"
   },
   {
    "romaji": "heki",
@@ -2711,8 +2332,7 @@
    "initial": "h",
    "rime": "eki",
    "source": "rules",
-   "cp": "E25C",
-   "tsu": true
+   "cp": "E25C"
   },
   {
    "romaji": "hetsu",
@@ -2720,8 +2340,7 @@
    "initial": "h",
    "rime": "etsu",
    "source": "rules",
-   "cp": "E25D",
-   "tsu": true
+   "cp": "E25D"
   },
   {
    "romaji": "hechi",
@@ -2729,8 +2348,7 @@
    "initial": "h",
    "rime": "echi",
    "source": "rules",
-   "cp": "E25E",
-   "tsu": true
+   "cp": "E25E"
   },
   {
    "romaji": "hoku",
@@ -2738,8 +2356,7 @@
    "initial": "h",
    "rime": "oku",
    "source": "rules",
-   "cp": "E25F",
-   "tsu": true
+   "cp": "E25F"
   },
   {
    "romaji": "hoki",
@@ -2747,8 +2364,7 @@
    "initial": "h",
    "rime": "oki",
    "source": "rules",
-   "cp": "E260",
-   "tsu": true
+   "cp": "E260"
   },
   {
    "romaji": "hotsu",
@@ -2756,8 +2372,7 @@
    "initial": "h",
    "rime": "otsu",
    "source": "rules",
-   "cp": "E261",
-   "tsu": true
+   "cp": "E261"
   },
   {
    "romaji": "hochi",
@@ -2765,8 +2380,7 @@
    "initial": "h",
    "rime": "ochi",
    "source": "rules",
-   "cp": "E262",
-   "tsu": true
+   "cp": "E262"
   },
   {
    "romaji": "hya",
@@ -2775,12 +2389,7 @@
    "rime": "ya",
    "source": "rules",
    "cp": "E263",
-   "doubles": {
-    "k": "E268",
-    "s": "E26A",
-    "t": "E26A",
-    "p": "E26A"
-   }
+   "tsu": true
   },
   {
    "romaji": "hyu",
@@ -2789,12 +2398,7 @@
    "rime": "yu",
    "source": "rules",
    "cp": "E264",
-   "doubles": {
-    "k": "E26B",
-    "s": "E26D",
-    "t": "E26D",
-    "p": "E26D"
-   }
+   "tsu": true
   },
   {
    "romaji": "hyo",
@@ -2803,12 +2407,7 @@
    "rime": "yo",
    "source": "rules",
    "cp": "E265",
-   "doubles": {
-    "k": "E26E",
-    "s": "E270",
-    "t": "E270",
-    "p": "E270"
-   }
+   "tsu": true
   },
   {
    "romaji": "hyuu",
@@ -2819,8 +2418,7 @@
    "initial": "h",
    "rime": "yuu",
    "source": "rules",
-   "cp": "E266",
-   "tsu": true
+   "cp": "E266"
   },
   {
    "romaji": "hyou",
@@ -2832,8 +2430,7 @@
    "initial": "h",
    "rime": "you",
    "source": "rules",
-   "cp": "E267",
-   "tsu": true
+   "cp": "E267"
   },
   {
    "romaji": "hyaku",
@@ -2841,8 +2438,7 @@
    "initial": "h",
    "rime": "yaku",
    "source": "rules",
-   "cp": "E268",
-   "tsu": true
+   "cp": "E268"
   },
   {
    "romaji": "hyaki",
@@ -2850,8 +2446,7 @@
    "initial": "h",
    "rime": "yaki",
    "source": "rules",
-   "cp": "E269",
-   "tsu": true
+   "cp": "E269"
   },
   {
    "romaji": "hyatsu",
@@ -2859,8 +2454,7 @@
    "initial": "h",
    "rime": "yatsu",
    "source": "rules",
-   "cp": "E26A",
-   "tsu": true
+   "cp": "E26A"
   },
   {
    "romaji": "hyuku",
@@ -2868,8 +2462,7 @@
    "initial": "h",
    "rime": "yuku",
    "source": "rules",
-   "cp": "E26B",
-   "tsu": true
+   "cp": "E26B"
   },
   {
    "romaji": "hyuki",
@@ -2877,8 +2470,7 @@
    "initial": "h",
    "rime": "yuki",
    "source": "rules",
-   "cp": "E26C",
-   "tsu": true
+   "cp": "E26C"
   },
   {
    "romaji": "hyutsu",
@@ -2886,8 +2478,7 @@
    "initial": "h",
    "rime": "yutsu",
    "source": "rules",
-   "cp": "E26D",
-   "tsu": true
+   "cp": "E26D"
   },
   {
    "romaji": "hyoku",
@@ -2895,8 +2486,7 @@
    "initial": "h",
    "rime": "yoku",
    "source": "rules",
-   "cp": "E26E",
-   "tsu": true
+   "cp": "E26E"
   },
   {
    "romaji": "hyoki",
@@ -2904,8 +2494,7 @@
    "initial": "h",
    "rime": "yoki",
    "source": "rules",
-   "cp": "E26F",
-   "tsu": true
+   "cp": "E26F"
   },
   {
    "romaji": "hyotsu",
@@ -2913,8 +2502,7 @@
    "initial": "h",
    "rime": "yotsu",
    "source": "rules",
-   "cp": "E270",
-   "tsu": true
+   "cp": "E270"
   },
   {
    "romaji": "hyun",
@@ -2931,12 +2519,7 @@
    "rime": "a",
    "source": "paper",
    "cp": "E280",
-   "doubles": {
-    "k": "E28F",
-    "s": "E291",
-    "t": "E291",
-    "p": "E291"
-   }
+   "tsu": true
   },
   {
    "romaji": "mi",
@@ -2945,12 +2528,7 @@
    "rime": "i",
    "source": "paper",
    "cp": "E281",
-   "doubles": {
-    "k": "E293",
-    "s": "E295",
-    "t": "E295",
-    "p": "E295"
-   }
+   "tsu": true
   },
   {
    "romaji": "mu",
@@ -2959,12 +2537,7 @@
    "rime": "u",
    "source": "paper",
    "cp": "E282",
-   "doubles": {
-    "k": "E297",
-    "s": "E299",
-    "t": "E299",
-    "p": "E299"
-   }
+   "tsu": true
   },
   {
    "romaji": "me",
@@ -2973,12 +2546,7 @@
    "rime": "e",
    "source": "paper",
    "cp": "E283",
-   "doubles": {
-    "k": "E29C",
-    "s": "E29D",
-    "t": "E29D",
-    "p": "E29D"
-   }
+   "tsu": true
   },
   {
    "romaji": "mo",
@@ -2987,12 +2555,7 @@
    "rime": "o",
    "source": "paper",
    "cp": "E284",
-   "doubles": {
-    "k": "E29F",
-    "s": "E2A1",
-    "t": "E2A1",
-    "p": "E2A1"
-   }
+   "tsu": true
   },
   {
    "romaji": "muu",
@@ -3003,8 +2566,7 @@
    "initial": "m",
    "rime": "uu",
    "source": "paper",
-   "cp": "E285",
-   "tsu": true
+   "cp": "E285"
   },
   {
    "romaji": "mei",
@@ -3024,8 +2586,7 @@
    "initial": "m",
    "rime": "ou",
    "source": "paper",
-   "cp": "E287",
-   "tsu": true
+   "cp": "E287"
   },
   {
    "romaji": "man",
@@ -3089,8 +2650,7 @@
    "initial": "m",
    "rime": "aku",
    "source": "rules",
-   "cp": "E28F",
-   "tsu": true
+   "cp": "E28F"
   },
   {
    "romaji": "maki",
@@ -3098,8 +2658,7 @@
    "initial": "m",
    "rime": "aki",
    "source": "rules",
-   "cp": "E290",
-   "tsu": true
+   "cp": "E290"
   },
   {
    "romaji": "matsu",
@@ -3107,8 +2666,7 @@
    "initial": "m",
    "rime": "atsu",
    "source": "rules",
-   "cp": "E291",
-   "tsu": true
+   "cp": "E291"
   },
   {
    "romaji": "machi",
@@ -3116,8 +2674,7 @@
    "initial": "m",
    "rime": "achi",
    "source": "rules",
-   "cp": "E292",
-   "tsu": true
+   "cp": "E292"
   },
   {
    "romaji": "miku",
@@ -3125,8 +2682,7 @@
    "initial": "m",
    "rime": "iku",
    "source": "rules",
-   "cp": "E293",
-   "tsu": true
+   "cp": "E293"
   },
   {
    "romaji": "miki",
@@ -3134,8 +2690,7 @@
    "initial": "m",
    "rime": "iki",
    "source": "rules",
-   "cp": "E294",
-   "tsu": true
+   "cp": "E294"
   },
   {
    "romaji": "mitsu",
@@ -3143,8 +2698,7 @@
    "initial": "m",
    "rime": "itsu",
    "source": "rules",
-   "cp": "E295",
-   "tsu": true
+   "cp": "E295"
   },
   {
    "romaji": "michi",
@@ -3152,8 +2706,7 @@
    "initial": "m",
    "rime": "ichi",
    "source": "rules",
-   "cp": "E296",
-   "tsu": true
+   "cp": "E296"
   },
   {
    "romaji": "muku",
@@ -3161,8 +2714,7 @@
    "initial": "m",
    "rime": "uku",
    "source": "rules",
-   "cp": "E297",
-   "tsu": true
+   "cp": "E297"
   },
   {
    "romaji": "muki",
@@ -3170,8 +2722,7 @@
    "initial": "m",
    "rime": "uki",
    "source": "rules",
-   "cp": "E298",
-   "tsu": true
+   "cp": "E298"
   },
   {
    "romaji": "mutsu",
@@ -3179,8 +2730,7 @@
    "initial": "m",
    "rime": "utsu",
    "source": "rules",
-   "cp": "E299",
-   "tsu": true
+   "cp": "E299"
   },
   {
    "romaji": "muchi",
@@ -3188,8 +2738,7 @@
    "initial": "m",
    "rime": "uchi",
    "source": "rules",
-   "cp": "E29A",
-   "tsu": true
+   "cp": "E29A"
   },
   {
    "romaji": "meku",
@@ -3197,8 +2746,7 @@
    "initial": "m",
    "rime": "eku",
    "source": "rules",
-   "cp": "E29B",
-   "tsu": true
+   "cp": "E29B"
   },
   {
    "romaji": "meki",
@@ -3206,8 +2754,7 @@
    "initial": "m",
    "rime": "eki",
    "source": "rules",
-   "cp": "E29C",
-   "tsu": true
+   "cp": "E29C"
   },
   {
    "romaji": "metsu",
@@ -3215,8 +2762,7 @@
    "initial": "m",
    "rime": "etsu",
    "source": "rules",
-   "cp": "E29D",
-   "tsu": true
+   "cp": "E29D"
   },
   {
    "romaji": "mechi",
@@ -3224,8 +2770,7 @@
    "initial": "m",
    "rime": "echi",
    "source": "rules",
-   "cp": "E29E",
-   "tsu": true
+   "cp": "E29E"
   },
   {
    "romaji": "moku",
@@ -3233,8 +2778,7 @@
    "initial": "m",
    "rime": "oku",
    "source": "rules",
-   "cp": "E29F",
-   "tsu": true
+   "cp": "E29F"
   },
   {
    "romaji": "moki",
@@ -3242,8 +2786,7 @@
    "initial": "m",
    "rime": "oki",
    "source": "rules",
-   "cp": "E2A0",
-   "tsu": true
+   "cp": "E2A0"
   },
   {
    "romaji": "motsu",
@@ -3251,8 +2794,7 @@
    "initial": "m",
    "rime": "otsu",
    "source": "rules",
-   "cp": "E2A1",
-   "tsu": true
+   "cp": "E2A1"
   },
   {
    "romaji": "mochi",
@@ -3260,8 +2802,7 @@
    "initial": "m",
    "rime": "ochi",
    "source": "rules",
-   "cp": "E2A2",
-   "tsu": true
+   "cp": "E2A2"
   },
   {
    "romaji": "mya",
@@ -3270,12 +2811,7 @@
    "rime": "ya",
    "source": "rules",
    "cp": "E2A3",
-   "doubles": {
-    "k": "E2A8",
-    "s": "E2AA",
-    "t": "E2AA",
-    "p": "E2AA"
-   }
+   "tsu": true
   },
   {
    "romaji": "myu",
@@ -3284,12 +2820,7 @@
    "rime": "yu",
    "source": "rules",
    "cp": "E2A4",
-   "doubles": {
-    "k": "E2AB",
-    "s": "E2AD",
-    "t": "E2AD",
-    "p": "E2AD"
-   }
+   "tsu": true
   },
   {
    "romaji": "myo",
@@ -3298,12 +2829,7 @@
    "rime": "yo",
    "source": "rules",
    "cp": "E2A5",
-   "doubles": {
-    "k": "E2AE",
-    "s": "E2B0",
-    "t": "E2B0",
-    "p": "E2B0"
-   }
+   "tsu": true
   },
   {
    "romaji": "myuu",
@@ -3314,8 +2840,7 @@
    "initial": "m",
    "rime": "yuu",
    "source": "rules",
-   "cp": "E2A6",
-   "tsu": true
+   "cp": "E2A6"
   },
   {
    "romaji": "myou",
@@ -3327,8 +2852,7 @@
    "initial": "m",
    "rime": "you",
    "source": "rules",
-   "cp": "E2A7",
-   "tsu": true
+   "cp": "E2A7"
   },
   {
    "romaji": "myaku",
@@ -3336,8 +2860,7 @@
    "initial": "m",
    "rime": "yaku",
    "source": "rules",
-   "cp": "E2A8",
-   "tsu": true
+   "cp": "E2A8"
   },
   {
    "romaji": "myaki",
@@ -3345,8 +2868,7 @@
    "initial": "m",
    "rime": "yaki",
    "source": "rules",
-   "cp": "E2A9",
-   "tsu": true
+   "cp": "E2A9"
   },
   {
    "romaji": "myatsu",
@@ -3354,8 +2876,7 @@
    "initial": "m",
    "rime": "yatsu",
    "source": "rules",
-   "cp": "E2AA",
-   "tsu": true
+   "cp": "E2AA"
   },
   {
    "romaji": "myuku",
@@ -3363,8 +2884,7 @@
    "initial": "m",
    "rime": "yuku",
    "source": "rules",
-   "cp": "E2AB",
-   "tsu": true
+   "cp": "E2AB"
   },
   {
    "romaji": "myuki",
@@ -3372,8 +2892,7 @@
    "initial": "m",
    "rime": "yuki",
    "source": "rules",
-   "cp": "E2AC",
-   "tsu": true
+   "cp": "E2AC"
   },
   {
    "romaji": "myutsu",
@@ -3381,8 +2900,7 @@
    "initial": "m",
    "rime": "yutsu",
    "source": "rules",
-   "cp": "E2AD",
-   "tsu": true
+   "cp": "E2AD"
   },
   {
    "romaji": "myoku",
@@ -3390,8 +2908,7 @@
    "initial": "m",
    "rime": "yoku",
    "source": "rules",
-   "cp": "E2AE",
-   "tsu": true
+   "cp": "E2AE"
   },
   {
    "romaji": "myoki",
@@ -3399,8 +2916,7 @@
    "initial": "m",
    "rime": "yoki",
    "source": "rules",
-   "cp": "E2AF",
-   "tsu": true
+   "cp": "E2AF"
   },
   {
    "romaji": "myotsu",
@@ -3408,8 +2924,7 @@
    "initial": "m",
    "rime": "yotsu",
    "source": "rules",
-   "cp": "E2B0",
-   "tsu": true
+   "cp": "E2B0"
   },
   {
    "romaji": "myun",
@@ -3426,12 +2941,7 @@
    "rime": "a",
    "source": "paper",
    "cp": "E2C0",
-   "doubles": {
-    "k": "E2CF",
-    "s": "E2D1",
-    "t": "E2D1",
-    "p": "E2D1"
-   }
+   "tsu": true
   },
   {
    "romaji": "ri",
@@ -3440,12 +2950,7 @@
    "rime": "i",
    "source": "paper",
    "cp": "E2C1",
-   "doubles": {
-    "k": "E2D3",
-    "s": "E2D5",
-    "t": "E2D5",
-    "p": "E2D5"
-   }
+   "tsu": true
   },
   {
    "romaji": "ru",
@@ -3454,12 +2959,7 @@
    "rime": "u",
    "source": "paper",
    "cp": "E2C2",
-   "doubles": {
-    "k": "E2D7",
-    "s": "E2D9",
-    "t": "E2D9",
-    "p": "E2D9"
-   }
+   "tsu": true
   },
   {
    "romaji": "re",
@@ -3468,12 +2968,7 @@
    "rime": "e",
    "source": "paper",
    "cp": "E2C3",
-   "doubles": {
-    "k": "E2DC",
-    "s": "E2DD",
-    "t": "E2DD",
-    "p": "E2DD"
-   }
+   "tsu": true
   },
   {
    "romaji": "ro",
@@ -3482,12 +2977,7 @@
    "rime": "o",
    "source": "paper",
    "cp": "E2C4",
-   "doubles": {
-    "k": "E2DF",
-    "s": "E2E1",
-    "t": "E2E1",
-    "p": "E2E1"
-   }
+   "tsu": true
   },
   {
    "romaji": "ruu",
@@ -3498,8 +2988,7 @@
    "initial": "r",
    "rime": "uu",
    "source": "paper",
-   "cp": "E2C5",
-   "tsu": true
+   "cp": "E2C5"
   },
   {
    "romaji": "rei",
@@ -3519,8 +3008,7 @@
    "initial": "r",
    "rime": "ou",
    "source": "paper",
-   "cp": "E2C7",
-   "tsu": true
+   "cp": "E2C7"
   },
   {
    "romaji": "ran",
@@ -3584,8 +3072,7 @@
    "initial": "r",
    "rime": "aku",
    "source": "rules",
-   "cp": "E2CF",
-   "tsu": true
+   "cp": "E2CF"
   },
   {
    "romaji": "raki",
@@ -3593,8 +3080,7 @@
    "initial": "r",
    "rime": "aki",
    "source": "rules",
-   "cp": "E2D0",
-   "tsu": true
+   "cp": "E2D0"
   },
   {
    "romaji": "ratsu",
@@ -3602,8 +3088,7 @@
    "initial": "r",
    "rime": "atsu",
    "source": "rules",
-   "cp": "E2D1",
-   "tsu": true
+   "cp": "E2D1"
   },
   {
    "romaji": "rachi",
@@ -3611,8 +3096,7 @@
    "initial": "r",
    "rime": "achi",
    "source": "rules",
-   "cp": "E2D2",
-   "tsu": true
+   "cp": "E2D2"
   },
   {
    "romaji": "riku",
@@ -3620,8 +3104,7 @@
    "initial": "r",
    "rime": "iku",
    "source": "rules",
-   "cp": "E2D3",
-   "tsu": true
+   "cp": "E2D3"
   },
   {
    "romaji": "riki",
@@ -3629,8 +3112,7 @@
    "initial": "r",
    "rime": "iki",
    "source": "rules",
-   "cp": "E2D4",
-   "tsu": true
+   "cp": "E2D4"
   },
   {
    "romaji": "ritsu",
@@ -3638,8 +3120,7 @@
    "initial": "r",
    "rime": "itsu",
    "source": "rules",
-   "cp": "E2D5",
-   "tsu": true
+   "cp": "E2D5"
   },
   {
    "romaji": "richi",
@@ -3647,8 +3128,7 @@
    "initial": "r",
    "rime": "ichi",
    "source": "rules",
-   "cp": "E2D6",
-   "tsu": true
+   "cp": "E2D6"
   },
   {
    "romaji": "ruku",
@@ -3656,8 +3136,7 @@
    "initial": "r",
    "rime": "uku",
    "source": "rules",
-   "cp": "E2D7",
-   "tsu": true
+   "cp": "E2D7"
   },
   {
    "romaji": "ruki",
@@ -3665,8 +3144,7 @@
    "initial": "r",
    "rime": "uki",
    "source": "rules",
-   "cp": "E2D8",
-   "tsu": true
+   "cp": "E2D8"
   },
   {
    "romaji": "rutsu",
@@ -3674,8 +3152,7 @@
    "initial": "r",
    "rime": "utsu",
    "source": "rules",
-   "cp": "E2D9",
-   "tsu": true
+   "cp": "E2D9"
   },
   {
    "romaji": "ruchi",
@@ -3683,8 +3160,7 @@
    "initial": "r",
    "rime": "uchi",
    "source": "rules",
-   "cp": "E2DA",
-   "tsu": true
+   "cp": "E2DA"
   },
   {
    "romaji": "reku",
@@ -3692,8 +3168,7 @@
    "initial": "r",
    "rime": "eku",
    "source": "rules",
-   "cp": "E2DB",
-   "tsu": true
+   "cp": "E2DB"
   },
   {
    "romaji": "reki",
@@ -3701,8 +3176,7 @@
    "initial": "r",
    "rime": "eki",
    "source": "rules",
-   "cp": "E2DC",
-   "tsu": true
+   "cp": "E2DC"
   },
   {
    "romaji": "retsu",
@@ -3710,8 +3184,7 @@
    "initial": "r",
    "rime": "etsu",
    "source": "rules",
-   "cp": "E2DD",
-   "tsu": true
+   "cp": "E2DD"
   },
   {
    "romaji": "rechi",
@@ -3719,8 +3192,7 @@
    "initial": "r",
    "rime": "echi",
    "source": "rules",
-   "cp": "E2DE",
-   "tsu": true
+   "cp": "E2DE"
   },
   {
    "romaji": "roku",
@@ -3728,8 +3200,7 @@
    "initial": "r",
    "rime": "oku",
    "source": "rules",
-   "cp": "E2DF",
-   "tsu": true
+   "cp": "E2DF"
   },
   {
    "romaji": "roki",
@@ -3737,8 +3208,7 @@
    "initial": "r",
    "rime": "oki",
    "source": "rules",
-   "cp": "E2E0",
-   "tsu": true
+   "cp": "E2E0"
   },
   {
    "romaji": "rotsu",
@@ -3746,8 +3216,7 @@
    "initial": "r",
    "rime": "otsu",
    "source": "rules",
-   "cp": "E2E1",
-   "tsu": true
+   "cp": "E2E1"
   },
   {
    "romaji": "rochi",
@@ -3755,8 +3224,7 @@
    "initial": "r",
    "rime": "ochi",
    "source": "rules",
-   "cp": "E2E2",
-   "tsu": true
+   "cp": "E2E2"
   },
   {
    "romaji": "rya",
@@ -3765,12 +3233,7 @@
    "rime": "ya",
    "source": "rules",
    "cp": "E2E3",
-   "doubles": {
-    "k": "E2E8",
-    "s": "E2EA",
-    "t": "E2EA",
-    "p": "E2EA"
-   }
+   "tsu": true
   },
   {
    "romaji": "ryu",
@@ -3779,12 +3242,7 @@
    "rime": "yu",
    "source": "rules",
    "cp": "E2E4",
-   "doubles": {
-    "k": "E2EB",
-    "s": "E2ED",
-    "t": "E2ED",
-    "p": "E2ED"
-   }
+   "tsu": true
   },
   {
    "romaji": "ryo",
@@ -3793,12 +3251,7 @@
    "rime": "yo",
    "source": "rules",
    "cp": "E2E5",
-   "doubles": {
-    "k": "E2EE",
-    "s": "E2F0",
-    "t": "E2F0",
-    "p": "E2F0"
-   }
+   "tsu": true
   },
   {
    "romaji": "ryuu",
@@ -3809,8 +3262,7 @@
    "initial": "r",
    "rime": "yuu",
    "source": "rules",
-   "cp": "E2E6",
-   "tsu": true
+   "cp": "E2E6"
   },
   {
    "romaji": "ryou",
@@ -3822,8 +3274,7 @@
    "initial": "r",
    "rime": "you",
    "source": "rules",
-   "cp": "E2E7",
-   "tsu": true
+   "cp": "E2E7"
   },
   {
    "romaji": "ryaku",
@@ -3831,8 +3282,7 @@
    "initial": "r",
    "rime": "yaku",
    "source": "rules",
-   "cp": "E2E8",
-   "tsu": true
+   "cp": "E2E8"
   },
   {
    "romaji": "ryaki",
@@ -3840,8 +3290,7 @@
    "initial": "r",
    "rime": "yaki",
    "source": "rules",
-   "cp": "E2E9",
-   "tsu": true
+   "cp": "E2E9"
   },
   {
    "romaji": "ryatsu",
@@ -3849,8 +3298,7 @@
    "initial": "r",
    "rime": "yatsu",
    "source": "rules",
-   "cp": "E2EA",
-   "tsu": true
+   "cp": "E2EA"
   },
   {
    "romaji": "ryuku",
@@ -3858,8 +3306,7 @@
    "initial": "r",
    "rime": "yuku",
    "source": "rules",
-   "cp": "E2EB",
-   "tsu": true
+   "cp": "E2EB"
   },
   {
    "romaji": "ryuki",
@@ -3867,8 +3314,7 @@
    "initial": "r",
    "rime": "yuki",
    "source": "rules",
-   "cp": "E2EC",
-   "tsu": true
+   "cp": "E2EC"
   },
   {
    "romaji": "ryutsu",
@@ -3876,8 +3322,7 @@
    "initial": "r",
    "rime": "yutsu",
    "source": "rules",
-   "cp": "E2ED",
-   "tsu": true
+   "cp": "E2ED"
   },
   {
    "romaji": "ryoku",
@@ -3885,8 +3330,7 @@
    "initial": "r",
    "rime": "yoku",
    "source": "rules",
-   "cp": "E2EE",
-   "tsu": true
+   "cp": "E2EE"
   },
   {
    "romaji": "ryoki",
@@ -3894,8 +3338,7 @@
    "initial": "r",
    "rime": "yoki",
    "source": "rules",
-   "cp": "E2EF",
-   "tsu": true
+   "cp": "E2EF"
   },
   {
    "romaji": "ryotsu",
@@ -3903,8 +3346,7 @@
    "initial": "r",
    "rime": "yotsu",
    "source": "rules",
-   "cp": "E2F0",
-   "tsu": true
+   "cp": "E2F0"
   },
   {
    "romaji": "ryun",
@@ -3921,12 +3363,7 @@
    "rime": "a",
    "source": "paper",
    "cp": "E300",
-   "doubles": {
-    "k": "E30F",
-    "s": "E30F",
-    "t": "E30F",
-    "p": "E30F"
-   }
+   "tsu": true
   },
   {
    "romaji": "yu",
@@ -3934,7 +3371,8 @@
    "initial": "y",
    "rime": "u",
    "source": "paper",
-   "cp": "E302"
+   "cp": "E302",
+   "tsu": true
   },
   {
    "romaji": "yo",
@@ -3943,12 +3381,7 @@
    "rime": "o",
    "source": "paper",
    "cp": "E304",
-   "doubles": {
-    "k": "E31F",
-    "s": "E31F",
-    "t": "E31F",
-    "p": "E31F"
-   }
+   "tsu": true
   },
   {
    "romaji": "yuu",
@@ -3959,8 +3392,7 @@
    "initial": "y",
    "rime": "uu",
    "source": "paper",
-   "cp": "E305",
-   "tsu": true
+   "cp": "E305"
   },
   {
    "romaji": "you",
@@ -3972,8 +3404,7 @@
    "initial": "y",
    "rime": "ou",
    "source": "paper",
-   "cp": "E307",
-   "tsu": true
+   "cp": "E307"
   },
   {
    "romaji": "yui",
@@ -3989,8 +3420,7 @@
    "initial": "y",
    "rime": "aku",
    "source": "rules",
-   "cp": "E30F",
-   "tsu": true
+   "cp": "E30F"
   },
   {
    "romaji": "yoku",
@@ -3998,8 +3428,7 @@
    "initial": "y",
    "rime": "oku",
    "source": "rules",
-   "cp": "E31F",
-   "tsu": true
+   "cp": "E31F"
   },
   {
    "romaji": "wa",
@@ -4007,13 +3436,7 @@
    "initial": "w",
    "rime": "a",
    "source": "paper",
-   "cp": "E340",
-   "doubles": {
-    "k": "E34F",
-    "s": "E34F",
-    "t": "E34F",
-    "p": "E34F"
-   }
+   "cp": "E340"
   },
   {
    "romaji": "wan",
@@ -4037,8 +3460,7 @@
    "initial": "w",
    "rime": "aku",
    "source": "extension",
-   "cp": "E34F",
-   "tsu": true
+   "cp": "E34F"
   },
   {
    "romaji": "ga",
@@ -4047,12 +3469,7 @@
    "rime": "a",
    "source": "rules",
    "cp": "E380",
-   "doubles": {
-    "k": "E38F",
-    "s": "E391",
-    "t": "E391",
-    "p": "E391"
-   }
+   "tsu": true
   },
   {
    "romaji": "gi",
@@ -4061,12 +3478,7 @@
    "rime": "i",
    "source": "rules",
    "cp": "E381",
-   "doubles": {
-    "k": "E393",
-    "s": "E395",
-    "t": "E395",
-    "p": "E395"
-   }
+   "tsu": true
   },
   {
    "romaji": "gu",
@@ -4075,12 +3487,7 @@
    "rime": "u",
    "source": "rules",
    "cp": "E382",
-   "doubles": {
-    "k": "E397",
-    "s": "E399",
-    "t": "E399",
-    "p": "E399"
-   }
+   "tsu": true
   },
   {
    "romaji": "ge",
@@ -4089,12 +3496,7 @@
    "rime": "e",
    "source": "rules",
    "cp": "E383",
-   "doubles": {
-    "k": "E39C",
-    "s": "E39D",
-    "t": "E39D",
-    "p": "E39D"
-   }
+   "tsu": true
   },
   {
    "romaji": "go",
@@ -4103,12 +3505,7 @@
    "rime": "o",
    "source": "rules",
    "cp": "E384",
-   "doubles": {
-    "k": "E39F",
-    "s": "E3A1",
-    "t": "E3A1",
-    "p": "E3A1"
-   }
+   "tsu": true
   },
   {
    "romaji": "guu",
@@ -4119,8 +3516,7 @@
    "initial": "g",
    "rime": "uu",
    "source": "rules",
-   "cp": "E385",
-   "tsu": true
+   "cp": "E385"
   },
   {
    "romaji": "gei",
@@ -4140,8 +3536,7 @@
    "initial": "g",
    "rime": "ou",
    "source": "rules",
-   "cp": "E387",
-   "tsu": true
+   "cp": "E387"
   },
   {
    "romaji": "gan",
@@ -4205,8 +3600,7 @@
    "initial": "g",
    "rime": "aku",
    "source": "rules",
-   "cp": "E38F",
-   "tsu": true
+   "cp": "E38F"
   },
   {
    "romaji": "gaki",
@@ -4214,8 +3608,7 @@
    "initial": "g",
    "rime": "aki",
    "source": "rules",
-   "cp": "E390",
-   "tsu": true
+   "cp": "E390"
   },
   {
    "romaji": "gatsu",
@@ -4223,8 +3616,7 @@
    "initial": "g",
    "rime": "atsu",
    "source": "rules",
-   "cp": "E391",
-   "tsu": true
+   "cp": "E391"
   },
   {
    "romaji": "gachi",
@@ -4232,8 +3624,7 @@
    "initial": "g",
    "rime": "achi",
    "source": "rules",
-   "cp": "E392",
-   "tsu": true
+   "cp": "E392"
   },
   {
    "romaji": "giku",
@@ -4241,8 +3632,7 @@
    "initial": "g",
    "rime": "iku",
    "source": "rules",
-   "cp": "E393",
-   "tsu": true
+   "cp": "E393"
   },
   {
    "romaji": "giki",
@@ -4250,8 +3640,7 @@
    "initial": "g",
    "rime": "iki",
    "source": "rules",
-   "cp": "E394",
-   "tsu": true
+   "cp": "E394"
   },
   {
    "romaji": "gitsu",
@@ -4259,8 +3648,7 @@
    "initial": "g",
    "rime": "itsu",
    "source": "rules",
-   "cp": "E395",
-   "tsu": true
+   "cp": "E395"
   },
   {
    "romaji": "gichi",
@@ -4268,8 +3656,7 @@
    "initial": "g",
    "rime": "ichi",
    "source": "rules",
-   "cp": "E396",
-   "tsu": true
+   "cp": "E396"
   },
   {
    "romaji": "guku",
@@ -4277,8 +3664,7 @@
    "initial": "g",
    "rime": "uku",
    "source": "rules",
-   "cp": "E397",
-   "tsu": true
+   "cp": "E397"
   },
   {
    "romaji": "guki",
@@ -4286,8 +3672,7 @@
    "initial": "g",
    "rime": "uki",
    "source": "rules",
-   "cp": "E398",
-   "tsu": true
+   "cp": "E398"
   },
   {
    "romaji": "gutsu",
@@ -4295,8 +3680,7 @@
    "initial": "g",
    "rime": "utsu",
    "source": "rules",
-   "cp": "E399",
-   "tsu": true
+   "cp": "E399"
   },
   {
    "romaji": "guchi",
@@ -4304,8 +3688,7 @@
    "initial": "g",
    "rime": "uchi",
    "source": "rules",
-   "cp": "E39A",
-   "tsu": true
+   "cp": "E39A"
   },
   {
    "romaji": "geku",
@@ -4313,8 +3696,7 @@
    "initial": "g",
    "rime": "eku",
    "source": "rules",
-   "cp": "E39B",
-   "tsu": true
+   "cp": "E39B"
   },
   {
    "romaji": "geki",
@@ -4322,8 +3704,7 @@
    "initial": "g",
    "rime": "eki",
    "source": "rules",
-   "cp": "E39C",
-   "tsu": true
+   "cp": "E39C"
   },
   {
    "romaji": "getsu",
@@ -4331,8 +3712,7 @@
    "initial": "g",
    "rime": "etsu",
    "source": "rules",
-   "cp": "E39D",
-   "tsu": true
+   "cp": "E39D"
   },
   {
    "romaji": "gechi",
@@ -4340,8 +3720,7 @@
    "initial": "g",
    "rime": "echi",
    "source": "rules",
-   "cp": "E39E",
-   "tsu": true
+   "cp": "E39E"
   },
   {
    "romaji": "goku",
@@ -4349,8 +3728,7 @@
    "initial": "g",
    "rime": "oku",
    "source": "rules",
-   "cp": "E39F",
-   "tsu": true
+   "cp": "E39F"
   },
   {
    "romaji": "goki",
@@ -4358,8 +3736,7 @@
    "initial": "g",
    "rime": "oki",
    "source": "rules",
-   "cp": "E3A0",
-   "tsu": true
+   "cp": "E3A0"
   },
   {
    "romaji": "gotsu",
@@ -4367,8 +3744,7 @@
    "initial": "g",
    "rime": "otsu",
    "source": "rules",
-   "cp": "E3A1",
-   "tsu": true
+   "cp": "E3A1"
   },
   {
    "romaji": "gochi",
@@ -4376,8 +3752,7 @@
    "initial": "g",
    "rime": "ochi",
    "source": "rules",
-   "cp": "E3A2",
-   "tsu": true
+   "cp": "E3A2"
   },
   {
    "romaji": "gya",
@@ -4386,12 +3761,7 @@
    "rime": "ya",
    "source": "rules",
    "cp": "E3A3",
-   "doubles": {
-    "k": "E3A8",
-    "s": "E3AA",
-    "t": "E3AA",
-    "p": "E3AA"
-   }
+   "tsu": true
   },
   {
    "romaji": "gyu",
@@ -4400,12 +3770,7 @@
    "rime": "yu",
    "source": "rules",
    "cp": "E3A4",
-   "doubles": {
-    "k": "E3AB",
-    "s": "E3AD",
-    "t": "E3AD",
-    "p": "E3AD"
-   }
+   "tsu": true
   },
   {
    "romaji": "gyo",
@@ -4414,12 +3779,7 @@
    "rime": "yo",
    "source": "rules",
    "cp": "E3A5",
-   "doubles": {
-    "k": "E3AE",
-    "s": "E3B0",
-    "t": "E3B0",
-    "p": "E3B0"
-   }
+   "tsu": true
   },
   {
    "romaji": "gyuu",
@@ -4430,8 +3790,7 @@
    "initial": "g",
    "rime": "yuu",
    "source": "rules",
-   "cp": "E3A6",
-   "tsu": true
+   "cp": "E3A6"
   },
   {
    "romaji": "gyou",
@@ -4443,8 +3802,7 @@
    "initial": "g",
    "rime": "you",
    "source": "rules",
-   "cp": "E3A7",
-   "tsu": true
+   "cp": "E3A7"
   },
   {
    "romaji": "gyaku",
@@ -4452,8 +3810,7 @@
    "initial": "g",
    "rime": "yaku",
    "source": "rules",
-   "cp": "E3A8",
-   "tsu": true
+   "cp": "E3A8"
   },
   {
    "romaji": "gyaki",
@@ -4461,8 +3818,7 @@
    "initial": "g",
    "rime": "yaki",
    "source": "rules",
-   "cp": "E3A9",
-   "tsu": true
+   "cp": "E3A9"
   },
   {
    "romaji": "gyatsu",
@@ -4470,8 +3826,7 @@
    "initial": "g",
    "rime": "yatsu",
    "source": "rules",
-   "cp": "E3AA",
-   "tsu": true
+   "cp": "E3AA"
   },
   {
    "romaji": "gyuku",
@@ -4479,8 +3834,7 @@
    "initial": "g",
    "rime": "yuku",
    "source": "rules",
-   "cp": "E3AB",
-   "tsu": true
+   "cp": "E3AB"
   },
   {
    "romaji": "gyuki",
@@ -4488,8 +3842,7 @@
    "initial": "g",
    "rime": "yuki",
    "source": "rules",
-   "cp": "E3AC",
-   "tsu": true
+   "cp": "E3AC"
   },
   {
    "romaji": "gyutsu",
@@ -4497,8 +3850,7 @@
    "initial": "g",
    "rime": "yutsu",
    "source": "rules",
-   "cp": "E3AD",
-   "tsu": true
+   "cp": "E3AD"
   },
   {
    "romaji": "gyoku",
@@ -4506,8 +3858,7 @@
    "initial": "g",
    "rime": "yoku",
    "source": "rules",
-   "cp": "E3AE",
-   "tsu": true
+   "cp": "E3AE"
   },
   {
    "romaji": "gyoki",
@@ -4515,8 +3866,7 @@
    "initial": "g",
    "rime": "yoki",
    "source": "rules",
-   "cp": "E3AF",
-   "tsu": true
+   "cp": "E3AF"
   },
   {
    "romaji": "gyotsu",
@@ -4524,8 +3874,7 @@
    "initial": "g",
    "rime": "yotsu",
    "source": "rules",
-   "cp": "E3B0",
-   "tsu": true
+   "cp": "E3B0"
   },
   {
    "romaji": "gyun",
@@ -4542,12 +3891,7 @@
    "rime": "a",
    "source": "rules",
    "cp": "E3C0",
-   "doubles": {
-    "k": "E3CF",
-    "s": "E3D1",
-    "t": "E3D1",
-    "p": "E3D1"
-   }
+   "tsu": true
   },
   {
    "romaji": "ji",
@@ -4558,12 +3902,7 @@
    "rime": "i",
    "source": "rules",
    "cp": "E3C1",
-   "doubles": {
-    "k": "E3D3",
-    "s": "E3D5",
-    "t": "E3D5",
-    "p": "E3D5"
-   }
+   "tsu": true
   },
   {
    "romaji": "zu",
@@ -4572,12 +3911,7 @@
    "rime": "u",
    "source": "rules",
    "cp": "E3C2",
-   "doubles": {
-    "k": "E3D7",
-    "s": "E3D9",
-    "t": "E3D9",
-    "p": "E3D9"
-   }
+   "tsu": true
   },
   {
    "romaji": "ze",
@@ -4586,12 +3920,7 @@
    "rime": "e",
    "source": "rules",
    "cp": "E3C3",
-   "doubles": {
-    "k": "E3DC",
-    "s": "E3DD",
-    "t": "E3DD",
-    "p": "E3DD"
-   }
+   "tsu": true
   },
   {
    "romaji": "zo",
@@ -4600,12 +3929,7 @@
    "rime": "o",
    "source": "rules",
    "cp": "E3C4",
-   "doubles": {
-    "k": "E3DF",
-    "s": "E3E1",
-    "t": "E3E1",
-    "p": "E3E1"
-   }
+   "tsu": true
   },
   {
    "romaji": "zuu",
@@ -4616,8 +3940,7 @@
    "initial": "z",
    "rime": "uu",
    "source": "rules",
-   "cp": "E3C5",
-   "tsu": true
+   "cp": "E3C5"
   },
   {
    "romaji": "zei",
@@ -4637,8 +3960,7 @@
    "initial": "z",
    "rime": "ou",
    "source": "rules",
-   "cp": "E3C7",
-   "tsu": true
+   "cp": "E3C7"
   },
   {
    "romaji": "zan",
@@ -4704,8 +4026,7 @@
    "initial": "z",
    "rime": "aku",
    "source": "rules",
-   "cp": "E3CF",
-   "tsu": true
+   "cp": "E3CF"
   },
   {
    "romaji": "zaki",
@@ -4713,8 +4034,7 @@
    "initial": "z",
    "rime": "aki",
    "source": "rules",
-   "cp": "E3D0",
-   "tsu": true
+   "cp": "E3D0"
   },
   {
    "romaji": "zatsu",
@@ -4722,8 +4042,7 @@
    "initial": "z",
    "rime": "atsu",
    "source": "rules",
-   "cp": "E3D1",
-   "tsu": true
+   "cp": "E3D1"
   },
   {
    "romaji": "zachi",
@@ -4731,8 +4050,7 @@
    "initial": "z",
    "rime": "achi",
    "source": "rules",
-   "cp": "E3D2",
-   "tsu": true
+   "cp": "E3D2"
   },
   {
    "romaji": "jiku",
@@ -4742,8 +4060,7 @@
    "initial": "z",
    "rime": "iku",
    "source": "rules",
-   "cp": "E3D3",
-   "tsu": true
+   "cp": "E3D3"
   },
   {
    "romaji": "jiki",
@@ -4753,8 +4070,7 @@
    "initial": "z",
    "rime": "iki",
    "source": "rules",
-   "cp": "E3D4",
-   "tsu": true
+   "cp": "E3D4"
   },
   {
    "romaji": "jitsu",
@@ -4764,8 +4080,7 @@
    "initial": "z",
    "rime": "itsu",
    "source": "rules",
-   "cp": "E3D5",
-   "tsu": true
+   "cp": "E3D5"
   },
   {
    "romaji": "jichi",
@@ -4775,8 +4090,7 @@
    "initial": "z",
    "rime": "ichi",
    "source": "rules",
-   "cp": "E3D6",
-   "tsu": true
+   "cp": "E3D6"
   },
   {
    "romaji": "zuku",
@@ -4784,8 +4098,7 @@
    "initial": "z",
    "rime": "uku",
    "source": "rules",
-   "cp": "E3D7",
-   "tsu": true
+   "cp": "E3D7"
   },
   {
    "romaji": "zuki",
@@ -4793,8 +4106,7 @@
    "initial": "z",
    "rime": "uki",
    "source": "rules",
-   "cp": "E3D8",
-   "tsu": true
+   "cp": "E3D8"
   },
   {
    "romaji": "zutsu",
@@ -4802,8 +4114,7 @@
    "initial": "z",
    "rime": "utsu",
    "source": "rules",
-   "cp": "E3D9",
-   "tsu": true
+   "cp": "E3D9"
   },
   {
    "romaji": "zuchi",
@@ -4811,8 +4122,7 @@
    "initial": "z",
    "rime": "uchi",
    "source": "rules",
-   "cp": "E3DA",
-   "tsu": true
+   "cp": "E3DA"
   },
   {
    "romaji": "zeku",
@@ -4820,8 +4130,7 @@
    "initial": "z",
    "rime": "eku",
    "source": "rules",
-   "cp": "E3DB",
-   "tsu": true
+   "cp": "E3DB"
   },
   {
    "romaji": "zeki",
@@ -4829,8 +4138,7 @@
    "initial": "z",
    "rime": "eki",
    "source": "rules",
-   "cp": "E3DC",
-   "tsu": true
+   "cp": "E3DC"
   },
   {
    "romaji": "zetsu",
@@ -4838,8 +4146,7 @@
    "initial": "z",
    "rime": "etsu",
    "source": "rules",
-   "cp": "E3DD",
-   "tsu": true
+   "cp": "E3DD"
   },
   {
    "romaji": "zechi",
@@ -4847,8 +4154,7 @@
    "initial": "z",
    "rime": "echi",
    "source": "rules",
-   "cp": "E3DE",
-   "tsu": true
+   "cp": "E3DE"
   },
   {
    "romaji": "zoku",
@@ -4856,8 +4162,7 @@
    "initial": "z",
    "rime": "oku",
    "source": "rules",
-   "cp": "E3DF",
-   "tsu": true
+   "cp": "E3DF"
   },
   {
    "romaji": "zoki",
@@ -4865,8 +4170,7 @@
    "initial": "z",
    "rime": "oki",
    "source": "rules",
-   "cp": "E3E0",
-   "tsu": true
+   "cp": "E3E0"
   },
   {
    "romaji": "zotsu",
@@ -4874,8 +4178,7 @@
    "initial": "z",
    "rime": "otsu",
    "source": "rules",
-   "cp": "E3E1",
-   "tsu": true
+   "cp": "E3E1"
   },
   {
    "romaji": "zochi",
@@ -4883,8 +4186,7 @@
    "initial": "z",
    "rime": "ochi",
    "source": "rules",
-   "cp": "E3E2",
-   "tsu": true
+   "cp": "E3E2"
   },
   {
    "romaji": "ja",
@@ -4896,12 +4198,7 @@
    "rime": "ya",
    "source": "rules",
    "cp": "E3E3",
-   "doubles": {
-    "k": "E3E8",
-    "s": "E3EA",
-    "t": "E3EA",
-    "p": "E3EA"
-   }
+   "tsu": true
   },
   {
    "romaji": "ju",
@@ -4913,12 +4210,7 @@
    "rime": "yu",
    "source": "rules",
    "cp": "E3E4",
-   "doubles": {
-    "k": "E3EB",
-    "s": "E3ED",
-    "t": "E3ED",
-    "p": "E3ED"
-   }
+   "tsu": true
   },
   {
    "romaji": "jo",
@@ -4930,12 +4222,7 @@
    "rime": "yo",
    "source": "rules",
    "cp": "E3E5",
-   "doubles": {
-    "k": "E3EE",
-    "s": "E3F0",
-    "t": "E3F0",
-    "p": "E3F0"
-   }
+   "tsu": true
   },
   {
    "romaji": "juu",
@@ -4948,8 +4235,7 @@
    "initial": "z",
    "rime": "yuu",
    "source": "rules",
-   "cp": "E3E6",
-   "tsu": true
+   "cp": "E3E6"
   },
   {
    "romaji": "jou",
@@ -4963,8 +4249,7 @@
    "initial": "z",
    "rime": "you",
    "source": "rules",
-   "cp": "E3E7",
-   "tsu": true
+   "cp": "E3E7"
   },
   {
    "romaji": "jaku",
@@ -4975,8 +4260,7 @@
    "initial": "z",
    "rime": "yaku",
    "source": "rules",
-   "cp": "E3E8",
-   "tsu": true
+   "cp": "E3E8"
   },
   {
    "romaji": "jaki",
@@ -4987,8 +4271,7 @@
    "initial": "z",
    "rime": "yaki",
    "source": "rules",
-   "cp": "E3E9",
-   "tsu": true
+   "cp": "E3E9"
   },
   {
    "romaji": "jatsu",
@@ -4999,8 +4282,7 @@
    "initial": "z",
    "rime": "yatsu",
    "source": "rules",
-   "cp": "E3EA",
-   "tsu": true
+   "cp": "E3EA"
   },
   {
    "romaji": "juku",
@@ -5011,8 +4293,7 @@
    "initial": "z",
    "rime": "yuku",
    "source": "rules",
-   "cp": "E3EB",
-   "tsu": true
+   "cp": "E3EB"
   },
   {
    "romaji": "juki",
@@ -5023,8 +4304,7 @@
    "initial": "z",
    "rime": "yuki",
    "source": "rules",
-   "cp": "E3EC",
-   "tsu": true
+   "cp": "E3EC"
   },
   {
    "romaji": "jutsu",
@@ -5035,8 +4315,7 @@
    "initial": "z",
    "rime": "yutsu",
    "source": "rules",
-   "cp": "E3ED",
-   "tsu": true
+   "cp": "E3ED"
   },
   {
    "romaji": "joku",
@@ -5047,8 +4326,7 @@
    "initial": "z",
    "rime": "yoku",
    "source": "rules",
-   "cp": "E3EE",
-   "tsu": true
+   "cp": "E3EE"
   },
   {
    "romaji": "joki",
@@ -5059,8 +4337,7 @@
    "initial": "z",
    "rime": "yoki",
    "source": "rules",
-   "cp": "E3EF",
-   "tsu": true
+   "cp": "E3EF"
   },
   {
    "romaji": "jotsu",
@@ -5071,8 +4348,7 @@
    "initial": "z",
    "rime": "yotsu",
    "source": "rules",
-   "cp": "E3F0",
-   "tsu": true
+   "cp": "E3F0"
   },
   {
    "romaji": "jun",
@@ -5092,12 +4368,7 @@
    "rime": "a",
    "source": "rules",
    "cp": "E400",
-   "doubles": {
-    "k": "E40F",
-    "s": "E411",
-    "t": "E411",
-    "p": "E411"
-   }
+   "tsu": true
   },
   {
    "romaji": "di",
@@ -5106,12 +4377,7 @@
    "rime": "i",
    "source": "rules",
    "cp": "E401",
-   "doubles": {
-    "k": "E413",
-    "s": "E415",
-    "t": "E415",
-    "p": "E415"
-   }
+   "tsu": true
   },
   {
    "romaji": "du",
@@ -5120,12 +4386,7 @@
    "rime": "u",
    "source": "rules",
    "cp": "E402",
-   "doubles": {
-    "k": "E417",
-    "s": "E419",
-    "t": "E419",
-    "p": "E419"
-   }
+   "tsu": true
   },
   {
    "romaji": "de",
@@ -5134,12 +4395,7 @@
    "rime": "e",
    "source": "rules",
    "cp": "E403",
-   "doubles": {
-    "k": "E41C",
-    "s": "E41D",
-    "t": "E41D",
-    "p": "E41D"
-   }
+   "tsu": true
   },
   {
    "romaji": "do",
@@ -5148,12 +4404,7 @@
    "rime": "o",
    "source": "rules",
    "cp": "E404",
-   "doubles": {
-    "k": "E41F",
-    "s": "E421",
-    "t": "E421",
-    "p": "E421"
-   }
+   "tsu": true
   },
   {
    "romaji": "duu",
@@ -5164,8 +4415,7 @@
    "initial": "d",
    "rime": "uu",
    "source": "rules",
-   "cp": "E405",
-   "tsu": true
+   "cp": "E405"
   },
   {
    "romaji": "dei",
@@ -5185,8 +4435,7 @@
    "initial": "d",
    "rime": "ou",
    "source": "rules",
-   "cp": "E407",
-   "tsu": true
+   "cp": "E407"
   },
   {
    "romaji": "dan",
@@ -5250,8 +4499,7 @@
    "initial": "d",
    "rime": "aku",
    "source": "rules",
-   "cp": "E40F",
-   "tsu": true
+   "cp": "E40F"
   },
   {
    "romaji": "daki",
@@ -5259,8 +4507,7 @@
    "initial": "d",
    "rime": "aki",
    "source": "rules",
-   "cp": "E410",
-   "tsu": true
+   "cp": "E410"
   },
   {
    "romaji": "datsu",
@@ -5268,8 +4515,7 @@
    "initial": "d",
    "rime": "atsu",
    "source": "rules",
-   "cp": "E411",
-   "tsu": true
+   "cp": "E411"
   },
   {
    "romaji": "dachi",
@@ -5277,8 +4523,7 @@
    "initial": "d",
    "rime": "achi",
    "source": "rules",
-   "cp": "E412",
-   "tsu": true
+   "cp": "E412"
   },
   {
    "romaji": "diku",
@@ -5286,8 +4531,7 @@
    "initial": "d",
    "rime": "iku",
    "source": "rules",
-   "cp": "E413",
-   "tsu": true
+   "cp": "E413"
   },
   {
    "romaji": "diki",
@@ -5295,8 +4539,7 @@
    "initial": "d",
    "rime": "iki",
    "source": "rules",
-   "cp": "E414",
-   "tsu": true
+   "cp": "E414"
   },
   {
    "romaji": "ditsu",
@@ -5304,8 +4547,7 @@
    "initial": "d",
    "rime": "itsu",
    "source": "rules",
-   "cp": "E415",
-   "tsu": true
+   "cp": "E415"
   },
   {
    "romaji": "dichi",
@@ -5313,8 +4555,7 @@
    "initial": "d",
    "rime": "ichi",
    "source": "rules",
-   "cp": "E416",
-   "tsu": true
+   "cp": "E416"
   },
   {
    "romaji": "duku",
@@ -5322,8 +4563,7 @@
    "initial": "d",
    "rime": "uku",
    "source": "rules",
-   "cp": "E417",
-   "tsu": true
+   "cp": "E417"
   },
   {
    "romaji": "duki",
@@ -5331,8 +4571,7 @@
    "initial": "d",
    "rime": "uki",
    "source": "rules",
-   "cp": "E418",
-   "tsu": true
+   "cp": "E418"
   },
   {
    "romaji": "dutsu",
@@ -5340,8 +4579,7 @@
    "initial": "d",
    "rime": "utsu",
    "source": "rules",
-   "cp": "E419",
-   "tsu": true
+   "cp": "E419"
   },
   {
    "romaji": "duchi",
@@ -5349,8 +4587,7 @@
    "initial": "d",
    "rime": "uchi",
    "source": "rules",
-   "cp": "E41A",
-   "tsu": true
+   "cp": "E41A"
   },
   {
    "romaji": "deku",
@@ -5358,8 +4595,7 @@
    "initial": "d",
    "rime": "eku",
    "source": "rules",
-   "cp": "E41B",
-   "tsu": true
+   "cp": "E41B"
   },
   {
    "romaji": "deki",
@@ -5367,8 +4603,7 @@
    "initial": "d",
    "rime": "eki",
    "source": "rules",
-   "cp": "E41C",
-   "tsu": true
+   "cp": "E41C"
   },
   {
    "romaji": "detsu",
@@ -5376,8 +4611,7 @@
    "initial": "d",
    "rime": "etsu",
    "source": "rules",
-   "cp": "E41D",
-   "tsu": true
+   "cp": "E41D"
   },
   {
    "romaji": "dechi",
@@ -5385,8 +4619,7 @@
    "initial": "d",
    "rime": "echi",
    "source": "rules",
-   "cp": "E41E",
-   "tsu": true
+   "cp": "E41E"
   },
   {
    "romaji": "doku",
@@ -5394,8 +4627,7 @@
    "initial": "d",
    "rime": "oku",
    "source": "rules",
-   "cp": "E41F",
-   "tsu": true
+   "cp": "E41F"
   },
   {
    "romaji": "doki",
@@ -5403,8 +4635,7 @@
    "initial": "d",
    "rime": "oki",
    "source": "rules",
-   "cp": "E420",
-   "tsu": true
+   "cp": "E420"
   },
   {
    "romaji": "dotsu",
@@ -5412,8 +4643,7 @@
    "initial": "d",
    "rime": "otsu",
    "source": "rules",
-   "cp": "E421",
-   "tsu": true
+   "cp": "E421"
   },
   {
    "romaji": "dochi",
@@ -5421,8 +4651,7 @@
    "initial": "d",
    "rime": "ochi",
    "source": "rules",
-   "cp": "E422",
-   "tsu": true
+   "cp": "E422"
   },
   {
    "romaji": "ba",
@@ -5431,12 +4660,7 @@
    "rime": "a",
    "source": "rules",
    "cp": "E440",
-   "doubles": {
-    "k": "E44F",
-    "s": "E451",
-    "t": "E451",
-    "p": "E451"
-   }
+   "tsu": true
   },
   {
    "romaji": "bi",
@@ -5445,12 +4669,7 @@
    "rime": "i",
    "source": "rules",
    "cp": "E441",
-   "doubles": {
-    "k": "E453",
-    "s": "E455",
-    "t": "E455",
-    "p": "E455"
-   }
+   "tsu": true
   },
   {
    "romaji": "bu",
@@ -5459,12 +4678,7 @@
    "rime": "u",
    "source": "rules",
    "cp": "E442",
-   "doubles": {
-    "k": "E457",
-    "s": "E459",
-    "t": "E459",
-    "p": "E459"
-   }
+   "tsu": true
   },
   {
    "romaji": "be",
@@ -5473,12 +4687,7 @@
    "rime": "e",
    "source": "rules",
    "cp": "E443",
-   "doubles": {
-    "k": "E45C",
-    "s": "E45D",
-    "t": "E45D",
-    "p": "E45D"
-   }
+   "tsu": true
   },
   {
    "romaji": "bo",
@@ -5487,12 +4696,7 @@
    "rime": "o",
    "source": "rules",
    "cp": "E444",
-   "doubles": {
-    "k": "E45F",
-    "s": "E461",
-    "t": "E461",
-    "p": "E461"
-   }
+   "tsu": true
   },
   {
    "romaji": "buu",
@@ -5503,8 +4707,7 @@
    "initial": "b",
    "rime": "uu",
    "source": "rules",
-   "cp": "E445",
-   "tsu": true
+   "cp": "E445"
   },
   {
    "romaji": "bei",
@@ -5524,8 +4727,7 @@
    "initial": "b",
    "rime": "ou",
    "source": "rules",
-   "cp": "E447",
-   "tsu": true
+   "cp": "E447"
   },
   {
    "romaji": "ban",
@@ -5589,8 +4791,7 @@
    "initial": "b",
    "rime": "aku",
    "source": "rules",
-   "cp": "E44F",
-   "tsu": true
+   "cp": "E44F"
   },
   {
    "romaji": "baki",
@@ -5598,8 +4799,7 @@
    "initial": "b",
    "rime": "aki",
    "source": "rules",
-   "cp": "E450",
-   "tsu": true
+   "cp": "E450"
   },
   {
    "romaji": "batsu",
@@ -5607,8 +4807,7 @@
    "initial": "b",
    "rime": "atsu",
    "source": "rules",
-   "cp": "E451",
-   "tsu": true
+   "cp": "E451"
   },
   {
    "romaji": "bachi",
@@ -5616,8 +4815,7 @@
    "initial": "b",
    "rime": "achi",
    "source": "rules",
-   "cp": "E452",
-   "tsu": true
+   "cp": "E452"
   },
   {
    "romaji": "biku",
@@ -5625,8 +4823,7 @@
    "initial": "b",
    "rime": "iku",
    "source": "rules",
-   "cp": "E453",
-   "tsu": true
+   "cp": "E453"
   },
   {
    "romaji": "biki",
@@ -5634,8 +4831,7 @@
    "initial": "b",
    "rime": "iki",
    "source": "rules",
-   "cp": "E454",
-   "tsu": true
+   "cp": "E454"
   },
   {
    "romaji": "bitsu",
@@ -5643,8 +4839,7 @@
    "initial": "b",
    "rime": "itsu",
    "source": "rules",
-   "cp": "E455",
-   "tsu": true
+   "cp": "E455"
   },
   {
    "romaji": "bichi",
@@ -5652,8 +4847,7 @@
    "initial": "b",
    "rime": "ichi",
    "source": "rules",
-   "cp": "E456",
-   "tsu": true
+   "cp": "E456"
   },
   {
    "romaji": "buku",
@@ -5661,8 +4855,7 @@
    "initial": "b",
    "rime": "uku",
    "source": "rules",
-   "cp": "E457",
-   "tsu": true
+   "cp": "E457"
   },
   {
    "romaji": "buki",
@@ -5670,8 +4863,7 @@
    "initial": "b",
    "rime": "uki",
    "source": "rules",
-   "cp": "E458",
-   "tsu": true
+   "cp": "E458"
   },
   {
    "romaji": "butsu",
@@ -5679,8 +4871,7 @@
    "initial": "b",
    "rime": "utsu",
    "source": "rules",
-   "cp": "E459",
-   "tsu": true
+   "cp": "E459"
   },
   {
    "romaji": "buchi",
@@ -5688,8 +4879,7 @@
    "initial": "b",
    "rime": "uchi",
    "source": "rules",
-   "cp": "E45A",
-   "tsu": true
+   "cp": "E45A"
   },
   {
    "romaji": "beku",
@@ -5697,8 +4887,7 @@
    "initial": "b",
    "rime": "eku",
    "source": "rules",
-   "cp": "E45B",
-   "tsu": true
+   "cp": "E45B"
   },
   {
    "romaji": "beki",
@@ -5706,8 +4895,7 @@
    "initial": "b",
    "rime": "eki",
    "source": "rules",
-   "cp": "E45C",
-   "tsu": true
+   "cp": "E45C"
   },
   {
    "romaji": "betsu",
@@ -5715,8 +4903,7 @@
    "initial": "b",
    "rime": "etsu",
    "source": "rules",
-   "cp": "E45D",
-   "tsu": true
+   "cp": "E45D"
   },
   {
    "romaji": "bechi",
@@ -5724,8 +4911,7 @@
    "initial": "b",
    "rime": "echi",
    "source": "rules",
-   "cp": "E45E",
-   "tsu": true
+   "cp": "E45E"
   },
   {
    "romaji": "boku",
@@ -5733,8 +4919,7 @@
    "initial": "b",
    "rime": "oku",
    "source": "rules",
-   "cp": "E45F",
-   "tsu": true
+   "cp": "E45F"
   },
   {
    "romaji": "boki",
@@ -5742,8 +4927,7 @@
    "initial": "b",
    "rime": "oki",
    "source": "rules",
-   "cp": "E460",
-   "tsu": true
+   "cp": "E460"
   },
   {
    "romaji": "botsu",
@@ -5751,8 +4935,7 @@
    "initial": "b",
    "rime": "otsu",
    "source": "rules",
-   "cp": "E461",
-   "tsu": true
+   "cp": "E461"
   },
   {
    "romaji": "bochi",
@@ -5760,8 +4943,7 @@
    "initial": "b",
    "rime": "ochi",
    "source": "rules",
-   "cp": "E462",
-   "tsu": true
+   "cp": "E462"
   },
   {
    "romaji": "bya",
@@ -5770,12 +4952,7 @@
    "rime": "ya",
    "source": "rules",
    "cp": "E463",
-   "doubles": {
-    "k": "E468",
-    "s": "E46A",
-    "t": "E46A",
-    "p": "E46A"
-   }
+   "tsu": true
   },
   {
    "romaji": "byu",
@@ -5784,12 +4961,7 @@
    "rime": "yu",
    "source": "rules",
    "cp": "E464",
-   "doubles": {
-    "k": "E46B",
-    "s": "E46D",
-    "t": "E46D",
-    "p": "E46D"
-   }
+   "tsu": true
   },
   {
    "romaji": "byo",
@@ -5798,12 +4970,7 @@
    "rime": "yo",
    "source": "rules",
    "cp": "E465",
-   "doubles": {
-    "k": "E46E",
-    "s": "E470",
-    "t": "E470",
-    "p": "E470"
-   }
+   "tsu": true
   },
   {
    "romaji": "byuu",
@@ -5814,8 +4981,7 @@
    "initial": "b",
    "rime": "yuu",
    "source": "rules",
-   "cp": "E466",
-   "tsu": true
+   "cp": "E466"
   },
   {
    "romaji": "byou",
@@ -5827,8 +4993,7 @@
    "initial": "b",
    "rime": "you",
    "source": "rules",
-   "cp": "E467",
-   "tsu": true
+   "cp": "E467"
   },
   {
    "romaji": "byaku",
@@ -5836,8 +5001,7 @@
    "initial": "b",
    "rime": "yaku",
    "source": "rules",
-   "cp": "E468",
-   "tsu": true
+   "cp": "E468"
   },
   {
    "romaji": "byaki",
@@ -5845,8 +5009,7 @@
    "initial": "b",
    "rime": "yaki",
    "source": "rules",
-   "cp": "E469",
-   "tsu": true
+   "cp": "E469"
   },
   {
    "romaji": "byatsu",
@@ -5854,8 +5017,7 @@
    "initial": "b",
    "rime": "yatsu",
    "source": "rules",
-   "cp": "E46A",
-   "tsu": true
+   "cp": "E46A"
   },
   {
    "romaji": "byuku",
@@ -5863,8 +5025,7 @@
    "initial": "b",
    "rime": "yuku",
    "source": "rules",
-   "cp": "E46B",
-   "tsu": true
+   "cp": "E46B"
   },
   {
    "romaji": "byuki",
@@ -5872,8 +5033,7 @@
    "initial": "b",
    "rime": "yuki",
    "source": "rules",
-   "cp": "E46C",
-   "tsu": true
+   "cp": "E46C"
   },
   {
    "romaji": "byutsu",
@@ -5881,8 +5041,7 @@
    "initial": "b",
    "rime": "yutsu",
    "source": "rules",
-   "cp": "E46D",
-   "tsu": true
+   "cp": "E46D"
   },
   {
    "romaji": "byoku",
@@ -5890,8 +5049,7 @@
    "initial": "b",
    "rime": "yoku",
    "source": "rules",
-   "cp": "E46E",
-   "tsu": true
+   "cp": "E46E"
   },
   {
    "romaji": "byoki",
@@ -5899,8 +5057,7 @@
    "initial": "b",
    "rime": "yoki",
    "source": "rules",
-   "cp": "E46F",
-   "tsu": true
+   "cp": "E46F"
   },
   {
    "romaji": "byotsu",
@@ -5908,8 +5065,7 @@
    "initial": "b",
    "rime": "yotsu",
    "source": "rules",
-   "cp": "E470",
-   "tsu": true
+   "cp": "E470"
   },
   {
    "romaji": "byun",
@@ -5926,12 +5082,7 @@
    "rime": "a",
    "source": "extension",
    "cp": "E480",
-   "doubles": {
-    "k": "E48F",
-    "s": "E491",
-    "t": "E491",
-    "p": "E491"
-   }
+   "tsu": true
   },
   {
    "romaji": "pi",
@@ -5940,12 +5091,7 @@
    "rime": "i",
    "source": "extension",
    "cp": "E481",
-   "doubles": {
-    "k": "E493",
-    "s": "E495",
-    "t": "E495",
-    "p": "E495"
-   }
+   "tsu": true
   },
   {
    "romaji": "pu",
@@ -5954,12 +5100,7 @@
    "rime": "u",
    "source": "extension",
    "cp": "E482",
-   "doubles": {
-    "k": "E497",
-    "s": "E499",
-    "t": "E499",
-    "p": "E499"
-   }
+   "tsu": true
   },
   {
    "romaji": "pe",
@@ -5968,12 +5109,7 @@
    "rime": "e",
    "source": "extension",
    "cp": "E483",
-   "doubles": {
-    "k": "E49C",
-    "s": "E49D",
-    "t": "E49D",
-    "p": "E49D"
-   }
+   "tsu": true
   },
   {
    "romaji": "po",
@@ -5982,12 +5118,7 @@
    "rime": "o",
    "source": "extension",
    "cp": "E484",
-   "doubles": {
-    "k": "E49F",
-    "s": "E4A1",
-    "t": "E4A1",
-    "p": "E4A1"
-   }
+   "tsu": true
   },
   {
    "romaji": "puu",
@@ -5998,8 +5129,7 @@
    "initial": "p",
    "rime": "uu",
    "source": "extension",
-   "cp": "E485",
-   "tsu": true
+   "cp": "E485"
   },
   {
    "romaji": "pei",
@@ -6019,8 +5149,7 @@
    "initial": "p",
    "rime": "ou",
    "source": "extension",
-   "cp": "E487",
-   "tsu": true
+   "cp": "E487"
   },
   {
    "romaji": "pan",
@@ -6084,8 +5213,7 @@
    "initial": "p",
    "rime": "aku",
    "source": "extension",
-   "cp": "E48F",
-   "tsu": true
+   "cp": "E48F"
   },
   {
    "romaji": "paki",
@@ -6093,8 +5221,7 @@
    "initial": "p",
    "rime": "aki",
    "source": "extension",
-   "cp": "E490",
-   "tsu": true
+   "cp": "E490"
   },
   {
    "romaji": "patsu",
@@ -6102,8 +5229,7 @@
    "initial": "p",
    "rime": "atsu",
    "source": "extension",
-   "cp": "E491",
-   "tsu": true
+   "cp": "E491"
   },
   {
    "romaji": "pachi",
@@ -6111,8 +5237,7 @@
    "initial": "p",
    "rime": "achi",
    "source": "extension",
-   "cp": "E492",
-   "tsu": true
+   "cp": "E492"
   },
   {
    "romaji": "piku",
@@ -6120,8 +5245,7 @@
    "initial": "p",
    "rime": "iku",
    "source": "extension",
-   "cp": "E493",
-   "tsu": true
+   "cp": "E493"
   },
   {
    "romaji": "piki",
@@ -6129,8 +5253,7 @@
    "initial": "p",
    "rime": "iki",
    "source": "extension",
-   "cp": "E494",
-   "tsu": true
+   "cp": "E494"
   },
   {
    "romaji": "pitsu",
@@ -6138,8 +5261,7 @@
    "initial": "p",
    "rime": "itsu",
    "source": "extension",
-   "cp": "E495",
-   "tsu": true
+   "cp": "E495"
   },
   {
    "romaji": "pichi",
@@ -6147,8 +5269,7 @@
    "initial": "p",
    "rime": "ichi",
    "source": "extension",
-   "cp": "E496",
-   "tsu": true
+   "cp": "E496"
   },
   {
    "romaji": "puku",
@@ -6156,8 +5277,7 @@
    "initial": "p",
    "rime": "uku",
    "source": "extension",
-   "cp": "E497",
-   "tsu": true
+   "cp": "E497"
   },
   {
    "romaji": "puki",
@@ -6165,8 +5285,7 @@
    "initial": "p",
    "rime": "uki",
    "source": "extension",
-   "cp": "E498",
-   "tsu": true
+   "cp": "E498"
   },
   {
    "romaji": "putsu",
@@ -6174,8 +5293,7 @@
    "initial": "p",
    "rime": "utsu",
    "source": "extension",
-   "cp": "E499",
-   "tsu": true
+   "cp": "E499"
   },
   {
    "romaji": "puchi",
@@ -6183,8 +5301,7 @@
    "initial": "p",
    "rime": "uchi",
    "source": "extension",
-   "cp": "E49A",
-   "tsu": true
+   "cp": "E49A"
   },
   {
    "romaji": "peku",
@@ -6192,8 +5309,7 @@
    "initial": "p",
    "rime": "eku",
    "source": "extension",
-   "cp": "E49B",
-   "tsu": true
+   "cp": "E49B"
   },
   {
    "romaji": "peki",
@@ -6201,8 +5317,7 @@
    "initial": "p",
    "rime": "eki",
    "source": "extension",
-   "cp": "E49C",
-   "tsu": true
+   "cp": "E49C"
   },
   {
    "romaji": "petsu",
@@ -6210,8 +5325,7 @@
    "initial": "p",
    "rime": "etsu",
    "source": "extension",
-   "cp": "E49D",
-   "tsu": true
+   "cp": "E49D"
   },
   {
    "romaji": "pechi",
@@ -6219,8 +5333,7 @@
    "initial": "p",
    "rime": "echi",
    "source": "extension",
-   "cp": "E49E",
-   "tsu": true
+   "cp": "E49E"
   },
   {
    "romaji": "poku",
@@ -6228,8 +5341,7 @@
    "initial": "p",
    "rime": "oku",
    "source": "extension",
-   "cp": "E49F",
-   "tsu": true
+   "cp": "E49F"
   },
   {
    "romaji": "poki",
@@ -6237,8 +5349,7 @@
    "initial": "p",
    "rime": "oki",
    "source": "extension",
-   "cp": "E4A0",
-   "tsu": true
+   "cp": "E4A0"
   },
   {
    "romaji": "potsu",
@@ -6246,8 +5357,7 @@
    "initial": "p",
    "rime": "otsu",
    "source": "extension",
-   "cp": "E4A1",
-   "tsu": true
+   "cp": "E4A1"
   },
   {
    "romaji": "pochi",
@@ -6255,8 +5365,7 @@
    "initial": "p",
    "rime": "ochi",
    "source": "extension",
-   "cp": "E4A2",
-   "tsu": true
+   "cp": "E4A2"
   },
   {
    "romaji": "pya",
@@ -6265,12 +5374,7 @@
    "rime": "ya",
    "source": "extension",
    "cp": "E4A3",
-   "doubles": {
-    "k": "E4A8",
-    "s": "E4AA",
-    "t": "E4AA",
-    "p": "E4AA"
-   }
+   "tsu": true
   },
   {
    "romaji": "pyu",
@@ -6279,12 +5383,7 @@
    "rime": "yu",
    "source": "extension",
    "cp": "E4A4",
-   "doubles": {
-    "k": "E4AB",
-    "s": "E4AD",
-    "t": "E4AD",
-    "p": "E4AD"
-   }
+   "tsu": true
   },
   {
    "romaji": "pyo",
@@ -6293,12 +5392,7 @@
    "rime": "yo",
    "source": "extension",
    "cp": "E4A5",
-   "doubles": {
-    "k": "E4AE",
-    "s": "E4B0",
-    "t": "E4B0",
-    "p": "E4B0"
-   }
+   "tsu": true
   },
   {
    "romaji": "pyuu",
@@ -6309,8 +5403,7 @@
    "initial": "p",
    "rime": "yuu",
    "source": "extension",
-   "cp": "E4A6",
-   "tsu": true
+   "cp": "E4A6"
   },
   {
    "romaji": "pyou",
@@ -6322,8 +5415,7 @@
    "initial": "p",
    "rime": "you",
    "source": "extension",
-   "cp": "E4A7",
-   "tsu": true
+   "cp": "E4A7"
   },
   {
    "romaji": "pyaku",
@@ -6331,8 +5423,7 @@
    "initial": "p",
    "rime": "yaku",
    "source": "extension",
-   "cp": "E4A8",
-   "tsu": true
+   "cp": "E4A8"
   },
   {
    "romaji": "pyaki",
@@ -6340,8 +5431,7 @@
    "initial": "p",
    "rime": "yaki",
    "source": "extension",
-   "cp": "E4A9",
-   "tsu": true
+   "cp": "E4A9"
   },
   {
    "romaji": "pyatsu",
@@ -6349,8 +5439,7 @@
    "initial": "p",
    "rime": "yatsu",
    "source": "extension",
-   "cp": "E4AA",
-   "tsu": true
+   "cp": "E4AA"
   },
   {
    "romaji": "pyuku",
@@ -6358,8 +5447,7 @@
    "initial": "p",
    "rime": "yuku",
    "source": "extension",
-   "cp": "E4AB",
-   "tsu": true
+   "cp": "E4AB"
   },
   {
    "romaji": "pyuki",
@@ -6367,8 +5455,7 @@
    "initial": "p",
    "rime": "yuki",
    "source": "extension",
-   "cp": "E4AC",
-   "tsu": true
+   "cp": "E4AC"
   },
   {
    "romaji": "pyutsu",
@@ -6376,8 +5463,7 @@
    "initial": "p",
    "rime": "yutsu",
    "source": "extension",
-   "cp": "E4AD",
-   "tsu": true
+   "cp": "E4AD"
   },
   {
    "romaji": "pyoku",
@@ -6385,8 +5471,7 @@
    "initial": "p",
    "rime": "yoku",
    "source": "extension",
-   "cp": "E4AE",
-   "tsu": true
+   "cp": "E4AE"
   },
   {
    "romaji": "pyoki",
@@ -6394,8 +5479,7 @@
    "initial": "p",
    "rime": "yoki",
    "source": "extension",
-   "cp": "E4AF",
-   "tsu": true
+   "cp": "E4AF"
   },
   {
    "romaji": "pyotsu",
@@ -6403,8 +5487,7 @@
    "initial": "p",
    "rime": "yotsu",
    "source": "extension",
-   "cp": "E4B0",
-   "tsu": true
+   "cp": "E4B0"
   },
   {
    "romaji": "pyun",
@@ -6423,7 +5506,8 @@
    "xtu",
    "ltsu",
    "ltu"
-  ]
+  ],
+  "doubles": "kstp"
  },
  "marks": {
   "initial-a": "E000",

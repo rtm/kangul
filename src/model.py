@@ -24,10 +24,10 @@ BASE_MARK = {**NIGORI, **SEMIVOICED}                    # modified initial -> th
 DIACRITIC = {**{i: "nigori" for i in NIGORI}, **{i: "handakuten" for i in SEMIVOICED}}
 PALATALIZABLE = set("k s t n h m r g z b p".split())   # the small ya/yu/yo can follow these
 FINALS = ["ku", "ki", "tsu", "chi"]                     # consonant finals (paper's Fig. 9, less the plain i)
-# Extension: the little tsu. The syllable keeps its full spelling and a loop mark follows it.
+# Extension: the little tsu. A loop mark follows the short syllable as it is said (ga in gakkou).
 TSU_MARK = 0xE035
-TSU_SPELLINGS = ["q", "xtsu", "xtu", "ltsu", "ltu"]     # typed after the syllable: gakuqkou, ichixtsupon
-DOUBLING = "kstp"                                       # typed twice, these clip the syllable before (gakkou)
+TSU_SPELLINGS = ["q", "xtsu", "xtu", "ltsu", "ltu"]     # typed after the syllable: gaqkou, ixtsupon
+DOUBLING = "kstp"                                       # typed twice, these put a little tsu first (gakkou)
 VOWELS = ["a", "i", "u", "e", "o"]
 
 
@@ -145,32 +145,9 @@ def spellings(initial, rime):
     return canon, aliases
 
 
-def takes_tsu(rime):
-    """Can the syllable be cut short? Endings ku, ki, tsu, chi, and long u and o (juu in juppun)."""
-    return rime.final in FINALS or (not rime.final and not rime.n and rime.vowel in ("UU", "OU"))
-
-
-def clipped_by(initial, rime, consonant):
-    """Which fuller syllable is meant when a short one is followed by a doubled consonant.
-
-    "gakkou" does not say whether the first character is gaku or gaki, so this takes the usual one:
-    ichi and nichi; hatsu; eki, seki, teki; otherwise ku before k and tsu before s, t, p.
-    Returns a rime key, or None.
-    """
-    plain = rime.key
-    if plain not in ("a", "i", "u", "e", "o", "ya", "yu", "yo"):
-        return None
-    if plain == "i" and initial in ("", "n"):
-        first = "chi"
-    elif consonant != "k" or (plain == "a" and initial == "h"):
-        first = "tsu"
-    else:
-        first = "ki" if plain == "e" else "ku"
-    for final in (first, "ku", "tsu", "ki", "chi"):
-        full = RIME_INDEX.get(plain + final)
-        if full is not None and legal(initial, RIMES[full]):
-            return plain + final
-    return None
+def takes_tsu(initial, rime):
+    """Can a little tsu follow? Only a short syllable: a vowel or small ya/yu/yo with nothing after it."""
+    return initial != "w" and rime.key in ("a", "i", "u", "e", "o", "ya", "yu", "yo")
 
 
 def codepoint(initial, rime):
@@ -187,12 +164,8 @@ def syllables():
             canon, aliases = spellings(ini, rime)
             entry = {"initial": ini, "rime": rime.key, "romaji": canon, "aliases": aliases,
                      "cp": codepoint(ini, rime), "source": source(ini, rime)}
-            if takes_tsu(rime):
+            if takes_tsu(ini, rime):
                 entry["tsu"] = True
-            doubles = {c: clipped_by(ini, rime, c) for c in DOUBLING}
-            doubles = {c: codepoint(ini, RIMES[RIME_INDEX[k]]) for c, k in doubles.items() if k}
-            if doubles:
-                entry["doubles"] = doubles
             out.append(entry)
     return out
 

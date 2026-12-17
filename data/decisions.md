@@ -63,13 +63,13 @@ E1–E3 are settled as drawn, shapes included.
 
 ### E1. The little tsu (design)
 
-A final (*ku*, *ki*, *tsu*, *chi*), or an old long vowel, can be cut short before *k*, *s*, *t* or *p*: *gakkou*, *ippon*, *zasshi*, *juppun*.
+A small tsu comes before *k*, *s*, *t* or *p*: *gakkou*, *ippon*, *zasshi*, *juppon*.
 
-**Decision:** the syllable keeps its full spelling, so that the word for study is always *gaku*, and a **loop** shows that it is cut short: the ending's last stroke carries on round without the pen lifting. A stroke arriving along the top curls down and around; one along the bottom curls up and around. On *ku* the loop is at the tip of the arm. In text it is the syllable followed by one mark, U+E035, and the font draws the two as one, so no syllable code points are needed for it. Characters are never joined to one another; the loop belongs to the syllable it is on.
+**Decision:** Kangul writes what is said, not where the sound came from. 学 in *gakkou* is **ga**, and 十 in *juppon* is **ju**. The small tsu is a **loop**: the vowel mark's last stroke carries on round without the pen lifting, down and around where the stroke runs along the top, up and around where it ends low. It goes only on a short syllable (a vowel or small *ya*, *yu*, *yo* with nothing after it). In text it is the syllable followed by one mark, U+E035, and the font draws the two as one, so no syllable code points are needed for it. Characters are never joined to one another; the loop belongs to the syllable it is on.
 
-Typing: the full syllable and `q` or `xtsu` (`gakuqkou`). The usual doubled letter (`gakkou`) does not say which ending was clipped, so the common one is taken: *ichi* and *nichi*, *hatsu*, *ki* after *e* (*seki*), otherwise *ku* before *k* and *tsu* before *s*, *t* and *p*.
+Typing: double the next consonant (*gakkou*), or type `q` or `xtsu` after the syllable (`gaqkou`).
 
-**To change:** `curl` in `src/glyphs.py` for the loop; `takes_tsu` and `clipped_by` in `src/model.py` for where it can go and what a doubled letter means.
+**To change:** `curl` in `src/glyphs.py` for the loop; `takes_tsu` in `src/model.py` for where it can go.
 
 ### E2. P sounds (design)
 

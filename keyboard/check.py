@@ -54,8 +54,8 @@ def main():
 
     # 2. Examples and tricky words.
     tricky = ["shikai", "shina", "kanai", "ki'chi", "kichi", "kanya", "shin-a", "jukugo", "toukyou",
-              "gakkou", "ippon", "shuppatsu", "matcha", "hakkou", "gakuxtsukou", "hatsuqkou", "juuqpun", "sekki", "zasshi",
-              "gouqpei", "nikki", "kakku", "atsu", "hatsu",
+              "gakkou", "ippon", "shuppatsu", "matcha", "hakkou", "gaxtsukou", "haqpi", "juqpun", "sekki", "zasshi",
+              "gasshou", "nikki", "kakku", "atsu", "hatsu",
               "nippon", "waku", "wai", "pa"]
     words = [e["romaji"] for e in EXAMPLES] + tricky
     for w, js in zip(words, js_convert(words)):

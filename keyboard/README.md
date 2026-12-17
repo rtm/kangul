@@ -16,7 +16,7 @@ Type the Sino-Japanese reading in romaji. Letters stay as letters until they com
 | `s` `h` `i` | *shi* (`si` works too; so do `ti tu hu zi sya tya zya`) |
 | `k` `a` `n` | *kan*; typing a vowel next (`kana`) moves the n to the next syllable: *ka* *na* |
 | `k` `i` `'` `c` `h` `i` | *ki* *chi*; without the apostrophe or hyphen, `kichi` is one character |
-| `g` `a` `k` `k` `o` `u` | *gaku* with its loop, then *kou*: the second `k` cuts short the syllable before it (extension). `gakuqkou` and `gakuxtsukou` say which syllable is meant |
+| `g` `a` `k` `k` `o` `u` | *ga* with a loop, then *kou*: the second `k` puts a little tsu after *ga* (extension). `gaqkou` and `gaxtsukou` type the same |
 | `p` `a` | *pa* (extension) |
 
 Because the keyboard cannot look ahead, it always takes the longest character at each step, so `kokuu` types *koku* + *u*. Type `ko-kuu` for *ko* + *kuu*. The input page reads a whole run before deciding and takes the cheaper split, so the two differ in about one random two-or-three-syllable run in five hundred; see `python keyboard/check.py`.
@@ -31,7 +31,7 @@ Five families, all written longest context first, which is also how Keyman prefe
 2. **Extension.** `<ko> "k" + "u" > <koku>`: a character followed by more letters becomes the longer character whose spelling extends it. This covers long vowels, finals (*ku, ki, tsu, chi*), *ai*, *ui*, and *n*.
 3. **n resplit.** `<kan> + "a" > <ka><na>`: an n-final character followed by a vowel or `y` gives its n to the next syllable.
 4. **Boundary.** An apostrophe or hyphen types nothing but leaves a deadkey, so the next letters cannot extend the character before it.
-5. **Little tsu** (extension). `<ga> "k" + "k" > <gaku> <loop> "k"`: a consonant typed twice cuts short the syllable before it, and the second starts the next.
+5. **Little tsu** (extension). `<ga> "k" + "k" > <ga> <loop> "k"`: a consonant typed twice puts a little tsu after the syllable before it, and the second starts the next.
 
 Most rules are families 2 and 5.
 

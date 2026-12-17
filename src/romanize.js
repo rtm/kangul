@@ -8,16 +8,15 @@
     root.Kangul = factory(root.KANGUL_TABLE);
   }
 })(typeof self !== "undefined" ? self : this, function (table) {
-  // The little tsu (an extension; see data/decisions.md) is a loop mark after the full syllable: gaku + mark.
-  // Type it with q or xtsu (gakuqkou), or double the next consonant (gak|kou) and the usual syllable is
-  // taken. The second is a spelling only when the next letter is that consonant, hence the `double` test.
+  // The little tsu (an extension; see data/decisions.md) is a loop mark after a short syllable: ga + mark.
+  // Type it by doubling the next consonant (gak|kou), or with q or xtsu (gaqkou). A doubled consonant is a
+  // spelling only when the next letter is that consonant, hence the `double` test.
   const mark = String.fromCodePoint(parseInt(table.tsu.mark, 16));
   const char = (cp) => String.fromCodePoint(parseInt(cp, 16));
   const doubles = (c, next, afterNext) => next === c || (c === "t" && next === "c" && afterNext === "h");
 
   // spelling → { char, romaji, vowelInitial, endsInN, double? }
   const spellings = new Map();
-  const byChar = new Map(table.syllables.map((s) => [s.cp, s]));
   let longest = 1;
   const add = (spelling, entry) => {
     spellings.set(spelling, entry);
@@ -28,12 +27,10 @@
                     endsInN: s.rime.endsWith("n") };
     for (const sp of [s.romaji, ...s.aliases]) {
       add(sp, entry);
-      if (s.tsu) {
-        for (const t of table.tsu.spellings) add(sp + t, { ...entry, char: entry.char + mark, romaji: s.romaji + "q" });
-      }
-      for (const [c, cp] of Object.entries(s.doubles || {})) {
-        add(sp + c, { ...entry, char: char(cp) + mark, romaji: byChar.get(cp).romaji + "q", double: c });
-      }
+      if (!s.tsu) continue;
+      const cut = { ...entry, char: entry.char + mark, romaji: s.romaji + "q" };
+      for (const t of table.tsu.spellings) add(sp + t, cut);
+      for (const c of table.tsu.doubles) add(sp + c, { ...cut, double: c });
     }
   }
 

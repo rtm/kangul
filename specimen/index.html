@@ -65,7 +65,7 @@
   <div class="card"><div class="examples" id="examples"></div></div>
 
   <footer>
-    The initials and vowel marks were traced by eye from the paper's Figs. 2–7 and Tables 1–3; the final-sound marks follow the centerlines of the cleaner scan's Fig. 9. All are faithful in kind and position, not pixel-exact. The paper shows 125 characters; the font fills out the rest of the grid by the paper's own rules, which is more than the language needs, and adds a few marks of its own, labeled as extensions. Code points are in the Private Use Area (loose marks U+E000–E04F, syllables from U+E100); Unicode has no assignment for this script. Decisions on everything the paper leaves open are in <code>data/decisions.md</code>.
+    The marks are drawn as a hand with a pen would write them, keeping the shapes and positions of the paper's Figs. 2–9. The paper shows 125 characters; the font fills out the rest of the grid by the paper's own rules, which is more than the language needs, and adds a few marks of its own, labeled as extensions. Code points are in the Private Use Area (loose marks U+E000–E04F, syllables from U+E100); Unicode has no assignment for this script. Decisions on everything the paper leaves open are in <code>data/decisions.md</code>.
   </footer>
 </main>
 <script>
@@ -102,7 +102,7 @@
   const build = [
     ["ko", "K + o  (u removed)", "ko"], ["kou", "K + ou", "kou"], ["kan", "K + a + n hook", "kan"],
     ["shou", "S + small yo + ou", "shou"], ["gaku", "G (K + nigori) + a + ku", "gaku"], ["shitsu", "S + i + tsu", "shitsu"],
-    ["pon", "P (H + circle) + o + n hook", "pon"], ["gak|kou", "G + a + ku + the little tsu's loop", "gakuq"],
+    ["pon", "P (H + circle) + o + n hook", "pon"], ["gak|kou", "G + a + the little tsu's loop", "gaq"],
   ];
   for (const [rom, formula, spell] of build) {
     const box = el("div", "step");
@@ -118,7 +118,7 @@
     ["With final n", ["an", "in", "un", "en", "on", "yun"]],
     ["With a final ku, ki, tsu, chi", ["aku", "iku", "uku", "eku", "oku", "aki", "iki", "uki", "eki", "oki", "atsu", "itsu", "utsu", "etsu", "otsu", "achi", "ichi", "uchi", "echi", "ochi"]],
     ["Small ya, yu, yo", ["ya", "yu", "yo", "yuu", "you", "yaku", "yuku", "yoku", "yaki", "yuki", "yoki", "yatsu", "yutsu", "yotsu"]],
-    ["Cut short by a little tsu: the loop (extension)", ["aku", "iki", "utsu", "ichi", "uu", "ou", "yaku", "you"], true],
+    ["With a little tsu after it: the loop (extension)", ["a", "i", "u", "e", "o", "ya", "yu", "yo"], true],
   ];
   const charts = document.getElementById("charts");
   for (const [title, keys, clipped] of rimeGroups) {
@@ -137,7 +137,7 @@
       for (const k of keys) {
         const s = index.get(ini + "|" + k);
         const td = el("td");
-        if (s) {
+        if (s && (!clipped || s.tsu)) {
           td.append(el("span", "", ch(s.cp) + (clipped ? ch(T.tsu.mark) : "")));
           td.title = s.romaji + (clipped ? "q" : "");
           if (clipped || s.source !== "paper") td.className = clipped ? "extension" : s.source;

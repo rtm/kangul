@@ -267,12 +267,10 @@ def build():
         out["cp"] = f"{s['cp']:04X}"
         if s.get("tsu"):
             out["tsu"] = True
-        if "doubles" in s:
-            out["doubles"] = {c: f"{cp:04X}" for c, cp in s["doubles"].items()}
         return out
 
     table = {"syllables": [row(s) for s in syl],
-             "tsu": {"mark": f"{M.TSU_MARK:04X}", "spellings": M.TSU_SPELLINGS},
+             "tsu": {"mark": f"{M.TSU_MARK:04X}", "spellings": M.TSU_SPELLINGS, "doubles": M.DOUBLING},
              "marks": {label: f"{cp:04X}" for label, cp, _ in loose_marks()}}
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "syllables.json").write_text(json.dumps(table, ensure_ascii=False, indent=1) + "\n",

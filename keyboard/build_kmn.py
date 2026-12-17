@@ -69,14 +69,16 @@ def build_rules():
             add([glyph(s["cp"])], v, [glyph(base["cp"]), glyph(n_syllable["cp"])])
         add([glyph(s["cp"])], "y", [glyph(base["cp"]), "n", "y"])
 
-    # 5. Little tsu (extension): <ga> "k" + "k" > <gaku> <loop> "k". The first consonant letter turns out to
-    # have clipped the syllable before it; the second stays as the start of the next. For "tch" the second
-    # letter is c, as in matcha.
+    # 5. Little tsu (extension): <ga> "k" + "k" > <ga> <loop> "k". The first consonant letter turns out to
+    # be a small tsu after the syllable before it; the second stays as the start of the next. For "tch" the
+    # second letter is c, as in matcha.
     for s in syl:
-        for c, cp in s.get("doubles", {}).items():
-            add([glyph(s["cp"]), c], c, [glyph(cp), mark, c])
+        if not s.get("tsu"):
+            continue
+        for c in TABLE["tsu"]["doubles"]:
+            add([glyph(s["cp"]), c], c, [glyph(s["cp"]), mark, c])
             if c == "t":
-                add([glyph(s["cp"]), "t"], "c", [glyph(cp), mark, "c"])
+                add([glyph(s["cp"]), "t"], "c", [glyph(s["cp"]), mark, "c"])
 
     # 4. Boundary: apostrophe or hyphen types nothing, but stops the next letters extending the syllable before it.
     for key in ("'", "-"):

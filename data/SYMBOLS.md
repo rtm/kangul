@@ -79,7 +79,7 @@ Fig. 9 draws each final with a dotted lead-in; in Table 2's *ai* and *ui* the le
 | Mark | Sound | Shape | PUA |
 |---|---|---|---|
 | P | *p* | H plus a small circle in the nigori position (handakuten) | U+E00E |
-| loop | little tsu | the ending's last stroke carries on round in a loop | U+E035 |
+| loop | little tsu | the vowel mark's last stroke carries on round in a loop | U+E035 |
 | handakuten | the circle itself | | U+E042 |
 
 *wai* and *waku* (W plus ..I and ..KU) are also extensions. See [decisions.md](decisions.md).

@@ -5,7 +5,7 @@
 - Every mark redrawn as pen handwriting: the stem runs straight on into its vowel, no line is ruled, corners are turned rather than cut, and strokes ease off where the pen leaves the paper. The paper's plotter shapes are no longer followed; which strokes make up each mark is unchanged, and so are the code points.
 - The *n* hook is joined to its character everywhere, including after *h*, *b* and *p*.
 - *n* is wider, so *ni* is easier to read.
-- The little tsu is now a loop: the full syllable is kept (*gaku* in *gakkou*) and its last stroke carries on round. It replaces the separate doubled-consonant final, whose characters are gone; in text it is the syllable followed by U+E035. Type `gakkou`, or `gakuqkou` to say which syllable is meant.
+- The little tsu is now a loop on the syllable as it is said (*ga* in *gakkou*, *ju* in *juppon*). It replaces the separate doubled-consonant final, whose characters are gone; in text it is the syllable followed by U+E035. Type `gakkou` or `gaqkou`.
 - Before a final, the top bar always starts at the stem (it stopped short, or was missing after *ya*), and after *wa* it leaves from the loop instead of floating.
 
 ## 0.4.0

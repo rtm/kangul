@@ -358,8 +358,8 @@ def final_after(name, vowel):
 
 # --- the little tsu (extension) ----------------------------------------------------------
 #
-# A syllable keeps its full spelling (gaku in gakkou). That it is cut short is shown by its last
-# stroke carrying on round in a loop, without the pen lifting.
+# A syllable is written as it is said (ga in gakkou), and the small tsu after it is a loop: the vowel
+# mark's last stroke carries on round, without the pen lifting.
 
 CURL_RADIUS = 15
 
@@ -384,13 +384,12 @@ def curl(stroke, over_the_top):
     stroke.flick = False
 
 
-def curl_final(name, strokes):
-    """Put the loop on a final: on ku, at the tip of the arm, the last stroke written."""
-    if name == "ku":
-        curl(strokes[1], over_the_top=True)
-    else:
-        low = [s for s in strokes if s[-1][1] > 125]
-        curl(max(low, key=lambda s: s[-1][0]), over_the_top=False)
+def curl_vowel(rime, vowel, lines):
+    """Put the loop on the vowel mark of a short syllable: ga, ju, i."""
+    # the mark is its own stroke after the stem (a, e, ya) or the stem carried on (i, u, o, yu, yo)
+    stroke = lines[1] if vowel["lines"] else lines[0]
+    # i ends going up and ya along the top: both turn clockwise. The rest end low and turn up and around.
+    curl(stroke, over_the_top=rime.key in ("i", "ya"))
 
 
 def tsu_mark():
@@ -439,10 +438,7 @@ def syllable_lines(initial, rime, clipped=False):
     if rime.n and base in N_CUP:
         lines.append(cup(*N_CUP[base]))
     if rime.final:
-        final = final_after(rime.final, v)
-        if clipped:
-            curl_final(rime.final, final)
-        lines += final
-    elif clipped:
-        curl(lines[0], over_the_top=True)       # a long vowel: the loop ends the vowel mark's stroke
+        lines += final_after(rime.final, v)
+    if clipped:
+        curl_vowel(rime, v, lines)
     return lines

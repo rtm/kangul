@@ -140,23 +140,29 @@ test("extension: wai and waku, but only those beside wa and wan", () => {
   assert.ok(!syl("wi") && !syl("wou") && !syl("watsu"));
 });
 
-test("extension: the little tsu is a loop mark after the full syllable", () => {
+test("extension: the little tsu is a loop mark after the short syllable", () => {
   const mark = String.fromCodePoint(0xE035);
-  assert.strictEqual(toKangul("gakkou"), toKangul("gaku") + mark + toKangul("kou"));
-  assert.strictEqual(toKangul("gakkou"), toKangul("gakuqkou"));
-  assert.strictEqual(toKangul("gakkou"), toKangul("gakuxtsukou"));
-  assert.strictEqual(toKangul("gakkou"), toKangul("gakultukou"));
-  assert.strictEqual(toKangul("juuqpun"), toKangul("juu") + mark + toKangul("pun"));
+  assert.strictEqual(toKangul("gakkou"), toKangul("ga") + mark + toKangul("kou"));
+  assert.strictEqual(toKangul("gakkou"), toKangul("gaqkou"));
+  assert.strictEqual(toKangul("gakkou"), toKangul("gaxtsukou"));
+  assert.strictEqual(toKangul("gakkou"), toKangul("galtukou"));
   assert.deepStrictEqual(explain("ippon").filter((p) => p.entry).map((p) => p.text), ["ip", "pon"]);
   assert.deepStrictEqual(explain("matcha").filter((p) => p.entry).map((p) => p.text), ["mat", "cha"]);
 });
 
-test("a doubled consonant takes the usual full syllable", () => {
+test("a doubled consonant keeps the syllable as it is said", () => {
   const mark = String.fromCodePoint(0xE035);
-  for (const [typed, full, next] of [["ippon", "ichi", "pon"], ["nikki", "nichi", "ki"], ["sekki", "seki", "ki"],
-    ["zasshi", "zatsu", "shi"], ["shuppatsu", "shutsu", "patsu"], ["hakkou", "hatsu", "kou"], ["kokka", "koku", "ka"]]) {
-    assert.strictEqual(toKangul(typed), toKangul(full) + mark + toKangul(next), typed);
+  for (const [typed, said, next] of [["juppon", "ju", "pon"], ["gasshou", "ga", "shou"], ["happi", "ha", "pi"],
+    ["ippon", "i", "pon"], ["nikki", "ni", "ki"], ["sekki", "se", "ki"], ["zasshi", "za", "shi"],
+    ["shuppatsu", "shu", "patsu"], ["hyakka", "hya", "ka"]]) {
+    assert.strictEqual(toKangul(typed), toKangul(said) + mark + toKangul(next), typed);
   }
+});
+
+test("only a short syllable takes the little tsu", () => {
+  const mark = String.fromCodePoint(0xE035);
+  // juuq still converts, as ju + u with the loop; what it must not give is juu with the loop
+  for (const full of ["juu", "gou", "kyou", "gaku"]) assert.notStrictEqual(toKangul(full + "q"), toKangul(full) + mark, full);
 });
 
 test("a doubled letter only counts as a doubled consonant when the same consonant follows", () => {
