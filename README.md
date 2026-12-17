@@ -43,7 +43,7 @@ python keyboard/check.py      # keyboard rules against the romanizer
 python scripts/preview.py     # redraws Tables 1-3 and others into build/
 ```
 
-`src/model.py` says which marks make which syllable and how it is spelled (this decides the code points: `U+E100 + 64 * initial + rime`; new initials and rimes are only ever appended, so existing code points never move). `src/glyphs.py` draws each mark as strokes in the paper's page-pixel units. The initials and vowel marks were traced by eye from the paper's figures; the final-sound marks are centerlines traced from the Fig. 9 scan (`scripts/trace_fig9.py`). `build_font.py` thickens the strokes and writes the font.
+`src/model.py` says which marks make which syllable and how it is spelled (this decides the code points: `U+E100 + 64 * initial + rime`; new initials and rimes are only ever appended, so existing code points never move). `src/glyphs.py` draws each mark as the path of a pen. The paper's figures say which strokes each mark is made of; the shapes are redrawn as handwriting, with the stem running straight on into its vowel. `build_font.py` gives the strokes a pen's width and writes the font.
 
 ## Sources and credits
 
@@ -58,4 +58,4 @@ python scripts/preview.py     # redraws Tables 1-3 and others into build/
 
 ## Status
 
-Version 0.4. Before 1.0: give the font Latin letters, check more of the keyboard by hand in Keyman, and hand-refine the strokes the paper draws only once.
+Version 0.5. Before 1.0: give the font Latin letters and check more of the keyboard by hand in Keyman.

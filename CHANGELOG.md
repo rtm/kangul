@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+- Every mark redrawn as pen handwriting: the stem runs straight on into its vowel, no line is ruled, corners are turned rather than cut, and strokes ease off where the pen leaves the paper. The paper's plotter shapes are no longer followed; which strokes make up each mark is unchanged, and so are the code points.
+- The *n* hook is joined to its character everywhere, including after *h*, *b* and *p*.
+- *n* is wider, so *ni* is easier to read.
+- Before a final, the top bar always starts at the stem (it stopped short, or was missing after *ya*), and after *wa* it leaves from the loop instead of floating.
+
 ## 0.4.0
 
 - The project is now **Kangul**; the paper calls the script New Kana. The font is `Kangul.ttf` (family *Kangul*), the keyboard is *Kangul (romaji)* in `dist/kangul.kmp`, and the script and style files are renamed to match. Code points are unchanged, so existing text shows correctly in the new font. If you installed the New Kana font or keyboard, remove it and install the new one.

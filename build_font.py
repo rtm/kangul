@@ -22,19 +22,21 @@ sys.path.insert(0, str(ROOT / "src"))
 from fontTools.fontBuilder import FontBuilder          # noqa: E402
 from fontTools.pens.ttGlyphPen import TTGlyphPen       # noqa: E402
 from shapely.affinity import translate                 # noqa: E402
-from shapely.geometry import LineString, Point         # noqa: E402
+from shapely.geometry import MultiPoint, Point         # noqa: E402
 from shapely.geometry.polygon import orient            # noqa: E402
 from shapely.ops import unary_union                    # noqa: E402
 
 import glyphs as G                                     # noqa: E402
 import model as M                                      # noqa: E402
 
-VERSION = "0.4"
+VERSION = "0.5"
 UPM = 1000
 K = 3.4              # font units per page pixel
 STEM_X = 370         # x of the stem
 TOP_Y = 770          # y of the top of the stem
 STROKE = 34          # pen width
+STEP = 8             # font units between the pen's positions when drawing a stroke
+DISC = [(math.cos(math.tau * i / 32), math.sin(math.tau * i / 32)) for i in range(32)]
 ADVANCE = 1000       # .notdef; letters get their own width, see advance()
 MIN_ADVANCE = 560
 SIDE = 50            # space to the right of the ink
@@ -46,13 +48,49 @@ TIGHT_RADIUS = 24
 
 
 def place(lines):
-    return [[(STEM_X + K * x, TOP_Y - K * y) for x, y in line] for line in lines]
+    return [G.Stroke([(STEM_X + K * x, TOP_Y - K * y) for x, y in line], getattr(line, "flick", False))
+            for line in lines]
 
 
-def outline(polylines):
-    shapes = [LineString(p).buffer(STROKE / 2, resolution=8) if len(p) > 1 else Point(p[0]).buffer(STROKE * 0.7)
-              for p in polylines]
-    return unary_union(shapes).simplify(0.05)
+def resample(line):
+    """Points every STEP units along a stroke, with how far along it each is."""
+    at = [0.0]
+    for a, b in zip(line, line[1:]):
+        at.append(at[-1] + math.dist(a, b))
+    total = at[-1]
+    count = max(1, math.ceil(total / STEP))
+    out, i = [], 0
+    for k in range(count + 1):
+        s = total * k / count
+        while i < len(line) - 2 and at[i + 1] < s:
+            i += 1
+        t = (s - at[i]) / ((at[i + 1] - at[i]) or 1)
+        out.append((tuple(a + (b - a) * t for a, b in zip(line[i], line[i + 1])), s))
+    return out, total
+
+
+def half_width(s, total, flick):
+    """The pen lands a little light, runs even, and eases off at the end; a flick thins as it leaves."""
+    head = min(1, s / min(40, total / 3))
+    tail = min(1, (total - s) / min(110 if flick else 40, total / 2))
+    low = .62 if flick else .9
+    return STROKE / 2 * (.92 + .08 * head) * (low + (1 - low) * tail)
+
+
+def ink(line):
+    """The area a pen covers along one stroke."""
+    if len(line) == 1:
+        return Point(line[0]).buffer(STROKE * 0.7)
+    points, total = resample(line)
+    discs = []
+    for p, s in points:
+        r = half_width(s, total, line.flick)
+        discs.append([(p[0] + r * x, p[1] + r * y) for x, y in DISC])
+    return unary_union([MultiPoint(a + b).convex_hull for a, b in zip(discs, discs[1:])])
+
+
+def outline(strokes):
+    return unary_union([ink(line) for line in strokes]).simplify(0.3)
 
 
 def units(point):
@@ -136,16 +174,14 @@ def loose_marks():
             lines = G.syllable_lines("w", M.Rime("a", "A"))
         else:
             b = M.BASE_MARK.get(ini, ini)
-            lines = [[(0, G.INITIAL_STEM_TOP.get(b, 0)), (0, G.STEM_END)], *G.INITIAL_MARKS[b]]
+            lines = [G.stem({}, G.INITIAL_STEM_TOP.get(b, 0)), *G.INITIAL_MARKS[b]]
             lines += G.DIACRITIC_MARKS.get(M.DIACRITIC.get(ini), [])
         out.append((f"initial-{ini or 'a'}", base + i, lines))
     vowels = ["A", "I", "U", "E", "O", "UU", "EI", "OU"]
     for i, v in enumerate(vowels):
-        d = G.VOWEL_MARKS[v]()
-        out.append((f"vowel-{v.lower()}", 0xE010 + i, [[(0, 0), (0, d["stem_end"])], *d["lines"]]))
+        out.append((f"vowel-{v.lower()}", 0xE010 + i, G.vowel_strokes(G.VOWEL_MARKS[v]())))
     for i, v in enumerate(["A_y", "U_y", "O_y", "UU_y", "OU_y"]):
-        d = G.VOWEL_MARKS[v]()
-        out.append((f"vowel-{v.lower()}", 0xE020 + i, [[(0, 0), (0, d["stem_end"])], *d["lines"]]))
+        out.append((f"vowel-{v.lower()}", 0xE020 + i, G.vowel_strokes(G.VOWEL_MARKS[v]())))
     for i, f in enumerate(["i", "ku", "ki", "tsu", "chi", "q"]):
         out.append((f"final-{f}", 0xE030 + i, G.final_mark(f)))
     out.append(("n-hook", 0xE040, [G.free_cup(0, 0)]))
