@@ -1,4 +1,4 @@
-"""Run typed keys through the rules in new_kana.kmn, the way Keyman would, to test the keyboard.
+"""Run typed keys through the rules in kangul.kmn, the way Keyman would, to test the keyboard.
 
 Keyman matches the rule with the longest context that fits the end of the text so far; a rule
 that does not match leaves the key as typed. This reads the generated .kmn itself, so it tests
@@ -11,7 +11,7 @@ import re
 import sys
 from pathlib import Path
 
-KMN = Path(__file__).resolve().parent / "source" / "new_kana.kmn"
+KMN = Path(__file__).resolve().parent / "source" / "kangul.kmn"
 ITEM = re.compile(r'U\+([0-9A-Fa-f]{4,6})|dk\((\w+)\)|"([^"]*)"')
 
 

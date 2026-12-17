@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>New Kana</title>
-<link rel="stylesheet" href="../dist/newkana-font.css">
-<link rel="stylesheet" href="../src/newkana.css">
-<script src="../dist/newkana.js"></script>
+<title>Kangul</title>
+<link rel="stylesheet" href="../dist/kangul-font.css">
+<link rel="stylesheet" href="../src/kangul.css">
+<script src="../dist/kangul.js"></script>
 <script src="../src/romanize.js"></script>
 <style>
   :root { --ink: #12353f; --paper: #f6f3ec; --card: #fffdf8; --rule: #ddd5c4; --muted: #6a665c; --accent: #9a3b1e; }
@@ -20,22 +20,22 @@
   .note { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
   .marks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
   .mark { text-align: center; }
-  .mark .g { font-family: 'New Kana'; color: var(--ink); font-size: 84px; line-height: 1.05; height: 92px; }
+  .mark .g { font-family: 'Kangul'; color: var(--ink); font-size: 84px; line-height: 1.05; height: 92px; }
   .mark .s { font-size: 17px; }
   .mark .s b { color: var(--ink); }
   .mark .c { font: 11px ui-monospace, Consolas, monospace; color: var(--muted); }
   .mark .d { font-size: 12px; color: var(--muted); margin-top: 4px; }
   .steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
   .step { text-align: center; }
-  .step .g { font-family: 'New Kana'; color: var(--ink); font-size: 110px; line-height: 1.05; height: 120px; }
+  .step .g { font-family: 'Kangul'; color: var(--ink); font-size: 110px; line-height: 1.05; height: 120px; }
   .step .f { font: 13px ui-monospace, Consolas, monospace; }
   .chart { overflow-x: auto; }
   table.chart-t { border-collapse: collapse; }
   .chart-t th { font: 12px ui-monospace, Consolas, monospace; color: var(--muted); padding: 2px 6px; font-weight: normal; }
   .chart-t td { text-align: center; border: 1px solid var(--rule); min-width: 74px; height: 66px; padding: 0 2px; }
-  .chart-t td span { font-family: 'New Kana'; color: var(--ink); font-size: 56px; line-height: 1; }
+  .chart-t td span { font-family: 'Kangul'; color: var(--ink); font-size: 56px; line-height: 1; }
   .examples { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
-  .ex .g { font-family: 'New Kana'; color: var(--ink); font-size: 76px; line-height: 1.1; white-space: nowrap; }
+  .ex .g { font-family: 'Kangul'; color: var(--ink); font-size: 76px; line-height: 1.1; white-space: nowrap; }
   .ex .k { font-size: 22px; }
   .ex .r { font: 12px ui-monospace, Consolas, monospace; color: var(--muted); }
   footer { color: var(--muted); font-size: 12.5px; margin-top: 28px; max-width: 900px; }
@@ -47,8 +47,8 @@
 </head>
 <body>
 <main>
-  <h1>New <span>Kana</span></h1>
-  <p class="lede">A third kana for writing Chinese loanwords, proposed in <i>A New Kana: A Modest Proposal Based on Statistical Analysis of Chinese Loanword Pronunciations</i> (Robert T. Myers, University of Tokyo, 1987 or later). Each character is one Sino-Japanese syllable, built top to bottom: an initial, a vowel mark that continues down the same stem, and a final sound after it. Hiragana and katakana go on as before for everything else.</p>
+  <h1>Kan<span>gul</span></h1>
+  <p class="lede">Kangul is a third kana for writing Chinese loanwords, proposed as New Kana in <i>A New Kana: A Modest Proposal Based on Statistical Analysis of Chinese Loanword Pronunciations</i> (Robert T. Myers, University of Tokyo, 1987 or later). Each character is one Sino-Japanese syllable, built top to bottom: an initial, a vowel mark that continues down the same stem, and a final sound after it. Hiragana and katakana go on as before for everything else.</p>
 
   <h2>The marks</h2>
   <div class="card"><div id="marks"></div></div>
@@ -69,7 +69,7 @@
   </footer>
 </main>
 <script>
-  const T = NEWKANA_TABLE, S = NEWKANA_SYMBOLS;
+  const T = KANGUL_TABLE, S = KANGUL_SYMBOLS;
   const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls || "", textContent: text ?? "" });
   const ch = (cp) => String.fromCodePoint(parseInt(cp, 16));
 
@@ -106,7 +106,7 @@
   ];
   for (const [rom, formula, spell] of build) {
     const box = el("div", "step");
-    box.append(el("div", "g", NewKana.toNewKana(spell)), el("div", "f", formula), el("div", "c", rom));
+    box.append(el("div", "g", Kangul.toKangul(spell)), el("div", "f", formula), el("div", "c", rom));
     steps.append(box);
   }
 
@@ -152,9 +152,9 @@
 
   // Jukugo
   const ex = document.getElementById("examples");
-  for (const e of NEWKANA_EXAMPLES) {
+  for (const e of KANGUL_EXAMPLES) {
     const box = el("div", "ex");
-    box.append(el("div", "g", NewKana.toNewKana(e.romaji)), el("div", "k", e.kanji), el("div", "r", `${e.romaji}, ${e.gloss}`));
+    box.append(el("div", "g", Kangul.toKangul(e.romaji)), el("div", "k", e.kanji), el("div", "r", `${e.romaji}, ${e.gloss}`));
     ex.append(box);
   }
 </script>

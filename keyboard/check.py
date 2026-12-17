@@ -25,9 +25,9 @@ EXAMPLES = json.loads((ROOT / "data" / "examples.json").read_text(encoding="utf-
 
 
 def js_convert(words):
-    script = ("const {toNewKana}=require('./src/romanize.js');"
+    script = ("const {toKangul}=require('./src/romanize.js');"
               "const w=JSON.parse(require('fs').readFileSync(0,'utf8'));"
-              "console.log(JSON.stringify(w.map(toNewKana)))")
+              "console.log(JSON.stringify(w.map(toKangul)))")
     out = subprocess.run(["node", "-e", script], input=json.dumps(words), capture_output=True,
                          text=True, encoding="utf-8", cwd=ROOT, check=True).stdout
     return json.loads(out)

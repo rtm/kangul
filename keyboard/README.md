@@ -1,8 +1,8 @@
-# Typing New Kana anywhere: a Keyman keyboard
+# Typing Kangul anywhere: a Keyman keyboard
 
-The input page in `ime/` only types into itself. To type New Kana into any other app, the proposal is a [Keyman](https://keyman.com) keyboard: it runs on Windows, macOS, Linux and phones, takes ordinary keys, and replaces what you type with New Kana characters as you go.
+The input page in `ime/` only types into itself. To type Kangul into any other app, the proposal is a [Keyman](https://keyman.com) keyboard: it runs on Windows, macOS, Linux and phones, takes ordinary keys, and replaces what you type with Kangul characters as you go.
 
-`source/new_kana.kmn` here is generated from the syllable table (`python keyboard/build_kmn.py`), so it cannot drift from the font. The folder is a Keyman Developer project (`new_kana.kpj`) whose package (`source/new_kana.kps`) bundles the compiled keyboard, the font and the licenses into `new_kana.kmp`. It compiles and packages cleanly with `kmc` 18.0.255, with warnings treated as errors. It converts in Keyman for Windows; see Status for how far that has been tried.
+`source/kangul.kmn` here is generated from the syllable table (`python keyboard/build_kmn.py`), so it cannot drift from the font. The folder is a Keyman Developer project (`kangul.kpj`) whose package (`source/kangul.kps`) bundles the compiled keyboard, the font and the licenses into `kangul.kmp`. It compiles and packages cleanly with `kmc` 18.0.255, with warnings treated as errors. It converts in Keyman for Windows; see Status for how far that has been tried.
 
 ## How it types
 
@@ -37,16 +37,16 @@ About 3,200 rules in all, most of them family 5 (every doubled-consonant syllabl
 
 ## Status
 
-- Compiles and packages cleanly with `kmc` 18.0.255: `npx @keymanapp/kmc@18.0.255 build keyboard/new_kana.kpj` writes `keyboard/build/new_kana.kmp` (keyboard, font, licenses; copied to `dist/new_kana.kmp`).
+- Compiles and packages cleanly with `kmc` 18.0.255: `npx @keymanapp/kmc@18.0.255 build keyboard/kangul.kpj` writes `keyboard/build/kangul.kmp` (keyboard, font, licenses; copied to `dist/kangul.kmp`).
 - `keyboard/simulate.py` reads the generated `.kmn` and plays typed keys through it with Keyman's longest-context-first matching. `keyboard/check.py` runs it: every one of the font's spellings types to its one character; the sample jukugo, the tricky words and the doubled-consonant words match the input page; 1,997 of 2,000 random runs match.
-- That tests the generator, not Keyman. By hand, on Windows 11 with Keyman 18.0.255, typing into Notepad produces New Kana characters. The spellings and words above have not been checked one by one in Keyman.
-- The font has no Latin letters, so in an app set to the New Kana font the letters still waiting to convert can show as nothing.
+- That tests the generator, not Keyman. By hand, on Windows 11 with Keyman 18.0.255, typing into Notepad produces Kangul characters. The spellings and words above have not been checked one by one in Keyman.
+- The font has no Latin letters, so in an app set to the Kangul font the letters still waiting to convert can show as nothing.
 
 ## Using it
 
 1. Install [Keyman for Windows](https://keyman.com/windows/).
-2. Double-click `dist/new_kana.kmp` and choose Install. The package carries the New Kana font and installs it with the keyboard.
-3. Pick *New Kana (romaji)* from the Keyman menu (or the language bar) and type, for example `toukyou daigaku` and `gakkou`. If the characters show as empty boxes, install `dist/NewKana.ttf` by hand and restart the app.
+2. Double-click `dist/kangul.kmp` and choose Install. The package carries the Kangul font and installs it with the keyboard.
+3. Pick *Kangul (romaji)* from the Keyman menu (or the language bar) and type, for example `toukyou daigaku` and `gakkou`. If the characters show as empty boxes, install `dist/Kangul.ttf` by hand and restart the app.
 
 ## Alternatives considered
 

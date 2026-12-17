@@ -11,17 +11,17 @@
     <FollowKeyboardVersion/>
   </Options>
   <Info>
-    <Name URL="">New Kana (romaji)</Name>
+    <Name URL="">Kangul (romaji)</Name>
     <Copyright URL="">Script proposed by Robert T. Myers; keyboard 2026</Copyright>
-    <Author URL="">New Kana project</Author>
-    <Description URL="">Type Sino-Japanese romaji and get New Kana characters as you type. Includes the New Kana font.</Description>
+    <Author URL="">Kangul project</Author>
+    <Description URL="">Type Sino-Japanese romaji and get Kangul characters as you type. Includes the Kangul font.</Description>
   </Info>
   <Files>
     <File>
-      <Name>..\build\new_kana.kmx</Name>
+      <Name>..\build\kangul.kmx</Name>
     </File>
     <File>
-      <Name>..\..\dist\NewKana.ttf</Name>
+      <Name>..\..\dist\Kangul.ttf</Name>
     </File>
     <File>
       <Name>welcome.htm</Name>
@@ -38,13 +38,13 @@
   </Files>
   <Keyboards>
     <Keyboard>
-      <Name>New Kana (romaji)</Name>
-      <ID>new_kana</ID>
+      <Name>Kangul (romaji)</Name>
+      <ID>kangul</ID>
       <Languages>
-        <Language ID="ja">Japanese (New Kana)</Language>
+        <Language ID="ja">Japanese (Kangul)</Language>
       </Languages>
-      <DisplayFont>NewKana.ttf</DisplayFont>
-      <OSKFont>NewKana.ttf</OSKFont>
+      <DisplayFont>Kangul.ttf</DisplayFont>
+      <OSKFont>Kangul.ttf</OSKFont>
     </Keyboard>
   </Keyboards>
 </Package>

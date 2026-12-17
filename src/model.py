@@ -1,6 +1,6 @@
-"""The New Kana inventory and its composition rules, as recovered from the paper.
+"""The Kangul inventory and its composition rules, as recovered from the paper.
 
-A New Kana syllable is one tall character built from marks, in this order along
+A Kangul syllable is one tall character built from marks, in this order along
 the column (paper, pp. 10-12):
 
     [n hook]   a small cup on top of the initial, standing for a final n

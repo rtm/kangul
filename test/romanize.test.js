@@ -1,31 +1,31 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { toNewKana, explain } = require("../src/romanize.js");
+const { toKangul, explain } = require("../src/romanize.js");
 const table = require("../data/syllables.json");
 
 const cp = (s) => [...s].map((c) => c.codePointAt(0).toString(16).toUpperCase());
 
 test("code points are stable: initial index * 64 + rime index from U+E100", () => {
-  assert.deepStrictEqual(cp(toNewKana("a")), ["E100"]);
-  assert.deepStrictEqual(cp(toNewKana("ka")), ["E140"]);
-  assert.deepStrictEqual(cp(toNewKana("kou")), ["E147"]);     // ou is rime 7
-  assert.deepStrictEqual(cp(toNewKana("ko")), ["E144"]);      // o is rime 4
+  assert.deepStrictEqual(cp(toKangul("a")), ["E100"]);
+  assert.deepStrictEqual(cp(toKangul("ka")), ["E140"]);
+  assert.deepStrictEqual(cp(toKangul("kou")), ["E147"]);     // ou is rime 7
+  assert.deepStrictEqual(cp(toKangul("ko")), ["E144"]);      // o is rime 4
 });
 
 test("long vowels in any spelling are the same syllable", () => {
-  for (const s of ["kou", "koo", "kō", "kô"]) assert.deepStrictEqual(cp(toNewKana(s)), ["E147"]);
-  for (const s of ["shuu", "shū"]) assert.strictEqual(toNewKana(s).length, 1);
+  for (const s of ["kou", "koo", "kō", "kô"]) assert.deepStrictEqual(cp(toKangul(s)), ["E147"]);
+  for (const s of ["shuu", "shū"]) assert.strictEqual(toKangul(s).length, 1);
 });
 
 test("Hepburn and kunrei spellings agree", () => {
   const pairs = [["shi", "si"], ["chi", "ti"], ["tsu", "tu"], ["fu", "hu"], ["ji", "zi"],
     ["sha", "sya"], ["cha", "tya"], ["ja", "zya"], ["ja", "jya"], ["shou", "syou"]];
-  for (const [a, b] of pairs) assert.strictEqual(toNewKana(a), toNewKana(b), `${a} vs ${b}`);
+  for (const [a, b] of pairs) assert.strictEqual(toKangul(a), toKangul(b), `${a} vs ${b}`);
 });
 
 test("palatal syllables are one character", () => {
   for (const s of ["kyou", "shou", "ryoku", "juku", "byaku", "nyuu"]) {
-    assert.strictEqual(toNewKana(s).length, 1, s);
+    assert.strictEqual(toKangul(s).length, 1, s);
   }
 });
 
@@ -45,26 +45,26 @@ test("n before a vowel starts the next syllable; a vowel after a final does too"
 
 test("an apostrophe or hyphen forces a boundary", () => {
   assert.deepStrictEqual(explain("ki'chi").map((p) => p.text).filter((t) => t !== "'"), ["ki", "chi"]);
-  assert.strictEqual(toNewKana("ki'chi").length, 2);
-  assert.strictEqual(toNewKana("kichi").length, 1);
-  assert.strictEqual(toNewKana("shin-a").length, 2);
+  assert.strictEqual(toKangul("ki'chi").length, 2);
+  assert.strictEqual(toKangul("kichi").length, 1);
+  assert.strictEqual(toKangul("shin-a").length, 2);
 });
 
 test("case, spaces and punctuation", () => {
-  assert.strictEqual(toNewKana("Kou"), toNewKana("kou"));
-  assert.strictEqual(toNewKana("ka ka"), toNewKana("ka") + " " + toNewKana("ka"));
-  assert.strictEqual(toNewKana("ka。"), toNewKana("ka") + "。");
+  assert.strictEqual(toKangul("Kou"), toKangul("kou"));
+  assert.strictEqual(toKangul("ka ka"), toKangul("ka") + " " + toKangul("ka"));
+  assert.strictEqual(toKangul("ka。"), toKangul("ka") + "。");
 });
 
 test("what no rule covers is passed through, not guessed", () => {
-  assert.strictEqual(toNewKana("q"), "q");
-  assert.strictEqual(toNewKana("xyz"), "xyz");
-  assert.strictEqual(toNewKana("sshi"), "s" + toNewKana("shi"));   // a doubled consonant needs a syllable before it
+  assert.strictEqual(toKangul("q"), "q");
+  assert.strictEqual(toKangul("xyz"), "xyz");
+  assert.strictEqual(toKangul("sshi"), "s" + toKangul("shi"));   // a doubled consonant needs a syllable before it
 });
 
 test("every syllable in the table is reachable by its canonical spelling", () => {
   for (const s of table.syllables) {
-    const out = toNewKana(s.romaji);
+    const out = toKangul(s.romaji);
     assert.strictEqual(out.length, 1, `${s.romaji} -> ${out.length} chars`);
     assert.strictEqual(cp(out)[0], s.cp, s.romaji);
   }
@@ -83,7 +83,7 @@ test("no spelling points at two different syllables", () => {
 test("the sample jukugo split into the expected number of characters", () => {
   const examples = require("../data/examples.json");
   for (const e of examples) {
-    assert.strictEqual(toNewKana(e.romaji).length, e.characters, `${e.kanji} ${e.romaji}`);
+    assert.strictEqual(toKangul(e.romaji).length, e.characters, `${e.kanji} ${e.romaji}`);
   }
 });
 
@@ -98,7 +98,7 @@ test("symbols.json and the built font agree on the loose marks", () => {
 // --- the decisions in data/decisions.md ---------------------------------------------------
 
 const syl = (romaji) => table.syllables.find((s) => s.romaji === romaji);
-const one = (text) => { const out = toNewKana(text); assert.strictEqual([...out].length, 1, text); return out; };
+const one = (text) => { const out = toKangul(text); assert.strictEqual([...out].length, 1, text); return out; };
 
 test("the paper's 125 characters are all there, and nothing is called 'paper' that is not", () => {
   const counts = {};
@@ -131,8 +131,8 @@ test("decision 4: ui exists with the three blanks in Table 2 (nui, fui, mui) fil
 
 test("extension: p sounds exist for every vowel and small ya/yu/yo and do not move old code points", () => {
   for (const r of ["pa", "pi", "pu", "pe", "po", "pou", "pyaku", "pyou", "pin", "paku"]) one(r);
-  assert.strictEqual(cp(toNewKana("ba"))[0], "E440");            // nigori forms keep their place
-  assert.strictEqual(cp(toNewKana("pa"))[0], "E480");            // p is the 15th initial: E100 + 14 * 64
+  assert.strictEqual(cp(toKangul("ba"))[0], "E440");            // nigori forms keep their place
+  assert.strictEqual(cp(toKangul("pa"))[0], "E480");            // p is the 15th initial: E100 + 14 * 64
 });
 
 test("extension: wai and waku, but only those beside wa and wan", () => {
@@ -143,10 +143,10 @@ test("extension: wai and waku, but only those beside wa and wan", () => {
 test("extension: a doubled consonant is a final on the syllable before it", () => {
   const gakkou = explain("gakkou").filter((p) => p.entry);
   assert.deepStrictEqual(gakkou.map((p) => p.text), ["gak", "kou"]);
-  assert.strictEqual(toNewKana("gakkou").length, 2);
-  assert.strictEqual(toNewKana("gakkou"), toNewKana("gaqkou"));
-  assert.strictEqual(toNewKana("gakkou"), toNewKana("gaxtsukou"));
-  assert.strictEqual(toNewKana("gakkou"), toNewKana("galtukou"));
+  assert.strictEqual(toKangul("gakkou").length, 2);
+  assert.strictEqual(toKangul("gakkou"), toKangul("gaqkou"));
+  assert.strictEqual(toKangul("gakkou"), toKangul("gaxtsukou"));
+  assert.strictEqual(toKangul("gakkou"), toKangul("galtukou"));
   assert.deepStrictEqual(explain("ippon").filter((p) => p.entry).map((p) => p.text), ["ip", "pon"]);
   assert.deepStrictEqual(explain("shuppatsu").filter((p) => p.entry).map((p) => p.text), ["shup", "patsu"]);
   assert.deepStrictEqual(explain("matcha").filter((p) => p.entry).map((p) => p.text), ["mat", "cha"]);

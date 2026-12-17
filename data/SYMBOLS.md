@@ -1,4 +1,4 @@
-# New Kana: the recovered symbol set
+# Kangul: the recovered symbol set
 
 Recovered by reading the paper's glyph pages (pp. 10–12 for the definitions, pp. 14–16 for the tables) in a cleaner bilevel scan of the paper; the prose came from the University of Tokyo copy, which carries an OCR text layer. The machine-readable form is [symbols.json](symbols.json); what the paper leaves open, and the extensions added beyond it, are decided in [decisions.md](decisions.md).
 
@@ -97,4 +97,4 @@ The n hook is a cup at the top left of the initial's first stroke (cut into the 
 
 The paper draws 125 characters in Tables 1–3 (44 standard, 40 diphthong, 41 with n) and says they are "some, but not all" of what the rules give. The font fills out the grid by the same rules (455 more characters: 10 initials plus the 4 nigori forms by up to 50 rimes: vowel, vowel+n, vowel+final, small ya/yu/yo with and without final) and adds 150 for the extensions (the p row, the doubled-consonant final, *wai*, *waku*): 730 characters in all. `data/syllables.json` lists each, with its spelling and whether it comes from the paper, its rules, or an extension.
 
-Coverage against a list of on'yomi readings: all 307 distinct readings (2,356 kanji readings) are a single New Kana character; without the extensions, 296 of 307 were.
+Coverage against a list of on'yomi readings: all 307 distinct readings (2,356 kanji readings) are a single Kangul character; without the extensions, 296 of 307 were.

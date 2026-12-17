@@ -19,5 +19,5 @@ for (const [r, n] of counts) {
   const parts = explain(r).filter((p) => p.entry);
   if (parts.length === 1 && parts[0].text === r) { ok++; okReadings += n; } else missing.push([r, n]);
 }
-console.log(`${ok} of ${counts.size} distinct readings (${okReadings} of ${total} kanji readings) are one New Kana character`);
+console.log(`${ok} of ${counts.size} distinct readings (${okReadings} of ${total} kanji readings) are one Kangul character`);
 console.log("not covered:", missing.sort((a, b) => b[1] - a[1]).map(([r, n]) => `${r}(${n})`).join(" "));

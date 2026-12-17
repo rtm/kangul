@@ -1,4 +1,4 @@
-"""Stroke geometry for the New Kana marks, traced by eye from the paper's figures.
+"""Stroke geometry for the Kangul marks, traced by eye from the paper's figures.
 
 Coordinates are in "page pixels": the 260 dpi crops of Figs. 2-9 and Tables 1-3,
 where one whole character (initial stem plus vowel) is about 145 px tall. x runs

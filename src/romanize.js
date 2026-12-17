@@ -1,11 +1,11 @@
-// Romanized Japanese (Sino-Japanese readings) → Private Use Area text for the New Kana font.
+// Romanized Japanese (Sino-Japanese readings) → Private Use Area text for the Kangul font.
 // Works as a CommonJS module (tests) and as a plain browser script (file:// pages), where it
-// reads the table that the font build emits as window.NEWKANA_TABLE.
+// reads the table that the font build emits as window.KANGUL_TABLE.
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
     module.exports = factory(require("../data/syllables.json"));
   } else {
-    root.NewKana = factory(root.NEWKANA_TABLE);
+    root.Kangul = factory(root.KANGUL_TABLE);
   }
 })(typeof self !== "undefined" ? self : this, function (table) {
   // The doubled-consonant final (an extension; see data/decisions.md) can be typed three ways: "gaq" or
@@ -93,11 +93,11 @@
     return out;
   }
 
-  function toNewKana(text) {
+  function toKangul(text) {
     return explain(text)
       .map((p) => (p.entry ? p.entry.char : p.literal && (p.text === "'" || p.text === "-") ? "" : p.text))
       .join("");
   }
 
-  return { toNewKana, explain, spellings };
+  return { toKangul, explain, spellings };
 });

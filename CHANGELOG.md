@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- The project is now **Kangul**; the paper calls the script New Kana. The font is `Kangul.ttf` (family *Kangul*), the keyboard is *Kangul (romaji)* in `dist/kangul.kmp`, and the script and style files are renamed to match. Code points are unchanged, so existing text shows correctly in the new font. If you installed the New Kana font or keyboard, remove it and install the new one.
+
 ## 0.3.0
 
 - *a* and *uu* (and the *u* built on it) redrawn to Fig. 4: *a* is a single bowl with a tick and a tail, and the *uu* stem curls round into its bar instead of crossing a separate oval.

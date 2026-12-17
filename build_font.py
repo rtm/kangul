@@ -1,9 +1,9 @@
-"""Build the New Kana font from the stroke definitions in src/glyphs.py.
+"""Build the Kangul font from the stroke definitions in src/glyphs.py.
 
 Outputs:
-  dist/NewKana.ttf         the font (Private Use Area, see below)
-  dist/newkana-font.css    the font as a data URI, so file:// pages can load it
-  dist/newkana.js          the syllable table for the browser (window.NEWKANA_TABLE)
+  dist/Kangul.ttf         the font (Private Use Area, see below)
+  dist/kangul-font.css    the font as a data URI, so file:// pages can load it
+  dist/kangul.js          the syllable table for the browser (window.KANGUL_TABLE)
   data/syllables.json      the same table, for people and other tools
 
 Code points: loose marks U+E000-E04x, syllables U+E100 + 64 * initial + rime
@@ -29,7 +29,7 @@ from shapely.ops import unary_union                    # noqa: E402
 import glyphs as G                                     # noqa: E402
 import model as M                                      # noqa: E402
 
-VERSION = "0.3"
+VERSION = "0.4"
 UPM = 1000
 K = 3.4              # font units per page pixel
 STEM_X = 370         # x of the stem
@@ -189,9 +189,9 @@ def build():
     glyf = fb.font["glyf"]
     fb.setupHorizontalMetrics({name: (adv, getattr(glyf[name], "xMin", 0)) for name, (_, adv) in glyphs.items()})
     fb.setupHorizontalHeader(ascent=950, descent=-100)
-    fb.setupNameTable({"familyName": "New Kana", "styleName": "Regular",
-                       "fullName": "New Kana Regular", "psName": "NewKana-Regular",
-                       "uniqueFontIdentifier": "NewKana-Regular-" + VERSION,
+    fb.setupNameTable({"familyName": "Kangul", "styleName": "Regular",
+                       "fullName": "Kangul Regular", "psName": "Kangul-Regular",
+                       "uniqueFontIdentifier": "Kangul-Regular-" + VERSION,
                        "version": "Version " + VERSION,
                        "copyright": "Copyright (c) 2026, Robert T. Myers. Script designed by Robert T. Myers.",
                        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1. "
@@ -203,11 +203,11 @@ def build():
 
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
-    ttf = dist / "NewKana.ttf"
+    ttf = dist / "Kangul.ttf"
     fb.save(str(ttf))
     data = base64.b64encode(ttf.read_bytes()).decode("ascii")
-    (dist / "newkana-font.css").write_text(
-        "@font-face { font-family: 'New Kana'; "
+    (dist / "kangul-font.css").write_text(
+        "@font-face { font-family: 'Kangul'; "
         f"src: url(data:font/ttf;base64,{data}) format('truetype'); }}\n", encoding="utf-8", newline="\n")
 
     table = {"syllables": [{"romaji": s["romaji"], "aliases": s["aliases"], "initial": s["initial"],
@@ -219,10 +219,10 @@ def build():
                                                   encoding="utf-8", newline="\n")
     examples = json.loads((ROOT / "data" / "examples.json").read_text(encoding="utf-8"))
     symbols = json.loads((ROOT / "data" / "symbols.json").read_text(encoding="utf-8"))
-    (dist / "newkana.js").write_text(
-        "window.NEWKANA_TABLE = " + json.dumps(table, ensure_ascii=False) + ";\n"
-        "window.NEWKANA_EXAMPLES = " + json.dumps(examples, ensure_ascii=False) + ";\n"
-        "window.NEWKANA_SYMBOLS = " + json.dumps(symbols, ensure_ascii=False) + ";\n",
+    (dist / "kangul.js").write_text(
+        "window.KANGUL_TABLE = " + json.dumps(table, ensure_ascii=False) + ";\n"
+        "window.KANGUL_EXAMPLES = " + json.dumps(examples, ensure_ascii=False) + ";\n"
+        "window.KANGUL_SYMBOLS = " + json.dumps(symbols, ensure_ascii=False) + ";\n",
         encoding="utf-8", newline="\n")
     print(f"wrote {ttf} ({ttf.stat().st_size} bytes, {len(order)} glyphs)")
 

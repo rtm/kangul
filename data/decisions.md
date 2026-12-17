@@ -94,7 +94,7 @@ The W mark carries its own *a*, and the paper shows *wa* and *wan* only. Kanji r
 - **Lengthened *a*, *i*, *e*:** the paper has no mark; *aa*, *ii*, *ee* do not occur in Sino-Japanese.
 - **Punctuation, digits, Latin text:** pass through unchanged.
 
-Coverage against a list of on'yomi readings: 307 of 307 distinct readings (2,356 of 2,356 kanji readings) are a single New Kana character (measured with `scripts/coverage.js`).
+Coverage against a list of on'yomi readings: 307 of 307 distinct readings (2,356 of 2,356 kanji readings) are a single Kangul character (measured with `scripts/coverage.js`).
 
 ## Still drawn by eye
 
