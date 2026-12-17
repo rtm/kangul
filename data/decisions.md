@@ -65,7 +65,7 @@ E1–E3 are settled as drawn, shapes included.
 
 A final (*ku*, *ki*, *tsu*, *chi*), or an old long vowel, can be cut short before *k*, *s*, *t* or *p*: *gakkou*, *ippon*, *zasshi*, *juppun*.
 
-**Decision:** the syllable keeps its full spelling, so that the word for study is always *gaku*, and a **loop** shows that it is cut short: the ending's last stroke carries on round without the pen lifting. A stroke arriving along the top curls down and around; one along the bottom curls up and around. On *ku* the loop is at the tip of the arm. In text it is the syllable followed by one mark, U+E035, and the font draws the two as one, so no syllable code points are needed for it.
+**Decision:** the syllable keeps its full spelling, so that the word for study is always *gaku*, and a **loop** shows that it is cut short: the ending's last stroke carries on round without the pen lifting. A stroke arriving along the top curls down and around; one along the bottom curls up and around. On *ku* the loop is at the tip of the arm. In text it is the syllable followed by one mark, U+E035, and the font draws the two as one, so no syllable code points are needed for it. Characters are never joined to one another; the loop belongs to the syllable it is on.
 
 Typing: the full syllable and `q` or `xtsu` (`gakuqkou`). The usual doubled letter (`gakkou`) does not say which ending was clipped, so the common one is taken: *ichi* and *nichi*, *hatsu*, *ki* after *e* (*seki*), otherwise *ku* before *k* and *tsu* before *s*, *t* and *p*.
 
