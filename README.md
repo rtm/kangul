@@ -12,6 +12,7 @@ Each character is one Sino-Japanese syllable, written top to bottom: an initial,
 | `specimen/index.html` | The marks, how a syllable is built, the full chart, sample jukugo. |
 | `ime/index.html` | Type romaji, see Kangul, copy the text. Horizontal and vertical layouts. |
 | `keyboard/` | A Keyman keyboard for typing Kangul into any app. `dist/kangul.kmp` is the installable package. |
+| `dist/kangul-ime.txt` | A Microsoft IME user dictionary, so that Japanese input offers the Kangul spelling as a conversion candidate. Made from `data/ime-words.tsv` by `scripts/ime_dictionary.js`. |
 | `data/` | The recovered symbol set (`SYMBOLS.md`, `symbols.json`), every syllable and its spelling (`syllables.json`), and [`decisions.md`](data/decisions.md): how each question the paper leaves open was settled. |
 
 Both pages open straight from disk; no server needed.
