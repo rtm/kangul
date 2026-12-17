@@ -19,7 +19,6 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from fontTools.feaLib.builder import addOpenTypeFeaturesFromString  # noqa: E402
 from fontTools.fontBuilder import FontBuilder          # noqa: E402
 from fontTools.pens.ttGlyphPen import TTGlyphPen       # noqa: E402
 from shapely.affinity import translate                 # noqa: E402
@@ -35,7 +34,7 @@ UPM = 1000
 K = 5.0              # font units per page pixel: a character stands as tall as the kanji beside it
 STEM_X = 370         # x of the stem
 TOP_Y = 750          # y of the top of the stem
-STROKE = 46          # pen width, to sit with the weight of Japanese body text
+STROKE = 60          # pen width: matches the hiragana beside it (measured 4.4 px against 3.0 at 46)
 STEP = 8             # font units between the pen's positions when drawing a stroke
 DISC = [(math.cos(math.tau * i / 32), math.sin(math.tau * i / 32)) for i in range(32)]
 ADVANCE = 1000       # .notdef; letters get their own width, see advance()
@@ -165,8 +164,8 @@ def advance(geom):
     return round(geom.bounds[0] + geom.bounds[2])
 
 
-def syllable_geometry(initial, rime, clipped=False):
-    return seat(outline(place(G.syllable_lines(initial, rime, clipped))))
+def syllable_geometry(initial, rime):
+    return seat(outline(place(G.syllable_lines(initial, rime))))
 
 
 # --- loose marks ---------------------------------------------------------------------
@@ -190,7 +189,6 @@ def loose_marks():
         out.append((f"vowel-{v.lower()}", 0xE020 + i, G.vowel_strokes(G.VOWEL_MARKS[v]())))
     for i, f in enumerate(["i", "ku", "ki", "tsu", "chi"]):
         out.append((f"final-{f}", 0xE030 + i, G.final_mark(f)))
-    out.append(("little-tsu", M.TSU_MARK, G.tsu_mark()))
     out.append(("n-hook", 0xE040, [G.free_cup(0, 0)]))
     out.append(("nigori", 0xE041, G.NIGORI_DOTS))
     out.append(("handakuten", 0xE042, G.HANDAKUTEN))
@@ -209,18 +207,6 @@ def build():
         glyphs[name] = (geom, advance(geom))
         cmap[s["cp"]] = name
         boxes.append((geom.bounds, s["romaji"]))
-    # A clipped syllable is two characters in the text (the syllable, then the loop mark), drawn as one:
-    # the syllable with its last stroke carried round.
-    ligatures = []
-    for s in syl:
-        if not s.get("tsu"):
-            continue
-        rime = next(r for r in M.RIMES if r.key == s["rime"])
-        name = f"uni{s['cp']:04X}.tsu"
-        geom = syllable_geometry(s["initial"], rime, clipped=True)
-        glyphs[name] = (geom, advance(geom))
-        ligatures.append(f"    sub uni{s['cp']:04X} uni{M.TSU_MARK:04X} by {name};")
-        boxes.append((geom.bounds, s["romaji"] + "q"))
     for label, cp, lines in loose_marks():
         name = f"uni{cp:04X}"
         geom = seat(outline(place(lines)))
@@ -255,8 +241,6 @@ def build():
     fb.setupOS2(sTypoAscender=920, sTypoDescender=-200, usWinAscent=920, usWinDescent=200,
                 ulCodePageRange1=1)
     fb.setupPost()
-    addOpenTypeFeaturesFromString(fb.font, "languagesystem DFLT dflt;\nlanguagesystem latn dflt;\n"
-                                  "feature ccmp {\n" + "\n".join(ligatures) + "\n} ccmp;\n")
 
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
@@ -270,12 +254,10 @@ def build():
     def row(s):
         out = {k: s[k] for k in ("romaji", "aliases", "initial", "rime", "source")}
         out["cp"] = f"{s['cp']:04X}"
-        if s.get("tsu"):
-            out["tsu"] = True
         return out
 
     table = {"syllables": [row(s) for s in syl],
-             "tsu": {"mark": f"{M.TSU_MARK:04X}", "spellings": M.TSU_SPELLINGS, "doubles": M.DOUBLING},
+             "doubling": M.DOUBLING,
              "marks": {label: f"{cp:04X}" for label, cp, _ in loose_marks()}}
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "syllables.json").write_text(json.dumps(table, ensure_ascii=False, indent=1) + "\n",

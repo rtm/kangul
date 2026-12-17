@@ -56,11 +56,8 @@
     "initials": [
       {"id": "p", "sound": "p", "shape": "h plus a small circle where the nigori ticks go (handakuten)", "pua": "E00E"}
     ],
-    "finals": [
-      {"id": "tsu-small", "sound": "little tsu", "shape": "a loop that the vowel mark's last stroke carries on into", "pua": "E035"}
-    ],
     "handakuten": {"shape": "a small circle at the upper right of the stem, in the nigori position", "pua": "E042", "applies_to": ["h"]},
-    "syllables": "p row (pa, pi, pu, pe, po, pya...); wai and waku. The little tsu adds no characters: it is a mark typed after a short syllable (ga, ju, i)."
+    "syllables": "p row (pa, pi, pu, pe, po, pya...); wai and waku. The little tsu: a short syllable (ga, ju, i) with a loop where the vowel mark's last stroke ends, a character of its own (gaq)."
   },
   "rules": [
     "Initial first, then the vowel mark leading straight down from the initial's stem; final marks come after the vowel; the n hook goes on top (p. 11).",

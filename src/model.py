@@ -24,9 +24,10 @@ BASE_MARK = {**NIGORI, **SEMIVOICED}                    # modified initial -> th
 DIACRITIC = {**{i: "nigori" for i in NIGORI}, **{i: "handakuten" for i in SEMIVOICED}}
 PALATALIZABLE = set("k s t n h m r g z b p".split())   # the small ya/yu/yo can follow these
 FINALS = ["ku", "ki", "tsu", "chi"]                     # consonant finals (paper's Fig. 9, less the plain i)
-# Extension: the little tsu. A loop mark follows the short syllable as it is said (ga in gakkou).
-TSU_MARK = 0xE035
-TSU_SPELLINGS = ["q", "xtsu", "xtu", "ltsu", "ltu"]     # typed after the syllable: gaqkou, ixtsupon
+# Extension: the little tsu. A short syllable, as it is said (ga in gakkou), gets a loop and is a character of
+# its own, "gaq".
+TSU = "q"
+SMALL_TSU = ["xtsu", "xtu", "ltsu", "ltu"]              # how IME romaji types a small tsu
 DOUBLING = "kstp"                                       # typed twice, these put a little tsu first (gakkou)
 VOWELS = ["a", "i", "u", "e", "o"]
 
@@ -39,6 +40,7 @@ class Rime:
     palatal: bool = False
     final: str = ""   # "", "i", "ku", "ki", "tsu", "chi"
     n: bool = False
+    tsu: bool = False   # a little tsu: the vowel mark's last stroke carried round in a loop
 
 
 def _rimes():
@@ -68,10 +70,16 @@ def _rimes():
     # Small ya/yu/yo with terminal n (jun, shun). The paper rules out n after the *initial* y and
     # does not mention this case; the n hook turns the yu mark into yuu, as it does for plain u.
     rimes.append(Rime("yun", "UU", palatal=True, n=True))
+    # Extension: the little tsu, on a short syllable (a vowel, or small ya/yu/yo, with nothing after it).
+    # Appended last so that the paper's rimes keep their code points.
+    for v in VOWELS:
+        rimes.append(Rime(v + TSU, v.upper(), tsu=True))
+    for v in "auo":
+        rimes.append(Rime("y" + v + TSU, v.upper(), palatal=True, tsu=True))
     return rimes
 
 
-RIMES = _rimes()            # slots 50-57 held a doubled-consonant final in 0.4; don't reuse them lightly
+RIMES = _rimes()
 RIME_INDEX = {r.key: i for i, r in enumerate(RIMES)}
 assert len(RIMES) <= 64, "the code point scheme gives each initial 64 slots"
 
@@ -84,7 +92,7 @@ def legal(initial, rime):
     if initial == "w":
         return rime.key in ("a", "an", "ai", "aku")          # the paper shows wa and wan; wai and waku are an extension
     if initial == "y":
-        return rime.key in ("a", "u", "o", "uu", "ou", "ui", "aku", "oku")
+        return rime.key in ("a", "u", "o", "uu", "ou", "ui", "aku", "oku", "aq", "uq", "oq")
     if rime.palatal:
         return initial in PALATALIZABLE
     return True
@@ -97,7 +105,7 @@ PAPER_ROWS = ["", "k", "s", "t", "n", "h", "m", "r", "y", "w"]
 def source(initial, rime):
     """Where a syllable comes from: "paper" (drawn in Tables 1-3), "rules" (follows from the paper's
     rules but is not drawn there) or "extension" (needs something the paper does not define)."""
-    if initial == "p" or (initial == "w" and rime.key in ("ai", "aku")):
+    if initial == "p" or rime.tsu or (initial == "w" and rime.key in ("ai", "aku")):
         return "extension"
     drawn = (initial in PAPER_ROWS and rime.key in PAPER_COLUMNS and legal(initial, rime)
              and not (initial in ("n", "h", "m") and rime.key == "ui"))     # Table 2 leaves these three blank
@@ -142,12 +150,11 @@ def spellings(initial, rime):
     for src, extra in (("ou", ["oo", "ō", "ô"]), ("uu", ["ū", "û"])):
         if canon.endswith(src):
             aliases += [canon[:-2] + e for e in extra]
+    # The little tsu is also typed as in IME romaji (gaxtsu); doubling the next consonant (gakkou) is handled
+    # by the romanizer, which can look ahead.
+    if rime.tsu:
+        aliases += [stem[:-1] + small for stem in (canon, *aliases) for small in SMALL_TSU]
     return canon, aliases
-
-
-def takes_tsu(initial, rime):
-    """Can a little tsu follow? Only a short syllable: a vowel or small ya/yu/yo with nothing after it."""
-    return initial != "w" and rime.key in ("a", "i", "u", "e", "o", "ya", "yu", "yo")
 
 
 def codepoint(initial, rime):
@@ -162,11 +169,8 @@ def syllables():
             if not legal(ini, rime):
                 continue
             canon, aliases = spellings(ini, rime)
-            entry = {"initial": ini, "rime": rime.key, "romaji": canon, "aliases": aliases,
-                     "cp": codepoint(ini, rime), "source": source(ini, rime)}
-            if takes_tsu(ini, rime):
-                entry["tsu"] = True
-            out.append(entry)
+            out.append({"initial": ini, "rime": rime.key, "romaji": canon, "aliases": aliases,
+                        "cp": codepoint(ini, rime), "source": source(ini, rime)})
     return out
 
 

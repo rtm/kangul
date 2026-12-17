@@ -91,7 +91,7 @@ test("symbols.json and the built font agree on the loose marks", () => {
   const symbols = require("../data/symbols.json");
   const ext = symbols.extensions;
   const listed = [...symbols.initials, ...symbols.vowels, ...symbols.palatal_vowels, ...symbols.finals,
-    symbols.n_hook, symbols.nigori, ...ext.initials, ...ext.finals, ext.handakuten].map((m) => m.pua).sort();
+    symbols.n_hook, symbols.nigori, ...ext.initials, ext.handakuten].map((m) => m.pua).sort();
   assert.deepStrictEqual(Object.values(table.marks).sort(), listed);
 });
 
@@ -140,29 +140,16 @@ test("extension: wai and waku, but only those beside wa and wan", () => {
   assert.ok(!syl("wi") && !syl("wou") && !syl("watsu"));
 });
 
-test("extension: the little tsu is a loop mark after the short syllable", () => {
-  const mark = String.fromCodePoint(0xE035);
-  assert.strictEqual(toKangul("gakkou"), toKangul("ga") + mark + toKangul("kou"));
+test("extension: a doubled consonant is a final on the syllable before it", () => {
+  const gakkou = explain("gakkou").filter((p) => p.entry);
+  assert.deepStrictEqual(gakkou.map((p) => p.text), ["gak", "kou"]);
+  assert.strictEqual(toKangul("gakkou").length, 2);
   assert.strictEqual(toKangul("gakkou"), toKangul("gaqkou"));
   assert.strictEqual(toKangul("gakkou"), toKangul("gaxtsukou"));
   assert.strictEqual(toKangul("gakkou"), toKangul("galtukou"));
   assert.deepStrictEqual(explain("ippon").filter((p) => p.entry).map((p) => p.text), ["ip", "pon"]);
+  assert.deepStrictEqual(explain("shuppatsu").filter((p) => p.entry).map((p) => p.text), ["shup", "patsu"]);
   assert.deepStrictEqual(explain("matcha").filter((p) => p.entry).map((p) => p.text), ["mat", "cha"]);
-});
-
-test("a doubled consonant keeps the syllable as it is said", () => {
-  const mark = String.fromCodePoint(0xE035);
-  for (const [typed, said, next] of [["juppon", "ju", "pon"], ["gasshou", "ga", "shou"], ["happi", "ha", "pi"],
-    ["ippon", "i", "pon"], ["nikki", "ni", "ki"], ["sekki", "se", "ki"], ["zasshi", "za", "shi"],
-    ["shuppatsu", "shu", "patsu"], ["hyakka", "hya", "ka"]]) {
-    assert.strictEqual(toKangul(typed), toKangul(said) + mark + toKangul(next), typed);
-  }
-});
-
-test("only a short syllable takes the little tsu", () => {
-  const mark = String.fromCodePoint(0xE035);
-  // juuq still converts, as ju + u with the loop; what it must not give is juu with the loop
-  for (const full of ["juu", "gou", "kyou", "gaku"]) assert.notStrictEqual(toKangul(full + "q"), toKangul(full) + mark, full);
 });
 
 test("a doubled letter only counts as a doubled consonant when the same consonant follows", () => {
@@ -174,5 +161,5 @@ test("a doubled letter only counts as a doubled consonant when the same consonan
 });
 
 test("every on'yomi reading that the paper's rules leave out is now one character", () => {
-  for (const r of ["pa", "wai", "waku"]) one(r);
+  for (const r of ["gaxtsu", "kaxtsu", "jixtsu", "saxtsu", "naxtsu", "haxtsu", "hoxtsu", "boxtsu", "pa", "wai", "waku"]) one(r);
 });

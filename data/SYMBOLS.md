@@ -79,10 +79,9 @@ Fig. 9 draws each final with a dotted lead-in; in Table 2's *ai* and *ui* the le
 | Mark | Sound | Shape | PUA |
 |---|---|---|---|
 | P | *p* | H plus a small circle in the nigori position (handakuten) | U+E00E |
-| loop | little tsu | the vowel mark's last stroke carries on round in a loop | U+E035 |
 | handakuten | the circle itself | | U+E042 |
 
-*wai* and *waku* (W plus ..I and ..KU) are also extensions. See [decisions.md](decisions.md).
+*wai* and *waku* (W plus ..I and ..KU) are also extensions, and so is the little tsu: a short syllable (*ga*, *ju*, *i*) whose vowel mark's last stroke carries on round in a loop. It is a character of its own (*gaq*), not a mark. See [decisions.md](decisions.md).
 
 The n hook is a cup at the top left of the initial's first stroke (cut into the bar on s and r, standing free beside the left stem of h). It replaces any other final, and with *uu*, *ei*, *ou* it also removes the lengthening, so *un*, *en*, *on* are written on the UU, EI, OU marks (p. 12). Nothing beginning with *y* takes it.
 

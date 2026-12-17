@@ -360,8 +360,8 @@ def final_after(name, vowel):
 
 # --- the little tsu (extension) ----------------------------------------------------------
 #
-# A syllable is written as it is said (ga in gakkou), and the small tsu after it is a loop: the vowel
-# mark's last stroke carries on round, without the pen lifting.
+# A syllable is written as it is said (ga in gakkou), and the small tsu is a loop on it: the vowel
+# mark's last stroke carries on round, without the pen lifting. The loop is part of the character.
 
 CURL_RADIUS = 15
 
@@ -391,18 +391,11 @@ def curl_vowel(rime, vowel, lines):
     # the mark is its own stroke after the stem (a, e, ya) or the stem carried on (i, u, o, yu, yo)
     stroke = lines[1] if vowel["lines"] else lines[0]
     # i ends going up and ya along the top: both turn clockwise. The rest end low and turn up and around.
-    curl(stroke, over_the_top=rime.key in ("i", "ya"))
+    curl(stroke, over_the_top=rime.key[:-1] in ("i", "ya"))
 
 
-def tsu_mark():
-    """The loop on its own, at the end of a short stroke."""
-    stroke = pen((0, 130), ((5, 130), (9, 130), (14, 130)))
-    curl(stroke, over_the_top=False)
-    return [stroke]
-
-
-def syllable_lines(initial, rime, clipped=False):
-    """All strokes of one syllable in page pixels; `clipped` adds the little tsu's loop."""
+def syllable_lines(initial, rime):
+    """All strokes of one syllable in page pixels."""
     from model import BASE_MARK, DIACRITIC
     base = BASE_MARK.get(initial, initial)
     if initial == "w":
@@ -441,6 +434,6 @@ def syllable_lines(initial, rime, clipped=False):
         lines.append(cup(*N_CUP[base]))
     if rime.final:
         lines += final_after(rime.final, v)
-    if clipped:
+    if rime.tsu:
         curl_vowel(rime, v, lines)
     return lines

@@ -8,29 +8,29 @@
     root.Kangul = factory(root.KANGUL_TABLE);
   }
 })(typeof self !== "undefined" ? self : this, function (table) {
-  // The little tsu (an extension; see data/decisions.md) is a loop mark after a short syllable: ga + mark.
-  // Type it by doubling the next consonant (gak|kou), or with q or xtsu (gaqkou). A doubled consonant is a
-  // spelling only when the next letter is that consonant, hence the `double` test.
-  const mark = String.fromCodePoint(parseInt(table.tsu.mark, 16));
-  const char = (cp) => String.fromCodePoint(parseInt(cp, 16));
+  // The doubled-consonant final (an extension; see data/decisions.md) can be typed three ways: "gaq" or
+  // "gaxtsu" like any spelling, or by doubling the consonant that follows, "gak|kou". The last one is a
+  // spelling that is only valid when the next letter is the same consonant, so it carries a `double` test.
+  const DOUBLING = table.doubling;
   const doubles = (c, next, afterNext) => next === c || (c === "t" && next === "c" && afterNext === "h");
 
   // spelling → { char, romaji, vowelInitial, endsInN, double? }
   const spellings = new Map();
   let longest = 1;
-  const add = (spelling, entry) => {
-    spellings.set(spelling, entry);
-    longest = Math.max(longest, spelling.length);
-  };
   for (const s of table.syllables) {
-    const entry = { char: char(s.cp), romaji: s.romaji, vowelInitial: s.initial === "",
+    const entry = { char: String.fromCodePoint(parseInt(s.cp, 16)), romaji: s.romaji, vowelInitial: s.initial === "",
                     endsInN: s.rime.endsWith("n") };
     for (const sp of [s.romaji, ...s.aliases]) {
-      add(sp, entry);
-      if (!s.tsu) continue;
-      const cut = { ...entry, char: entry.char + mark, romaji: s.romaji + "q" };
-      for (const t of table.tsu.spellings) add(sp + t, cut);
-      for (const c of table.tsu.doubles) add(sp + c, { ...cut, double: c });
+      spellings.set(sp, entry);
+      longest = Math.max(longest, sp.length);
+    }
+    if (s.rime.endsWith("q")) {
+      for (const sp of [s.romaji, ...s.aliases].filter((x) => x.endsWith("q"))) {
+        for (const c of DOUBLING) {
+          spellings.set(sp.slice(0, -1) + c, { ...entry, double: c });
+          longest = Math.max(longest, sp.length);
+        }
+      }
     }
   }
 

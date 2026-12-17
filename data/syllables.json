@@ -6,8 +6,7 @@
    "initial": "",
    "rime": "a",
    "source": "paper",
-   "cp": "E100",
-   "tsu": true
+   "cp": "E100"
   },
   {
    "romaji": "i",
@@ -15,8 +14,7 @@
    "initial": "",
    "rime": "i",
    "source": "paper",
-   "cp": "E101",
-   "tsu": true
+   "cp": "E101"
   },
   {
    "romaji": "u",
@@ -24,8 +22,7 @@
    "initial": "",
    "rime": "u",
    "source": "paper",
-   "cp": "E102",
-   "tsu": true
+   "cp": "E102"
   },
   {
    "romaji": "e",
@@ -33,8 +30,7 @@
    "initial": "",
    "rime": "e",
    "source": "paper",
-   "cp": "E103",
-   "tsu": true
+   "cp": "E103"
   },
   {
    "romaji": "o",
@@ -42,8 +38,7 @@
    "initial": "",
    "rime": "o",
    "source": "paper",
-   "cp": "E104",
-   "tsu": true
+   "cp": "E104"
   },
   {
    "romaji": "uu",
@@ -293,13 +288,77 @@
    "cp": "E122"
   },
   {
+   "romaji": "aq",
+   "aliases": [
+    "axtsu",
+    "axtu",
+    "altsu",
+    "altu"
+   ],
+   "initial": "",
+   "rime": "aq",
+   "source": "extension",
+   "cp": "E132"
+  },
+  {
+   "romaji": "iq",
+   "aliases": [
+    "ixtsu",
+    "ixtu",
+    "iltsu",
+    "iltu"
+   ],
+   "initial": "",
+   "rime": "iq",
+   "source": "extension",
+   "cp": "E133"
+  },
+  {
+   "romaji": "uq",
+   "aliases": [
+    "uxtsu",
+    "uxtu",
+    "ultsu",
+    "ultu"
+   ],
+   "initial": "",
+   "rime": "uq",
+   "source": "extension",
+   "cp": "E134"
+  },
+  {
+   "romaji": "eq",
+   "aliases": [
+    "extsu",
+    "extu",
+    "eltsu",
+    "eltu"
+   ],
+   "initial": "",
+   "rime": "eq",
+   "source": "extension",
+   "cp": "E135"
+  },
+  {
+   "romaji": "oq",
+   "aliases": [
+    "oxtsu",
+    "oxtu",
+    "oltsu",
+    "oltu"
+   ],
+   "initial": "",
+   "rime": "oq",
+   "source": "extension",
+   "cp": "E136"
+  },
+  {
    "romaji": "ka",
    "aliases": [],
    "initial": "k",
    "rime": "a",
    "source": "paper",
-   "cp": "E140",
-   "tsu": true
+   "cp": "E140"
   },
   {
    "romaji": "ki",
@@ -307,8 +366,7 @@
    "initial": "k",
    "rime": "i",
    "source": "paper",
-   "cp": "E141",
-   "tsu": true
+   "cp": "E141"
   },
   {
    "romaji": "ku",
@@ -316,8 +374,7 @@
    "initial": "k",
    "rime": "u",
    "source": "paper",
-   "cp": "E142",
-   "tsu": true
+   "cp": "E142"
   },
   {
    "romaji": "ke",
@@ -325,8 +382,7 @@
    "initial": "k",
    "rime": "e",
    "source": "paper",
-   "cp": "E143",
-   "tsu": true
+   "cp": "E143"
   },
   {
    "romaji": "ko",
@@ -334,8 +390,7 @@
    "initial": "k",
    "rime": "o",
    "source": "paper",
-   "cp": "E144",
-   "tsu": true
+   "cp": "E144"
   },
   {
    "romaji": "kuu",
@@ -590,8 +645,7 @@
    "initial": "k",
    "rime": "ya",
    "source": "rules",
-   "cp": "E163",
-   "tsu": true
+   "cp": "E163"
   },
   {
    "romaji": "kyu",
@@ -599,8 +653,7 @@
    "initial": "k",
    "rime": "yu",
    "source": "rules",
-   "cp": "E164",
-   "tsu": true
+   "cp": "E164"
   },
   {
    "romaji": "kyo",
@@ -608,8 +661,7 @@
    "initial": "k",
    "rime": "yo",
    "source": "rules",
-   "cp": "E165",
-   "tsu": true
+   "cp": "E165"
   },
   {
    "romaji": "kyuu",
@@ -715,13 +767,116 @@
    "cp": "E171"
   },
   {
+   "romaji": "kaq",
+   "aliases": [
+    "kaxtsu",
+    "kaxtu",
+    "kaltsu",
+    "kaltu"
+   ],
+   "initial": "k",
+   "rime": "aq",
+   "source": "extension",
+   "cp": "E172"
+  },
+  {
+   "romaji": "kiq",
+   "aliases": [
+    "kixtsu",
+    "kixtu",
+    "kiltsu",
+    "kiltu"
+   ],
+   "initial": "k",
+   "rime": "iq",
+   "source": "extension",
+   "cp": "E173"
+  },
+  {
+   "romaji": "kuq",
+   "aliases": [
+    "kuxtsu",
+    "kuxtu",
+    "kultsu",
+    "kultu"
+   ],
+   "initial": "k",
+   "rime": "uq",
+   "source": "extension",
+   "cp": "E174"
+  },
+  {
+   "romaji": "keq",
+   "aliases": [
+    "kextsu",
+    "kextu",
+    "keltsu",
+    "keltu"
+   ],
+   "initial": "k",
+   "rime": "eq",
+   "source": "extension",
+   "cp": "E175"
+  },
+  {
+   "romaji": "koq",
+   "aliases": [
+    "koxtsu",
+    "koxtu",
+    "koltsu",
+    "koltu"
+   ],
+   "initial": "k",
+   "rime": "oq",
+   "source": "extension",
+   "cp": "E176"
+  },
+  {
+   "romaji": "kyaq",
+   "aliases": [
+    "kyaxtsu",
+    "kyaxtu",
+    "kyaltsu",
+    "kyaltu"
+   ],
+   "initial": "k",
+   "rime": "yaq",
+   "source": "extension",
+   "cp": "E177"
+  },
+  {
+   "romaji": "kyuq",
+   "aliases": [
+    "kyuxtsu",
+    "kyuxtu",
+    "kyultsu",
+    "kyultu"
+   ],
+   "initial": "k",
+   "rime": "yuq",
+   "source": "extension",
+   "cp": "E178"
+  },
+  {
+   "romaji": "kyoq",
+   "aliases": [
+    "kyoxtsu",
+    "kyoxtu",
+    "kyoltsu",
+    "kyoltu"
+   ],
+   "initial": "k",
+   "rime": "yoq",
+   "source": "extension",
+   "cp": "E179"
+  },
+  {
    "romaji": "sa",
    "aliases": [],
    "initial": "s",
    "rime": "a",
    "source": "paper",
-   "cp": "E180",
-   "tsu": true
+   "cp": "E180"
   },
   {
    "romaji": "shi",
@@ -731,8 +886,7 @@
    "initial": "s",
    "rime": "i",
    "source": "paper",
-   "cp": "E181",
-   "tsu": true
+   "cp": "E181"
   },
   {
    "romaji": "su",
@@ -740,8 +894,7 @@
    "initial": "s",
    "rime": "u",
    "source": "paper",
-   "cp": "E182",
-   "tsu": true
+   "cp": "E182"
   },
   {
    "romaji": "se",
@@ -749,8 +902,7 @@
    "initial": "s",
    "rime": "e",
    "source": "paper",
-   "cp": "E183",
-   "tsu": true
+   "cp": "E183"
   },
   {
    "romaji": "so",
@@ -758,8 +910,7 @@
    "initial": "s",
    "rime": "o",
    "source": "paper",
-   "cp": "E184",
-   "tsu": true
+   "cp": "E184"
   },
   {
    "romaji": "suu",
@@ -1026,8 +1177,7 @@
    "initial": "s",
    "rime": "ya",
    "source": "rules",
-   "cp": "E1A3",
-   "tsu": true
+   "cp": "E1A3"
   },
   {
    "romaji": "shu",
@@ -1037,8 +1187,7 @@
    "initial": "s",
    "rime": "yu",
    "source": "rules",
-   "cp": "E1A4",
-   "tsu": true
+   "cp": "E1A4"
   },
   {
    "romaji": "sho",
@@ -1048,8 +1197,7 @@
    "initial": "s",
    "rime": "yo",
    "source": "rules",
-   "cp": "E1A5",
-   "tsu": true
+   "cp": "E1A5"
   },
   {
    "romaji": "shuu",
@@ -1177,13 +1325,136 @@
    "cp": "E1B1"
   },
   {
+   "romaji": "saq",
+   "aliases": [
+    "saxtsu",
+    "saxtu",
+    "saltsu",
+    "saltu"
+   ],
+   "initial": "s",
+   "rime": "aq",
+   "source": "extension",
+   "cp": "E1B2"
+  },
+  {
+   "romaji": "shiq",
+   "aliases": [
+    "siq",
+    "shixtsu",
+    "shixtu",
+    "shiltsu",
+    "shiltu",
+    "sixtsu",
+    "sixtu",
+    "siltsu",
+    "siltu"
+   ],
+   "initial": "s",
+   "rime": "iq",
+   "source": "extension",
+   "cp": "E1B3"
+  },
+  {
+   "romaji": "suq",
+   "aliases": [
+    "suxtsu",
+    "suxtu",
+    "sultsu",
+    "sultu"
+   ],
+   "initial": "s",
+   "rime": "uq",
+   "source": "extension",
+   "cp": "E1B4"
+  },
+  {
+   "romaji": "seq",
+   "aliases": [
+    "sextsu",
+    "sextu",
+    "seltsu",
+    "seltu"
+   ],
+   "initial": "s",
+   "rime": "eq",
+   "source": "extension",
+   "cp": "E1B5"
+  },
+  {
+   "romaji": "soq",
+   "aliases": [
+    "soxtsu",
+    "soxtu",
+    "soltsu",
+    "soltu"
+   ],
+   "initial": "s",
+   "rime": "oq",
+   "source": "extension",
+   "cp": "E1B6"
+  },
+  {
+   "romaji": "shaq",
+   "aliases": [
+    "syaq",
+    "shaxtsu",
+    "shaxtu",
+    "shaltsu",
+    "shaltu",
+    "syaxtsu",
+    "syaxtu",
+    "syaltsu",
+    "syaltu"
+   ],
+   "initial": "s",
+   "rime": "yaq",
+   "source": "extension",
+   "cp": "E1B7"
+  },
+  {
+   "romaji": "shuq",
+   "aliases": [
+    "syuq",
+    "shuxtsu",
+    "shuxtu",
+    "shultsu",
+    "shultu",
+    "syuxtsu",
+    "syuxtu",
+    "syultsu",
+    "syultu"
+   ],
+   "initial": "s",
+   "rime": "yuq",
+   "source": "extension",
+   "cp": "E1B8"
+  },
+  {
+   "romaji": "shoq",
+   "aliases": [
+    "syoq",
+    "shoxtsu",
+    "shoxtu",
+    "sholtsu",
+    "sholtu",
+    "syoxtsu",
+    "syoxtu",
+    "syoltsu",
+    "syoltu"
+   ],
+   "initial": "s",
+   "rime": "yoq",
+   "source": "extension",
+   "cp": "E1B9"
+  },
+  {
    "romaji": "ta",
    "aliases": [],
    "initial": "t",
    "rime": "a",
    "source": "paper",
-   "cp": "E1C0",
-   "tsu": true
+   "cp": "E1C0"
   },
   {
    "romaji": "chi",
@@ -1193,8 +1464,7 @@
    "initial": "t",
    "rime": "i",
    "source": "paper",
-   "cp": "E1C1",
-   "tsu": true
+   "cp": "E1C1"
   },
   {
    "romaji": "tsu",
@@ -1204,8 +1474,7 @@
    "initial": "t",
    "rime": "u",
    "source": "paper",
-   "cp": "E1C2",
-   "tsu": true
+   "cp": "E1C2"
   },
   {
    "romaji": "te",
@@ -1213,8 +1482,7 @@
    "initial": "t",
    "rime": "e",
    "source": "paper",
-   "cp": "E1C3",
-   "tsu": true
+   "cp": "E1C3"
   },
   {
    "romaji": "to",
@@ -1222,8 +1490,7 @@
    "initial": "t",
    "rime": "o",
    "source": "paper",
-   "cp": "E1C4",
-   "tsu": true
+   "cp": "E1C4"
   },
   {
    "romaji": "tsuu",
@@ -1503,8 +1770,7 @@
    "initial": "t",
    "rime": "ya",
    "source": "rules",
-   "cp": "E1E3",
-   "tsu": true
+   "cp": "E1E3"
   },
   {
    "romaji": "chu",
@@ -1514,8 +1780,7 @@
    "initial": "t",
    "rime": "yu",
    "source": "rules",
-   "cp": "E1E4",
-   "tsu": true
+   "cp": "E1E4"
   },
   {
    "romaji": "cho",
@@ -1525,8 +1790,7 @@
    "initial": "t",
    "rime": "yo",
    "source": "rules",
-   "cp": "E1E5",
-   "tsu": true
+   "cp": "E1E5"
   },
   {
    "romaji": "chuu",
@@ -1654,13 +1918,141 @@
    "cp": "E1F1"
   },
   {
+   "romaji": "taq",
+   "aliases": [
+    "taxtsu",
+    "taxtu",
+    "taltsu",
+    "taltu"
+   ],
+   "initial": "t",
+   "rime": "aq",
+   "source": "extension",
+   "cp": "E1F2"
+  },
+  {
+   "romaji": "chiq",
+   "aliases": [
+    "tiq",
+    "chixtsu",
+    "chixtu",
+    "chiltsu",
+    "chiltu",
+    "tixtsu",
+    "tixtu",
+    "tiltsu",
+    "tiltu"
+   ],
+   "initial": "t",
+   "rime": "iq",
+   "source": "extension",
+   "cp": "E1F3"
+  },
+  {
+   "romaji": "tsuq",
+   "aliases": [
+    "tuq",
+    "tsuxtsu",
+    "tsuxtu",
+    "tsultsu",
+    "tsultu",
+    "tuxtsu",
+    "tuxtu",
+    "tultsu",
+    "tultu"
+   ],
+   "initial": "t",
+   "rime": "uq",
+   "source": "extension",
+   "cp": "E1F4"
+  },
+  {
+   "romaji": "teq",
+   "aliases": [
+    "textsu",
+    "textu",
+    "teltsu",
+    "teltu"
+   ],
+   "initial": "t",
+   "rime": "eq",
+   "source": "extension",
+   "cp": "E1F5"
+  },
+  {
+   "romaji": "toq",
+   "aliases": [
+    "toxtsu",
+    "toxtu",
+    "toltsu",
+    "toltu"
+   ],
+   "initial": "t",
+   "rime": "oq",
+   "source": "extension",
+   "cp": "E1F6"
+  },
+  {
+   "romaji": "chaq",
+   "aliases": [
+    "tyaq",
+    "chaxtsu",
+    "chaxtu",
+    "chaltsu",
+    "chaltu",
+    "tyaxtsu",
+    "tyaxtu",
+    "tyaltsu",
+    "tyaltu"
+   ],
+   "initial": "t",
+   "rime": "yaq",
+   "source": "extension",
+   "cp": "E1F7"
+  },
+  {
+   "romaji": "chuq",
+   "aliases": [
+    "tyuq",
+    "chuxtsu",
+    "chuxtu",
+    "chultsu",
+    "chultu",
+    "tyuxtsu",
+    "tyuxtu",
+    "tyultsu",
+    "tyultu"
+   ],
+   "initial": "t",
+   "rime": "yuq",
+   "source": "extension",
+   "cp": "E1F8"
+  },
+  {
+   "romaji": "choq",
+   "aliases": [
+    "tyoq",
+    "choxtsu",
+    "choxtu",
+    "choltsu",
+    "choltu",
+    "tyoxtsu",
+    "tyoxtu",
+    "tyoltsu",
+    "tyoltu"
+   ],
+   "initial": "t",
+   "rime": "yoq",
+   "source": "extension",
+   "cp": "E1F9"
+  },
+  {
    "romaji": "na",
    "aliases": [],
    "initial": "n",
    "rime": "a",
    "source": "paper",
-   "cp": "E200",
-   "tsu": true
+   "cp": "E200"
   },
   {
    "romaji": "ni",
@@ -1668,8 +2060,7 @@
    "initial": "n",
    "rime": "i",
    "source": "paper",
-   "cp": "E201",
-   "tsu": true
+   "cp": "E201"
   },
   {
    "romaji": "nu",
@@ -1677,8 +2068,7 @@
    "initial": "n",
    "rime": "u",
    "source": "paper",
-   "cp": "E202",
-   "tsu": true
+   "cp": "E202"
   },
   {
    "romaji": "ne",
@@ -1686,8 +2076,7 @@
    "initial": "n",
    "rime": "e",
    "source": "paper",
-   "cp": "E203",
-   "tsu": true
+   "cp": "E203"
   },
   {
    "romaji": "no",
@@ -1695,8 +2084,7 @@
    "initial": "n",
    "rime": "o",
    "source": "paper",
-   "cp": "E204",
-   "tsu": true
+   "cp": "E204"
   },
   {
    "romaji": "nuu",
@@ -1951,8 +2339,7 @@
    "initial": "n",
    "rime": "ya",
    "source": "rules",
-   "cp": "E223",
-   "tsu": true
+   "cp": "E223"
   },
   {
    "romaji": "nyu",
@@ -1960,8 +2347,7 @@
    "initial": "n",
    "rime": "yu",
    "source": "rules",
-   "cp": "E224",
-   "tsu": true
+   "cp": "E224"
   },
   {
    "romaji": "nyo",
@@ -1969,8 +2355,7 @@
    "initial": "n",
    "rime": "yo",
    "source": "rules",
-   "cp": "E225",
-   "tsu": true
+   "cp": "E225"
   },
   {
    "romaji": "nyuu",
@@ -2076,13 +2461,116 @@
    "cp": "E231"
   },
   {
+   "romaji": "naq",
+   "aliases": [
+    "naxtsu",
+    "naxtu",
+    "naltsu",
+    "naltu"
+   ],
+   "initial": "n",
+   "rime": "aq",
+   "source": "extension",
+   "cp": "E232"
+  },
+  {
+   "romaji": "niq",
+   "aliases": [
+    "nixtsu",
+    "nixtu",
+    "niltsu",
+    "niltu"
+   ],
+   "initial": "n",
+   "rime": "iq",
+   "source": "extension",
+   "cp": "E233"
+  },
+  {
+   "romaji": "nuq",
+   "aliases": [
+    "nuxtsu",
+    "nuxtu",
+    "nultsu",
+    "nultu"
+   ],
+   "initial": "n",
+   "rime": "uq",
+   "source": "extension",
+   "cp": "E234"
+  },
+  {
+   "romaji": "neq",
+   "aliases": [
+    "nextsu",
+    "nextu",
+    "neltsu",
+    "neltu"
+   ],
+   "initial": "n",
+   "rime": "eq",
+   "source": "extension",
+   "cp": "E235"
+  },
+  {
+   "romaji": "noq",
+   "aliases": [
+    "noxtsu",
+    "noxtu",
+    "noltsu",
+    "noltu"
+   ],
+   "initial": "n",
+   "rime": "oq",
+   "source": "extension",
+   "cp": "E236"
+  },
+  {
+   "romaji": "nyaq",
+   "aliases": [
+    "nyaxtsu",
+    "nyaxtu",
+    "nyaltsu",
+    "nyaltu"
+   ],
+   "initial": "n",
+   "rime": "yaq",
+   "source": "extension",
+   "cp": "E237"
+  },
+  {
+   "romaji": "nyuq",
+   "aliases": [
+    "nyuxtsu",
+    "nyuxtu",
+    "nyultsu",
+    "nyultu"
+   ],
+   "initial": "n",
+   "rime": "yuq",
+   "source": "extension",
+   "cp": "E238"
+  },
+  {
+   "romaji": "nyoq",
+   "aliases": [
+    "nyoxtsu",
+    "nyoxtu",
+    "nyoltsu",
+    "nyoltu"
+   ],
+   "initial": "n",
+   "rime": "yoq",
+   "source": "extension",
+   "cp": "E239"
+  },
+  {
    "romaji": "ha",
    "aliases": [],
    "initial": "h",
    "rime": "a",
    "source": "paper",
-   "cp": "E240",
-   "tsu": true
+   "cp": "E240"
   },
   {
    "romaji": "hi",
@@ -2090,8 +2578,7 @@
    "initial": "h",
    "rime": "i",
    "source": "paper",
-   "cp": "E241",
-   "tsu": true
+   "cp": "E241"
   },
   {
    "romaji": "fu",
@@ -2101,8 +2588,7 @@
    "initial": "h",
    "rime": "u",
    "source": "paper",
-   "cp": "E242",
-   "tsu": true
+   "cp": "E242"
   },
   {
    "romaji": "he",
@@ -2110,8 +2596,7 @@
    "initial": "h",
    "rime": "e",
    "source": "paper",
-   "cp": "E243",
-   "tsu": true
+   "cp": "E243"
   },
   {
    "romaji": "ho",
@@ -2119,8 +2604,7 @@
    "initial": "h",
    "rime": "o",
    "source": "paper",
-   "cp": "E244",
-   "tsu": true
+   "cp": "E244"
   },
   {
    "romaji": "fuu",
@@ -2388,8 +2872,7 @@
    "initial": "h",
    "rime": "ya",
    "source": "rules",
-   "cp": "E263",
-   "tsu": true
+   "cp": "E263"
   },
   {
    "romaji": "hyu",
@@ -2397,8 +2880,7 @@
    "initial": "h",
    "rime": "yu",
    "source": "rules",
-   "cp": "E264",
-   "tsu": true
+   "cp": "E264"
   },
   {
    "romaji": "hyo",
@@ -2406,8 +2888,7 @@
    "initial": "h",
    "rime": "yo",
    "source": "rules",
-   "cp": "E265",
-   "tsu": true
+   "cp": "E265"
   },
   {
    "romaji": "hyuu",
@@ -2513,13 +2994,121 @@
    "cp": "E271"
   },
   {
+   "romaji": "haq",
+   "aliases": [
+    "haxtsu",
+    "haxtu",
+    "haltsu",
+    "haltu"
+   ],
+   "initial": "h",
+   "rime": "aq",
+   "source": "extension",
+   "cp": "E272"
+  },
+  {
+   "romaji": "hiq",
+   "aliases": [
+    "hixtsu",
+    "hixtu",
+    "hiltsu",
+    "hiltu"
+   ],
+   "initial": "h",
+   "rime": "iq",
+   "source": "extension",
+   "cp": "E273"
+  },
+  {
+   "romaji": "fuq",
+   "aliases": [
+    "huq",
+    "fuxtsu",
+    "fuxtu",
+    "fultsu",
+    "fultu",
+    "huxtsu",
+    "huxtu",
+    "hultsu",
+    "hultu"
+   ],
+   "initial": "h",
+   "rime": "uq",
+   "source": "extension",
+   "cp": "E274"
+  },
+  {
+   "romaji": "heq",
+   "aliases": [
+    "hextsu",
+    "hextu",
+    "heltsu",
+    "heltu"
+   ],
+   "initial": "h",
+   "rime": "eq",
+   "source": "extension",
+   "cp": "E275"
+  },
+  {
+   "romaji": "hoq",
+   "aliases": [
+    "hoxtsu",
+    "hoxtu",
+    "holtsu",
+    "holtu"
+   ],
+   "initial": "h",
+   "rime": "oq",
+   "source": "extension",
+   "cp": "E276"
+  },
+  {
+   "romaji": "hyaq",
+   "aliases": [
+    "hyaxtsu",
+    "hyaxtu",
+    "hyaltsu",
+    "hyaltu"
+   ],
+   "initial": "h",
+   "rime": "yaq",
+   "source": "extension",
+   "cp": "E277"
+  },
+  {
+   "romaji": "hyuq",
+   "aliases": [
+    "hyuxtsu",
+    "hyuxtu",
+    "hyultsu",
+    "hyultu"
+   ],
+   "initial": "h",
+   "rime": "yuq",
+   "source": "extension",
+   "cp": "E278"
+  },
+  {
+   "romaji": "hyoq",
+   "aliases": [
+    "hyoxtsu",
+    "hyoxtu",
+    "hyoltsu",
+    "hyoltu"
+   ],
+   "initial": "h",
+   "rime": "yoq",
+   "source": "extension",
+   "cp": "E279"
+  },
+  {
    "romaji": "ma",
    "aliases": [],
    "initial": "m",
    "rime": "a",
    "source": "paper",
-   "cp": "E280",
-   "tsu": true
+   "cp": "E280"
   },
   {
    "romaji": "mi",
@@ -2527,8 +3116,7 @@
    "initial": "m",
    "rime": "i",
    "source": "paper",
-   "cp": "E281",
-   "tsu": true
+   "cp": "E281"
   },
   {
    "romaji": "mu",
@@ -2536,8 +3124,7 @@
    "initial": "m",
    "rime": "u",
    "source": "paper",
-   "cp": "E282",
-   "tsu": true
+   "cp": "E282"
   },
   {
    "romaji": "me",
@@ -2545,8 +3132,7 @@
    "initial": "m",
    "rime": "e",
    "source": "paper",
-   "cp": "E283",
-   "tsu": true
+   "cp": "E283"
   },
   {
    "romaji": "mo",
@@ -2554,8 +3140,7 @@
    "initial": "m",
    "rime": "o",
    "source": "paper",
-   "cp": "E284",
-   "tsu": true
+   "cp": "E284"
   },
   {
    "romaji": "muu",
@@ -2810,8 +3395,7 @@
    "initial": "m",
    "rime": "ya",
    "source": "rules",
-   "cp": "E2A3",
-   "tsu": true
+   "cp": "E2A3"
   },
   {
    "romaji": "myu",
@@ -2819,8 +3403,7 @@
    "initial": "m",
    "rime": "yu",
    "source": "rules",
-   "cp": "E2A4",
-   "tsu": true
+   "cp": "E2A4"
   },
   {
    "romaji": "myo",
@@ -2828,8 +3411,7 @@
    "initial": "m",
    "rime": "yo",
    "source": "rules",
-   "cp": "E2A5",
-   "tsu": true
+   "cp": "E2A5"
   },
   {
    "romaji": "myuu",
@@ -2935,13 +3517,116 @@
    "cp": "E2B1"
   },
   {
+   "romaji": "maq",
+   "aliases": [
+    "maxtsu",
+    "maxtu",
+    "maltsu",
+    "maltu"
+   ],
+   "initial": "m",
+   "rime": "aq",
+   "source": "extension",
+   "cp": "E2B2"
+  },
+  {
+   "romaji": "miq",
+   "aliases": [
+    "mixtsu",
+    "mixtu",
+    "miltsu",
+    "miltu"
+   ],
+   "initial": "m",
+   "rime": "iq",
+   "source": "extension",
+   "cp": "E2B3"
+  },
+  {
+   "romaji": "muq",
+   "aliases": [
+    "muxtsu",
+    "muxtu",
+    "multsu",
+    "multu"
+   ],
+   "initial": "m",
+   "rime": "uq",
+   "source": "extension",
+   "cp": "E2B4"
+  },
+  {
+   "romaji": "meq",
+   "aliases": [
+    "mextsu",
+    "mextu",
+    "meltsu",
+    "meltu"
+   ],
+   "initial": "m",
+   "rime": "eq",
+   "source": "extension",
+   "cp": "E2B5"
+  },
+  {
+   "romaji": "moq",
+   "aliases": [
+    "moxtsu",
+    "moxtu",
+    "moltsu",
+    "moltu"
+   ],
+   "initial": "m",
+   "rime": "oq",
+   "source": "extension",
+   "cp": "E2B6"
+  },
+  {
+   "romaji": "myaq",
+   "aliases": [
+    "myaxtsu",
+    "myaxtu",
+    "myaltsu",
+    "myaltu"
+   ],
+   "initial": "m",
+   "rime": "yaq",
+   "source": "extension",
+   "cp": "E2B7"
+  },
+  {
+   "romaji": "myuq",
+   "aliases": [
+    "myuxtsu",
+    "myuxtu",
+    "myultsu",
+    "myultu"
+   ],
+   "initial": "m",
+   "rime": "yuq",
+   "source": "extension",
+   "cp": "E2B8"
+  },
+  {
+   "romaji": "myoq",
+   "aliases": [
+    "myoxtsu",
+    "myoxtu",
+    "myoltsu",
+    "myoltu"
+   ],
+   "initial": "m",
+   "rime": "yoq",
+   "source": "extension",
+   "cp": "E2B9"
+  },
+  {
    "romaji": "ra",
    "aliases": [],
    "initial": "r",
    "rime": "a",
    "source": "paper",
-   "cp": "E2C0",
-   "tsu": true
+   "cp": "E2C0"
   },
   {
    "romaji": "ri",
@@ -2949,8 +3634,7 @@
    "initial": "r",
    "rime": "i",
    "source": "paper",
-   "cp": "E2C1",
-   "tsu": true
+   "cp": "E2C1"
   },
   {
    "romaji": "ru",
@@ -2958,8 +3642,7 @@
    "initial": "r",
    "rime": "u",
    "source": "paper",
-   "cp": "E2C2",
-   "tsu": true
+   "cp": "E2C2"
   },
   {
    "romaji": "re",
@@ -2967,8 +3650,7 @@
    "initial": "r",
    "rime": "e",
    "source": "paper",
-   "cp": "E2C3",
-   "tsu": true
+   "cp": "E2C3"
   },
   {
    "romaji": "ro",
@@ -2976,8 +3658,7 @@
    "initial": "r",
    "rime": "o",
    "source": "paper",
-   "cp": "E2C4",
-   "tsu": true
+   "cp": "E2C4"
   },
   {
    "romaji": "ruu",
@@ -3232,8 +3913,7 @@
    "initial": "r",
    "rime": "ya",
    "source": "rules",
-   "cp": "E2E3",
-   "tsu": true
+   "cp": "E2E3"
   },
   {
    "romaji": "ryu",
@@ -3241,8 +3921,7 @@
    "initial": "r",
    "rime": "yu",
    "source": "rules",
-   "cp": "E2E4",
-   "tsu": true
+   "cp": "E2E4"
   },
   {
    "romaji": "ryo",
@@ -3250,8 +3929,7 @@
    "initial": "r",
    "rime": "yo",
    "source": "rules",
-   "cp": "E2E5",
-   "tsu": true
+   "cp": "E2E5"
   },
   {
    "romaji": "ryuu",
@@ -3357,13 +4035,116 @@
    "cp": "E2F1"
   },
   {
+   "romaji": "raq",
+   "aliases": [
+    "raxtsu",
+    "raxtu",
+    "raltsu",
+    "raltu"
+   ],
+   "initial": "r",
+   "rime": "aq",
+   "source": "extension",
+   "cp": "E2F2"
+  },
+  {
+   "romaji": "riq",
+   "aliases": [
+    "rixtsu",
+    "rixtu",
+    "riltsu",
+    "riltu"
+   ],
+   "initial": "r",
+   "rime": "iq",
+   "source": "extension",
+   "cp": "E2F3"
+  },
+  {
+   "romaji": "ruq",
+   "aliases": [
+    "ruxtsu",
+    "ruxtu",
+    "rultsu",
+    "rultu"
+   ],
+   "initial": "r",
+   "rime": "uq",
+   "source": "extension",
+   "cp": "E2F4"
+  },
+  {
+   "romaji": "req",
+   "aliases": [
+    "rextsu",
+    "rextu",
+    "reltsu",
+    "reltu"
+   ],
+   "initial": "r",
+   "rime": "eq",
+   "source": "extension",
+   "cp": "E2F5"
+  },
+  {
+   "romaji": "roq",
+   "aliases": [
+    "roxtsu",
+    "roxtu",
+    "roltsu",
+    "roltu"
+   ],
+   "initial": "r",
+   "rime": "oq",
+   "source": "extension",
+   "cp": "E2F6"
+  },
+  {
+   "romaji": "ryaq",
+   "aliases": [
+    "ryaxtsu",
+    "ryaxtu",
+    "ryaltsu",
+    "ryaltu"
+   ],
+   "initial": "r",
+   "rime": "yaq",
+   "source": "extension",
+   "cp": "E2F7"
+  },
+  {
+   "romaji": "ryuq",
+   "aliases": [
+    "ryuxtsu",
+    "ryuxtu",
+    "ryultsu",
+    "ryultu"
+   ],
+   "initial": "r",
+   "rime": "yuq",
+   "source": "extension",
+   "cp": "E2F8"
+  },
+  {
+   "romaji": "ryoq",
+   "aliases": [
+    "ryoxtsu",
+    "ryoxtu",
+    "ryoltsu",
+    "ryoltu"
+   ],
+   "initial": "r",
+   "rime": "yoq",
+   "source": "extension",
+   "cp": "E2F9"
+  },
+  {
    "romaji": "ya",
    "aliases": [],
    "initial": "y",
    "rime": "a",
    "source": "paper",
-   "cp": "E300",
-   "tsu": true
+   "cp": "E300"
   },
   {
    "romaji": "yu",
@@ -3371,8 +4152,7 @@
    "initial": "y",
    "rime": "u",
    "source": "paper",
-   "cp": "E302",
-   "tsu": true
+   "cp": "E302"
   },
   {
    "romaji": "yo",
@@ -3380,8 +4160,7 @@
    "initial": "y",
    "rime": "o",
    "source": "paper",
-   "cp": "E304",
-   "tsu": true
+   "cp": "E304"
   },
   {
    "romaji": "yuu",
@@ -3431,6 +4210,45 @@
    "cp": "E31F"
   },
   {
+   "romaji": "yaq",
+   "aliases": [
+    "yaxtsu",
+    "yaxtu",
+    "yaltsu",
+    "yaltu"
+   ],
+   "initial": "y",
+   "rime": "aq",
+   "source": "extension",
+   "cp": "E332"
+  },
+  {
+   "romaji": "yuq",
+   "aliases": [
+    "yuxtsu",
+    "yuxtu",
+    "yultsu",
+    "yultu"
+   ],
+   "initial": "y",
+   "rime": "uq",
+   "source": "extension",
+   "cp": "E334"
+  },
+  {
+   "romaji": "yoq",
+   "aliases": [
+    "yoxtsu",
+    "yoxtu",
+    "yoltsu",
+    "yoltu"
+   ],
+   "initial": "y",
+   "rime": "oq",
+   "source": "extension",
+   "cp": "E336"
+  },
+  {
    "romaji": "wa",
    "aliases": [],
    "initial": "w",
@@ -3468,8 +4286,7 @@
    "initial": "g",
    "rime": "a",
    "source": "rules",
-   "cp": "E380",
-   "tsu": true
+   "cp": "E380"
   },
   {
    "romaji": "gi",
@@ -3477,8 +4294,7 @@
    "initial": "g",
    "rime": "i",
    "source": "rules",
-   "cp": "E381",
-   "tsu": true
+   "cp": "E381"
   },
   {
    "romaji": "gu",
@@ -3486,8 +4302,7 @@
    "initial": "g",
    "rime": "u",
    "source": "rules",
-   "cp": "E382",
-   "tsu": true
+   "cp": "E382"
   },
   {
    "romaji": "ge",
@@ -3495,8 +4310,7 @@
    "initial": "g",
    "rime": "e",
    "source": "rules",
-   "cp": "E383",
-   "tsu": true
+   "cp": "E383"
   },
   {
    "romaji": "go",
@@ -3504,8 +4318,7 @@
    "initial": "g",
    "rime": "o",
    "source": "rules",
-   "cp": "E384",
-   "tsu": true
+   "cp": "E384"
   },
   {
    "romaji": "guu",
@@ -3760,8 +4573,7 @@
    "initial": "g",
    "rime": "ya",
    "source": "rules",
-   "cp": "E3A3",
-   "tsu": true
+   "cp": "E3A3"
   },
   {
    "romaji": "gyu",
@@ -3769,8 +4581,7 @@
    "initial": "g",
    "rime": "yu",
    "source": "rules",
-   "cp": "E3A4",
-   "tsu": true
+   "cp": "E3A4"
   },
   {
    "romaji": "gyo",
@@ -3778,8 +4589,7 @@
    "initial": "g",
    "rime": "yo",
    "source": "rules",
-   "cp": "E3A5",
-   "tsu": true
+   "cp": "E3A5"
   },
   {
    "romaji": "gyuu",
@@ -3885,13 +4695,116 @@
    "cp": "E3B1"
   },
   {
+   "romaji": "gaq",
+   "aliases": [
+    "gaxtsu",
+    "gaxtu",
+    "galtsu",
+    "galtu"
+   ],
+   "initial": "g",
+   "rime": "aq",
+   "source": "extension",
+   "cp": "E3B2"
+  },
+  {
+   "romaji": "giq",
+   "aliases": [
+    "gixtsu",
+    "gixtu",
+    "giltsu",
+    "giltu"
+   ],
+   "initial": "g",
+   "rime": "iq",
+   "source": "extension",
+   "cp": "E3B3"
+  },
+  {
+   "romaji": "guq",
+   "aliases": [
+    "guxtsu",
+    "guxtu",
+    "gultsu",
+    "gultu"
+   ],
+   "initial": "g",
+   "rime": "uq",
+   "source": "extension",
+   "cp": "E3B4"
+  },
+  {
+   "romaji": "geq",
+   "aliases": [
+    "gextsu",
+    "gextu",
+    "geltsu",
+    "geltu"
+   ],
+   "initial": "g",
+   "rime": "eq",
+   "source": "extension",
+   "cp": "E3B5"
+  },
+  {
+   "romaji": "goq",
+   "aliases": [
+    "goxtsu",
+    "goxtu",
+    "goltsu",
+    "goltu"
+   ],
+   "initial": "g",
+   "rime": "oq",
+   "source": "extension",
+   "cp": "E3B6"
+  },
+  {
+   "romaji": "gyaq",
+   "aliases": [
+    "gyaxtsu",
+    "gyaxtu",
+    "gyaltsu",
+    "gyaltu"
+   ],
+   "initial": "g",
+   "rime": "yaq",
+   "source": "extension",
+   "cp": "E3B7"
+  },
+  {
+   "romaji": "gyuq",
+   "aliases": [
+    "gyuxtsu",
+    "gyuxtu",
+    "gyultsu",
+    "gyultu"
+   ],
+   "initial": "g",
+   "rime": "yuq",
+   "source": "extension",
+   "cp": "E3B8"
+  },
+  {
+   "romaji": "gyoq",
+   "aliases": [
+    "gyoxtsu",
+    "gyoxtu",
+    "gyoltsu",
+    "gyoltu"
+   ],
+   "initial": "g",
+   "rime": "yoq",
+   "source": "extension",
+   "cp": "E3B9"
+  },
+  {
    "romaji": "za",
    "aliases": [],
    "initial": "z",
    "rime": "a",
    "source": "rules",
-   "cp": "E3C0",
-   "tsu": true
+   "cp": "E3C0"
   },
   {
    "romaji": "ji",
@@ -3901,8 +4814,7 @@
    "initial": "z",
    "rime": "i",
    "source": "rules",
-   "cp": "E3C1",
-   "tsu": true
+   "cp": "E3C1"
   },
   {
    "romaji": "zu",
@@ -3910,8 +4822,7 @@
    "initial": "z",
    "rime": "u",
    "source": "rules",
-   "cp": "E3C2",
-   "tsu": true
+   "cp": "E3C2"
   },
   {
    "romaji": "ze",
@@ -3919,8 +4830,7 @@
    "initial": "z",
    "rime": "e",
    "source": "rules",
-   "cp": "E3C3",
-   "tsu": true
+   "cp": "E3C3"
   },
   {
    "romaji": "zo",
@@ -3928,8 +4838,7 @@
    "initial": "z",
    "rime": "o",
    "source": "rules",
-   "cp": "E3C4",
-   "tsu": true
+   "cp": "E3C4"
   },
   {
    "romaji": "zuu",
@@ -4197,8 +5106,7 @@
    "initial": "z",
    "rime": "ya",
    "source": "rules",
-   "cp": "E3E3",
-   "tsu": true
+   "cp": "E3E3"
   },
   {
    "romaji": "ju",
@@ -4209,8 +5117,7 @@
    "initial": "z",
    "rime": "yu",
    "source": "rules",
-   "cp": "E3E4",
-   "tsu": true
+   "cp": "E3E4"
   },
   {
    "romaji": "jo",
@@ -4221,8 +5128,7 @@
    "initial": "z",
    "rime": "yo",
    "source": "rules",
-   "cp": "E3E5",
-   "tsu": true
+   "cp": "E3E5"
   },
   {
    "romaji": "juu",
@@ -4362,13 +5268,151 @@
    "cp": "E3F1"
   },
   {
+   "romaji": "zaq",
+   "aliases": [
+    "zaxtsu",
+    "zaxtu",
+    "zaltsu",
+    "zaltu"
+   ],
+   "initial": "z",
+   "rime": "aq",
+   "source": "extension",
+   "cp": "E3F2"
+  },
+  {
+   "romaji": "jiq",
+   "aliases": [
+    "ziq",
+    "jixtsu",
+    "jixtu",
+    "jiltsu",
+    "jiltu",
+    "zixtsu",
+    "zixtu",
+    "ziltsu",
+    "ziltu"
+   ],
+   "initial": "z",
+   "rime": "iq",
+   "source": "extension",
+   "cp": "E3F3"
+  },
+  {
+   "romaji": "zuq",
+   "aliases": [
+    "zuxtsu",
+    "zuxtu",
+    "zultsu",
+    "zultu"
+   ],
+   "initial": "z",
+   "rime": "uq",
+   "source": "extension",
+   "cp": "E3F4"
+  },
+  {
+   "romaji": "zeq",
+   "aliases": [
+    "zextsu",
+    "zextu",
+    "zeltsu",
+    "zeltu"
+   ],
+   "initial": "z",
+   "rime": "eq",
+   "source": "extension",
+   "cp": "E3F5"
+  },
+  {
+   "romaji": "zoq",
+   "aliases": [
+    "zoxtsu",
+    "zoxtu",
+    "zoltsu",
+    "zoltu"
+   ],
+   "initial": "z",
+   "rime": "oq",
+   "source": "extension",
+   "cp": "E3F6"
+  },
+  {
+   "romaji": "jaq",
+   "aliases": [
+    "zyaq",
+    "jyaq",
+    "jaxtsu",
+    "jaxtu",
+    "jaltsu",
+    "jaltu",
+    "zyaxtsu",
+    "zyaxtu",
+    "zyaltsu",
+    "zyaltu",
+    "jyaxtsu",
+    "jyaxtu",
+    "jyaltsu",
+    "jyaltu"
+   ],
+   "initial": "z",
+   "rime": "yaq",
+   "source": "extension",
+   "cp": "E3F7"
+  },
+  {
+   "romaji": "juq",
+   "aliases": [
+    "zyuq",
+    "jyuq",
+    "juxtsu",
+    "juxtu",
+    "jultsu",
+    "jultu",
+    "zyuxtsu",
+    "zyuxtu",
+    "zyultsu",
+    "zyultu",
+    "jyuxtsu",
+    "jyuxtu",
+    "jyultsu",
+    "jyultu"
+   ],
+   "initial": "z",
+   "rime": "yuq",
+   "source": "extension",
+   "cp": "E3F8"
+  },
+  {
+   "romaji": "joq",
+   "aliases": [
+    "zyoq",
+    "jyoq",
+    "joxtsu",
+    "joxtu",
+    "joltsu",
+    "joltu",
+    "zyoxtsu",
+    "zyoxtu",
+    "zyoltsu",
+    "zyoltu",
+    "jyoxtsu",
+    "jyoxtu",
+    "jyoltsu",
+    "jyoltu"
+   ],
+   "initial": "z",
+   "rime": "yoq",
+   "source": "extension",
+   "cp": "E3F9"
+  },
+  {
    "romaji": "da",
    "aliases": [],
    "initial": "d",
    "rime": "a",
    "source": "rules",
-   "cp": "E400",
-   "tsu": true
+   "cp": "E400"
   },
   {
    "romaji": "di",
@@ -4376,8 +5420,7 @@
    "initial": "d",
    "rime": "i",
    "source": "rules",
-   "cp": "E401",
-   "tsu": true
+   "cp": "E401"
   },
   {
    "romaji": "du",
@@ -4385,8 +5428,7 @@
    "initial": "d",
    "rime": "u",
    "source": "rules",
-   "cp": "E402",
-   "tsu": true
+   "cp": "E402"
   },
   {
    "romaji": "de",
@@ -4394,8 +5436,7 @@
    "initial": "d",
    "rime": "e",
    "source": "rules",
-   "cp": "E403",
-   "tsu": true
+   "cp": "E403"
   },
   {
    "romaji": "do",
@@ -4403,8 +5444,7 @@
    "initial": "d",
    "rime": "o",
    "source": "rules",
-   "cp": "E404",
-   "tsu": true
+   "cp": "E404"
   },
   {
    "romaji": "duu",
@@ -4654,13 +5694,77 @@
    "cp": "E422"
   },
   {
+   "romaji": "daq",
+   "aliases": [
+    "daxtsu",
+    "daxtu",
+    "daltsu",
+    "daltu"
+   ],
+   "initial": "d",
+   "rime": "aq",
+   "source": "extension",
+   "cp": "E432"
+  },
+  {
+   "romaji": "diq",
+   "aliases": [
+    "dixtsu",
+    "dixtu",
+    "diltsu",
+    "diltu"
+   ],
+   "initial": "d",
+   "rime": "iq",
+   "source": "extension",
+   "cp": "E433"
+  },
+  {
+   "romaji": "duq",
+   "aliases": [
+    "duxtsu",
+    "duxtu",
+    "dultsu",
+    "dultu"
+   ],
+   "initial": "d",
+   "rime": "uq",
+   "source": "extension",
+   "cp": "E434"
+  },
+  {
+   "romaji": "deq",
+   "aliases": [
+    "dextsu",
+    "dextu",
+    "deltsu",
+    "deltu"
+   ],
+   "initial": "d",
+   "rime": "eq",
+   "source": "extension",
+   "cp": "E435"
+  },
+  {
+   "romaji": "doq",
+   "aliases": [
+    "doxtsu",
+    "doxtu",
+    "doltsu",
+    "doltu"
+   ],
+   "initial": "d",
+   "rime": "oq",
+   "source": "extension",
+   "cp": "E436"
+  },
+  {
    "romaji": "ba",
    "aliases": [],
    "initial": "b",
    "rime": "a",
    "source": "rules",
-   "cp": "E440",
-   "tsu": true
+   "cp": "E440"
   },
   {
    "romaji": "bi",
@@ -4668,8 +5772,7 @@
    "initial": "b",
    "rime": "i",
    "source": "rules",
-   "cp": "E441",
-   "tsu": true
+   "cp": "E441"
   },
   {
    "romaji": "bu",
@@ -4677,8 +5780,7 @@
    "initial": "b",
    "rime": "u",
    "source": "rules",
-   "cp": "E442",
-   "tsu": true
+   "cp": "E442"
   },
   {
    "romaji": "be",
@@ -4686,8 +5788,7 @@
    "initial": "b",
    "rime": "e",
    "source": "rules",
-   "cp": "E443",
-   "tsu": true
+   "cp": "E443"
   },
   {
    "romaji": "bo",
@@ -4695,8 +5796,7 @@
    "initial": "b",
    "rime": "o",
    "source": "rules",
-   "cp": "E444",
-   "tsu": true
+   "cp": "E444"
   },
   {
    "romaji": "buu",
@@ -4951,8 +6051,7 @@
    "initial": "b",
    "rime": "ya",
    "source": "rules",
-   "cp": "E463",
-   "tsu": true
+   "cp": "E463"
   },
   {
    "romaji": "byu",
@@ -4960,8 +6059,7 @@
    "initial": "b",
    "rime": "yu",
    "source": "rules",
-   "cp": "E464",
-   "tsu": true
+   "cp": "E464"
   },
   {
    "romaji": "byo",
@@ -4969,8 +6067,7 @@
    "initial": "b",
    "rime": "yo",
    "source": "rules",
-   "cp": "E465",
-   "tsu": true
+   "cp": "E465"
   },
   {
    "romaji": "byuu",
@@ -5076,13 +6173,116 @@
    "cp": "E471"
   },
   {
+   "romaji": "baq",
+   "aliases": [
+    "baxtsu",
+    "baxtu",
+    "baltsu",
+    "baltu"
+   ],
+   "initial": "b",
+   "rime": "aq",
+   "source": "extension",
+   "cp": "E472"
+  },
+  {
+   "romaji": "biq",
+   "aliases": [
+    "bixtsu",
+    "bixtu",
+    "biltsu",
+    "biltu"
+   ],
+   "initial": "b",
+   "rime": "iq",
+   "source": "extension",
+   "cp": "E473"
+  },
+  {
+   "romaji": "buq",
+   "aliases": [
+    "buxtsu",
+    "buxtu",
+    "bultsu",
+    "bultu"
+   ],
+   "initial": "b",
+   "rime": "uq",
+   "source": "extension",
+   "cp": "E474"
+  },
+  {
+   "romaji": "beq",
+   "aliases": [
+    "bextsu",
+    "bextu",
+    "beltsu",
+    "beltu"
+   ],
+   "initial": "b",
+   "rime": "eq",
+   "source": "extension",
+   "cp": "E475"
+  },
+  {
+   "romaji": "boq",
+   "aliases": [
+    "boxtsu",
+    "boxtu",
+    "boltsu",
+    "boltu"
+   ],
+   "initial": "b",
+   "rime": "oq",
+   "source": "extension",
+   "cp": "E476"
+  },
+  {
+   "romaji": "byaq",
+   "aliases": [
+    "byaxtsu",
+    "byaxtu",
+    "byaltsu",
+    "byaltu"
+   ],
+   "initial": "b",
+   "rime": "yaq",
+   "source": "extension",
+   "cp": "E477"
+  },
+  {
+   "romaji": "byuq",
+   "aliases": [
+    "byuxtsu",
+    "byuxtu",
+    "byultsu",
+    "byultu"
+   ],
+   "initial": "b",
+   "rime": "yuq",
+   "source": "extension",
+   "cp": "E478"
+  },
+  {
+   "romaji": "byoq",
+   "aliases": [
+    "byoxtsu",
+    "byoxtu",
+    "byoltsu",
+    "byoltu"
+   ],
+   "initial": "b",
+   "rime": "yoq",
+   "source": "extension",
+   "cp": "E479"
+  },
+  {
    "romaji": "pa",
    "aliases": [],
    "initial": "p",
    "rime": "a",
    "source": "extension",
-   "cp": "E480",
-   "tsu": true
+   "cp": "E480"
   },
   {
    "romaji": "pi",
@@ -5090,8 +6290,7 @@
    "initial": "p",
    "rime": "i",
    "source": "extension",
-   "cp": "E481",
-   "tsu": true
+   "cp": "E481"
   },
   {
    "romaji": "pu",
@@ -5099,8 +6298,7 @@
    "initial": "p",
    "rime": "u",
    "source": "extension",
-   "cp": "E482",
-   "tsu": true
+   "cp": "E482"
   },
   {
    "romaji": "pe",
@@ -5108,8 +6306,7 @@
    "initial": "p",
    "rime": "e",
    "source": "extension",
-   "cp": "E483",
-   "tsu": true
+   "cp": "E483"
   },
   {
    "romaji": "po",
@@ -5117,8 +6314,7 @@
    "initial": "p",
    "rime": "o",
    "source": "extension",
-   "cp": "E484",
-   "tsu": true
+   "cp": "E484"
   },
   {
    "romaji": "puu",
@@ -5373,8 +6569,7 @@
    "initial": "p",
    "rime": "ya",
    "source": "extension",
-   "cp": "E4A3",
-   "tsu": true
+   "cp": "E4A3"
   },
   {
    "romaji": "pyu",
@@ -5382,8 +6577,7 @@
    "initial": "p",
    "rime": "yu",
    "source": "extension",
-   "cp": "E4A4",
-   "tsu": true
+   "cp": "E4A4"
   },
   {
    "romaji": "pyo",
@@ -5391,8 +6585,7 @@
    "initial": "p",
    "rime": "yo",
    "source": "extension",
-   "cp": "E4A5",
-   "tsu": true
+   "cp": "E4A5"
   },
   {
    "romaji": "pyuu",
@@ -5496,19 +6689,113 @@
    "rime": "yun",
    "source": "extension",
    "cp": "E4B1"
+  },
+  {
+   "romaji": "paq",
+   "aliases": [
+    "paxtsu",
+    "paxtu",
+    "paltsu",
+    "paltu"
+   ],
+   "initial": "p",
+   "rime": "aq",
+   "source": "extension",
+   "cp": "E4B2"
+  },
+  {
+   "romaji": "piq",
+   "aliases": [
+    "pixtsu",
+    "pixtu",
+    "piltsu",
+    "piltu"
+   ],
+   "initial": "p",
+   "rime": "iq",
+   "source": "extension",
+   "cp": "E4B3"
+  },
+  {
+   "romaji": "puq",
+   "aliases": [
+    "puxtsu",
+    "puxtu",
+    "pultsu",
+    "pultu"
+   ],
+   "initial": "p",
+   "rime": "uq",
+   "source": "extension",
+   "cp": "E4B4"
+  },
+  {
+   "romaji": "peq",
+   "aliases": [
+    "pextsu",
+    "pextu",
+    "peltsu",
+    "peltu"
+   ],
+   "initial": "p",
+   "rime": "eq",
+   "source": "extension",
+   "cp": "E4B5"
+  },
+  {
+   "romaji": "poq",
+   "aliases": [
+    "poxtsu",
+    "poxtu",
+    "poltsu",
+    "poltu"
+   ],
+   "initial": "p",
+   "rime": "oq",
+   "source": "extension",
+   "cp": "E4B6"
+  },
+  {
+   "romaji": "pyaq",
+   "aliases": [
+    "pyaxtsu",
+    "pyaxtu",
+    "pyaltsu",
+    "pyaltu"
+   ],
+   "initial": "p",
+   "rime": "yaq",
+   "source": "extension",
+   "cp": "E4B7"
+  },
+  {
+   "romaji": "pyuq",
+   "aliases": [
+    "pyuxtsu",
+    "pyuxtu",
+    "pyultsu",
+    "pyultu"
+   ],
+   "initial": "p",
+   "rime": "yuq",
+   "source": "extension",
+   "cp": "E4B8"
+  },
+  {
+   "romaji": "pyoq",
+   "aliases": [
+    "pyoxtsu",
+    "pyoxtu",
+    "pyoltsu",
+    "pyoltu"
+   ],
+   "initial": "p",
+   "rime": "yoq",
+   "source": "extension",
+   "cp": "E4B9"
   }
  ],
- "tsu": {
-  "mark": "E035",
-  "spellings": [
-   "q",
-   "xtsu",
-   "xtu",
-   "ltsu",
-   "ltu"
-  ],
-  "doubles": "kstp"
- },
+ "doubling": "kstp",
  "marks": {
   "initial-a": "E000",
   "initial-k": "E001",
@@ -5543,7 +6830,6 @@
   "final-ki": "E032",
   "final-tsu": "E033",
   "final-chi": "E034",
-  "little-tsu": "E035",
   "n-hook": "E040",
   "nigori": "E041",
   "handakuten": "E042"
