@@ -32,15 +32,15 @@ import model as M                                      # noqa: E402
 
 VERSION = "0.5"
 UPM = 1000
-K = 3.4              # font units per page pixel
+K = 5.0              # font units per page pixel: a character stands as tall as the kanji beside it
 STEM_X = 370         # x of the stem
-TOP_Y = 770          # y of the top of the stem
-STROKE = 34          # pen width
+TOP_Y = 750          # y of the top of the stem
+STROKE = 46          # pen width, to sit with the weight of Japanese body text
 STEP = 8             # font units between the pen's positions when drawing a stroke
 DISC = [(math.cos(math.tau * i / 32), math.sin(math.tau * i / 32)) for i in range(32)]
 ADVANCE = 1000       # .notdef; letters get their own width, see advance()
-MIN_ADVANCE = 560
-SIDE = 50            # space to the right of the ink
+MIN_ADVANCE = 600
+SIDE = 85            # space on each side of the ink
 CORNER = math.radians(30)     # a vertex turning more than this is a real corner
 STRAIGHT = 40                 # font units: an edge longer than this is a straight line
 SPACING = 24                  # a curve gets an off-curve point per this many font units
@@ -154,14 +154,19 @@ def ttglyph(geom):
     return pen.glyph()
 
 
+def seat(geom):
+    """Put the same air on both sides of the ink; a narrow mark is centered in the minimum width."""
+    x0, _, x1, _ = geom.bounds
+    return translate(geom, max(SIDE, (MIN_ADVANCE - (x1 - x0)) / 2) - x0)
+
+
 def advance(geom):
-    """Proportional width: the ink plus a little air, so narrow marks do not float in a full em."""
-    return max(MIN_ADVANCE, round(geom.bounds[2]) + SIDE)
+    """Proportional width of seated ink: as much air after it as before."""
+    return round(geom.bounds[0] + geom.bounds[2])
 
 
 def syllable_geometry(initial, rime, clipped=False):
-    geom = outline(place(G.syllable_lines(initial, rime, clipped)))
-    return translate(geom, max(0, -geom.bounds[0]))     # keep a wide initial off the letter before
+    return seat(outline(place(G.syllable_lines(initial, rime, clipped))))
 
 
 # --- loose marks ---------------------------------------------------------------------
@@ -218,7 +223,7 @@ def build():
         boxes.append((geom.bounds, s["romaji"] + "q"))
     for label, cp, lines in loose_marks():
         name = f"uni{cp:04X}"
-        geom = outline(place(lines))
+        geom = seat(outline(place(lines)))
         glyphs[name] = (geom, advance(geom))
         cmap[cp] = name
         boxes.append((glyphs[name][0].bounds, label))
@@ -238,7 +243,7 @@ def build():
     fb.setupGlyf(built)
     glyf = fb.font["glyf"]
     fb.setupHorizontalMetrics({name: (adv, getattr(glyf[name], "xMin", 0)) for name, (_, adv) in glyphs.items()})
-    fb.setupHorizontalHeader(ascent=950, descent=-100)
+    fb.setupHorizontalHeader(ascent=920, descent=-200)
     fb.setupNameTable({"familyName": "Kangul", "styleName": "Regular",
                        "fullName": "Kangul Regular", "psName": "Kangul-Regular",
                        "uniqueFontIdentifier": "Kangul-Regular-" + VERSION,
@@ -247,7 +252,7 @@ def build():
                        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1. "
                                              "This license is available with a FAQ at: https://openfontlicense.org",
                        "licenseInfoURL": "https://openfontlicense.org"})
-    fb.setupOS2(sTypoAscender=950, sTypoDescender=-100, usWinAscent=950, usWinDescent=100,
+    fb.setupOS2(sTypoAscender=920, sTypoDescender=-200, usWinAscent=920, usWinDescent=200,
                 ulCodePageRange1=1)
     fb.setupPost()
     addOpenTypeFeaturesFromString(fb.font, "languagesystem DFLT dflt;\nlanguagesystem latn dflt;\n"

@@ -6,6 +6,7 @@
 - The *n* hook is joined to its character everywhere, including after *h*, *b* and *p*.
 - *n* is wider, so *ni* is easier to read.
 - The little tsu is now a loop on the syllable as it is said (*ga* in *gakkou*, *ju* in *juppon*). It replaces the separate doubled-consonant final, whose characters are gone; in text it is the syllable followed by U+E035. Type `gakkou` or `gaqkou`.
+- Characters stand as tall as the kanji beside them (they were about half that), with even space on both sides and a heavier pen.
 - Before a final, the top bar always starts at the stem (it stopped short, or was missing after *ya*), and after *wa* it leaves from the loop instead of floating.
 
 ## 0.4.0
