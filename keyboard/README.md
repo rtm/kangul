@@ -39,7 +39,7 @@ About 3,200 rules in all, most of them family 5 (every doubled-consonant syllabl
 
 - Compiles and packages cleanly with `kmc` 18.0.255: `npx @keymanapp/kmc@18.0.255 build keyboard/kangul.kpj` writes `keyboard/build/kangul.kmp` (keyboard, font, licenses; copied to `dist/kangul.kmp`).
 - `keyboard/simulate.py` reads the generated `.kmn` and plays typed keys through it with Keyman's longest-context-first matching. `keyboard/check.py` runs it: every one of the font's spellings types to its one character; the sample jukugo, the tricky words and the doubled-consonant words match the input page; 1,997 of 2,000 random runs match.
-- That tests the generator, not Keyman. By hand, on Windows 11 with Keyman 18.0.255, typing into Notepad produces Kangul characters. The spellings and words above have not been checked one by one in Keyman.
+- That tests the generator, not Keyman. By hand, on Windows 11 with Keyman 18.0.255, typing into Notepad produced the characters with this keyboard under its earlier name, *New Kana (romaji)*; the renamed package has been built but not yet typed with. The spellings and words above have not been checked one by one in Keyman.
 - The font has no Latin letters, so in an app set to the Kangul font the letters still waiting to convert can show as nothing.
 
 ## Using it
