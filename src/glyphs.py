@@ -84,7 +84,8 @@ INITIAL_MARKS = {
     "": [pen((0, 14), ((0, 5), (10, 0), (23, 0)), ((35, 0), (45, 7), (44, 18)), ((43, 29), (34, 36), (24, 35)),
              ((16, 34), (11, 30), (13, 24)))],
     "k": [],
-    "s": [pen((-72, 28), ((-50, 22), (-24, 12), (-4, 0)), ((0, -2), (2, 2), (1, 8)))],
+    # S: the pen starts low on the left and sweeps up into the top of the stem
+    "s": [pen((-72, 58), ((-50, 58), (-18, 42), (-1, 2)))],
     "t": [pen((2, 40), ((20, 40), (44, 37), (64, 33)))],
     "n": [pen((N_LEFT, 2), ((N_LEFT - 2, 24), (N_LEFT - 3, 46), (N_LEFT, 60)),
               ((N_LEFT + 3, 72), (-40, 68), (-33, 55)), ((-23, 36), (-12, 17), (0, 4)))],
@@ -285,9 +286,9 @@ def vowel_strokes(vowel, top=0):
 # from the vowel mark to wherever the final's own shape begins. SX and SY take the figure's size to
 # the size the same marks have beside a vowel.
 
-FINAL_SX, FINAL_SY = 0.85, 0.66
+FINAL_SX, FINAL_SY = 1.05, 0.85     # larger than the figure's proportions, so they stay open at text size
 FINAL_TOP_Y = 85
-FINAL_GAP = 8
+FINAL_GAP = 12
 
 FINALS = {
     # bar = where the lead-in bar ends; on = how the same stroke carries on from there;
