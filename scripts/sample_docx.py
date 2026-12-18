@@ -1,6 +1,9 @@
 """Write a Word document that shows Kangul in running text: samples/gakumon-no-susume.docx.
 
-    python scripts/sample_docx.py [out.docx] [--html preview.html]
+    python scripts/sample_docx.py [out.docx] [--html out.html]
+
+It also writes samples/gakumon-no-susume.html, where each Kangul word has the kanji above it and the
+hiragana reading below it (Word's furigana can only go above).
 
 The text is the opening of Fukuzawa Yukichi's Gakumon no susume (1872), which is in the public domain
 (from Aozora Bunko, https://www.aozora.gr.jp/cards/000296/card47061.html). Words read kanji by kanji in
@@ -32,12 +35,18 @@ KANJI = {"ten": "天", "ban-nin": "万人", "ki-sen": "貴賤", "jou-ge": "上�
          "an-raku": "安楽", "shu-i": "趣意"}
 
 
+# the hiragana reading of each Kangul word, set below it on the web page
+READING = {"ten": "てん", "ban-nin": "ばんにん", "ki-sen": "きせん", "jou-ge": "じょうげ", "sa-betsu": "さべつ",
+           "ban-butsu": "ばんぶつ", "rei": "れい", "ten-chi": "てんち", "i-shoku-juu": "いしょくじゅう", "you": "よう",
+           "ji-yuu": "じゆう", "ji-zai": "じざい", "an-raku": "あんらく", "shu-i": "しゅい"}
+
+
 def k(word):
     parts = word.split("-")
     missing = [p for p in parts if p not in spell]
     if missing:
         raise SystemExit(f"not a single syllable: {missing} in {word}")
-    return ("k", "".join(spell[p] for p in parts), word, KANJI[word])
+    return ("k", "".join(spell[p] for p in parts), word, KANJI[word], READING[word])
 
 
 def T(text):
@@ -112,6 +121,39 @@ rels = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         'Target="word/document.xml"/></Relationships>')
 
 
+PAGE = """<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gakumon no susume in Kangul</title>
+<style>
+  @font-face { font-family: 'Kangul'; src: url(../dist/Kangul.ttf); }
+  body { font: 26px/1 'Yu Mincho', 'Hiragino Mincho ProN', serif; max-width: 34em; margin: 2em auto; padding: 0 1em; }
+  p { line-height: 3.2; }
+  .k { font-family: 'Kangul'; }
+  rt { font: 11px 'Yu Mincho', 'Hiragino Mincho ProN', serif; }
+  ruby.below { ruby-position: under; }
+  ruby.k { ruby-position: over; }
+  .note { font: 15px/1.5 sans-serif; color: #666; }
+  .orig { line-height: 2; }
+</style>
+<p>%s</p>
+<p class="note">Fukuzawa Yukichi, <i>Gakumon no susume</i>, first part (1872): public domain. Text from Aozora Bunko
+(source edition: <i>Nihon no meicho</i> 33, Chuokoron-sha, 1984). Kangul stands for words read in their Chinese (on)
+readings, with the kanji above it and the hiragana reading below. The same text, unchanged:</p>
+<p class="orig">%s</p>
+"""
+
+
+def write_html(path):
+    """A web page of the same text: kanji above each Kangul word and its hiragana reading below."""
+    text = "".join(
+        f'<ruby class="below"><ruby class="k">{s[1]}<rt>{s[3]}</rt></ruby><rt>{s[4]}</rt></ruby>'
+        if s[0] == "k" else escape(s[1]) for s in PARAGRAPH)
+    path.write_text(PAGE % (text, escape(ORIGINAL)), encoding="utf-8", newline="\n")
+    print("wrote", path)
+
+
 def main():
     args = sys.argv[1:]
     html = None
@@ -126,14 +168,7 @@ def main():
         z.writestr("_rels/.rels", rels)
         z.writestr("word/document.xml", document)
     print("wrote", out)
-    if html:
-        css = (ROOT / "dist" / "kangul-font.css").read_text(encoding="utf-8")
-        text = "".join(f'<ruby class="k">{s[1]}<rt>{s[3]}</rt></ruby>' if s[0] == "k" else escape(s[1])
-                       for s in PARAGRAPH)
-        html.write_text("<!doctype html><meta charset='utf-8'><style>" + css +
-                        "body{font:28px/2.1 'Yu Mincho',serif;margin:30px;width:1100px}.k{font-family:Kangul}"
-                        "rt{font:12px 'Yu Mincho'}</style><p>" + text + "</p>", encoding="utf-8", newline="\n")
-        print("wrote", html)
+    write_html(html or ROOT / "samples" / "gakumon-no-susume.html")
 
 
 if __name__ == "__main__":
