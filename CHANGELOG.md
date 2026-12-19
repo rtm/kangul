@@ -5,6 +5,7 @@
 - *h* (and *b*, *p*) have more room between their two vertical lines, so they stay apart at text size.
 - The *s* mark starts low on the left and sweeps up into the top of the stem, in place of a slanted stroke with a hook.
 - The final marks (*ku*, *ki*, *tsu*, *chi*) are drawn about 20% larger, with a little more room beside the vowel mark.
+- Everything stands on one baseline, the foot of the stem. The finals (*i*, *tsu*, *ku*, *chi*) are scaled to end on it, and the *e*, *o* and *yo* marks and the little tsu's ring stop there too; none hangs below it any more. The *i* and *tsu* finals are redrawn from straight lines and round arcs, and the finals are wider to stay open.
 - Each character has more space on both sides (140 font units, up from 85), so it stands apart from the kanji and kana next to it.
 
 ## 0.5.0
