@@ -205,10 +205,10 @@ def _ei(final=False, under_bar=False):
 
 
 def _e(final=False, under_bar=False):
-    # the remover: the second rise goes on as high as the first, then drops well below the foot
+    # the remover: the second rise goes on as high as the first, then drops to the foot
     wave = pen((1, 114), *EI_PARTS, ((92, 108), (98, 82), (107, 83)), ((113, 85), (110, 100), (108, 116)),
-               ((107, 134), (108, 148), (110, 163)))
-    return {"lines": [wave], "right": 110, "final_right": 115, "top_attach": 106, "bottom_attach": 108}
+               ((107, 126), (108, 136), (109, STEM_END + 1)))
+    return {"lines": [wave], "right": 109, "final_right": 115, "top_attach": 106, "bottom_attach": 108}
 
 
 def _ou(final=False, under_bar=False):
@@ -220,7 +220,7 @@ RISE = (((-1, 141), (7, 147), (18, 137)), ((36, 120), (50, 103), (64, 92)), ((73
 
 
 def _o(final=False, under_bar=False):
-    tail = [*RISE, ((74, 122), (74, 142), (77, 164))]
+    tail = [*RISE, ((74, 124), (75, 136), (76, STEM_END + 1))]
     return {"foot": (0, 124), "tail": tail, "lines": [], "right": 77, "final_right": 80, "top_attach": 72,
             "bottom_attach": 74}
 
@@ -259,9 +259,9 @@ def _yu(final=False, under_bar=False):
 
 
 def _yo(final=False, under_bar=False):
-    tail = [*RISE, ((75, 112), (74, 122), (74, 132)), ((74, 150), (72, 160), (63, 160)),
-            ((57, 160), (54, 156), (54, 150)), ((54, 141), (66, 134), (80, 134)), ((92, 134), (98, 141), (98, 149)),
-            ((98, 153), (98, 158), (99, 162))]
+    tail = [*RISE, ((75, 106), (74, 112), (74, 116)), ((74, 134), (72, 144), (63, 144)),
+            ((57, 144), (54, 140), (54, 134)), ((54, 125), (66, 118), (80, 118)), ((92, 118), (98, 125), (98, 133)),
+            ((98, 137), (98, 142), (99, STEM_END + 1))]
     return {"foot": (0, 124), "tail": tail, "lines": [], "right": 99, "final_right": 103, "top_attach": 72,
             "bottom_attach": 74}
 
@@ -286,38 +286,44 @@ def vowel_strokes(vowel, top=0):
 # from the vowel mark to wherever the final's own shape begins. SX and SY take the figure's size to
 # the size the same marks have beside a vowel.
 
-FINAL_SX, FINAL_SY = 1.05, 0.85     # larger than the figure's proportions, so they stay open at text size
+FINAL_SX = 1.2          # wider than the figure, so a final stays open at text size
+FINAL_SY = 0.85         # ki only, which rises from the foot; the others are fitted to the foot (see _final)
 FINAL_TOP_Y = 85
 FINAL_GAP = 12
 
 FINALS = {
     # bar = where the lead-in bar ends; on = how the same stroke carries on from there;
-    # lines = the mark's other strokes; join = where its own shape begins; left = how far back it reaches
-    "i": {"bar": 94, "on": (), "lines": [((68, 2), ((52, 12), (43, 27), (43, 45)), ((43, 70), (65, 91), (95, 91)),
-                                          ((108, 91), (119, 87), (130, 78)))],
-          "join": 58, "from": "top"},
-    "tsu": {"bar": 89, "on": (), "lines": [((58, 1), ((48, 10), (44, 20), (47, 30)), ((50, 42), (56, 46), (61, 49)),
-                                            ((50, 55), (45, 63), (45, 73)), ((45, 88), (57, 97), (73, 97)),
-                                            ((85, 97), (95, 93), (104, 86))),
-                                           ((60, 49), ((68, 50), (76, 49), (84, 46)))],
-            "join": 56, "left": 45, "from": "top"},
+    # lines = the mark's other strokes; join = where its own shape begins; left = how far back it reaches;
+    # h = how far below the lead-in bar its lowest point is, which _final scales to end on the stem's foot
+    "i": {"bar": 94, "on": (), "lines": [((54, 2), ((54, 22), (54, 44), (54, 62)), ((54, 76), (64, 88), (80, 88)),
+                                          ((96, 88), (110, 84), (122, 74)))],
+          "join": 54, "h": 88, "from": "top"},
+    # tsu: two round bowls of one size that share the middle bar
+    "tsu": {"bar": 90, "on": (), "lines": [((90, 3), ((72, 1), (58, 12), (58, 27)), ((58, 41), (72, 51), (90, 51))),
+                                           ((90, 51), ((72, 51), (58, 62), (58, 76)), ((58, 90), (72, 100), (90, 98)))],
+            "join": 58, "left": 58, "h": 99, "from": "top"},
     "ku": {"bar": 22, "on": (((44, 2), (70, 40), (70, 76)), ((70, 82), (70, 88), (71, 94))),
            "lines": [((70, 76), ((71, 46), (94, 14), (128, 12)))],
-           "join": 22, "from": "top"},
+           "join": 22, "h": 94, "from": "top"},
     "ki": {"bar": 0, "on": (((28, -2), (49, -20), (49, -41)), ((49, -48), (49, -56), (50, -63))),
            "lines": [((49, -41), ((50, -18), (80, -1), (124, -5)))],
            "join": 0, "from": "bottom"},
     "chi": {"bar": 44, "on": (((48, 14), (48, 30), (44, 38)), ((40, 44), (32, 42), (24, 43)),
                               ((10, 45), (2, 56), (2, 72)), ((2, 92), (16, 101), (38, 101)),
                               ((56, 101), (74, 94), (89, 81))),
-            "lines": [], "join": 44, "left": 2, "from": "top"},
+            "lines": [], "join": 44, "left": 2, "h": 101, "from": "top"},
 }
 
 
 def _final(spec, start, y, attach):
-    """A final's strokes with the figure's origin at (start, y) and the lead-in beginning at attach."""
+    """A final's strokes with the figure's origin at (start, y) and the lead-in beginning at attach.
+
+    A final that hangs from the lead-in bar is scaled in height so that its lowest point lands on the foot
+    of the stem, not below it."""
+    sy = (STEM_END - FINAL_TOP_Y) / spec["h"] if spec["from"] == "top" else FINAL_SY
+
     def at(p):
-        return (start + p[0] * FINAL_SX, y + p[1] * FINAL_SY)
+        return (start + p[0] * FINAL_SX, y + p[1] * sy)
 
     def parts(items):
         return [tuple(at(p) for p in part) for part in items]
@@ -392,7 +398,11 @@ def curl_vowel(rime, vowel, lines):
     # the mark is its own stroke after the stem (a, e, ya) or the stem carried on (i, u, o, yu, yo)
     stroke = lines[1] if vowel["lines"] else lines[0]
     # i ends going up and ya along the top: both turn clockwise. The rest end low and turn up and around.
-    curl(stroke, over_the_top=rime.key[:-1] in ("i", "ya"))
+    over_the_top = rime.key[:-1] in ("i", "ya")
+    if not over_the_top:        # a stroke arriving heading down stops a ring's height above the foot, so the ring does too
+        while len(stroke) > 3 and stroke[-1][1] > STEM_END - CURL_RADIUS and stroke[-1][1] >= stroke[-2][1]:
+            stroke.pop()
+    curl(stroke, over_the_top)
 
 
 def syllable_lines(initial, rime):
