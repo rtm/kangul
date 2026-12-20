@@ -241,7 +241,105 @@ PLAIN_K = {"a": ka, "i": ki, "u": ku, "e": ke, "o": ko, "uu": kuu, "ei": kei, "o
            "ya": kya, "yuu": kyuu, "you": kyou, "yu": kyu, "yo": kyo}
 
 
-def marks(rime_key):
+# --- the final sounds (the paper's Fig. 9): i, tsu, ku, chi hang from a lead-in bar; ki rises from the foot ----
+
+FINAL_SX = 1.2          # wider than the figure, so a final stays open at text size
+FINAL_SY_RISING = 0.85  # ki only; the others are scaled to end on the baseline
+FINAL_GAP = 12          # clear space between a vowel mark and the final's own shape
+
+# Each final is drawn in the figure's own pixels: x from the lead-in's far end, y down from the lead-in bar
+# (up from it for ki). bar = where the lead-in bar ends; on = how that stroke carries on from there;
+# lines = the final's other strokes; join = where its own shape begins; h = how far below the bar it reaches.
+FINAL_SHAPES = {
+    "i": {"bar": 94, "on": [], "join": 54, "h": 88, "from": "top",
+          "lines": [[(54, 0), (54, 62)] + arc_pts(90, 62, 36, 26, 180, 27)[1:]]},
+    "tsu": {"bar": 90, "on": arc_pts(90, 25.5, 32, 25.5, 270, 90), "join": 58, "h": 99, "from": "top",
+            "lines": [arc_pts(90, 74.5, 32, 24.5, 270, 90)]},
+    "ku": {"bar": 22, "on": arc_pts(22, 48, 48, 48, 270, 360)[1:] + [(70, 94)], "join": 22, "h": 94, "from": "top",
+           "lines": [arc_pts(128, 76, 58, 64, 180, 270)]},
+    "ki": {"bar": 28, "on": arc_pts(28, -21, 21, 21, 90, 0)[1:] + [(49, -63)], "join": 0, "from": "bottom",
+           "lines": [arc_pts(89, -38, 40, 38, 180, 90) + [(124, 0)]]},
+    "chi": {"bar": 46, "on": [(46, 40)] + arc_pts(46, 70.5, 44, 30.5, 270, 35)[1:], "join": 2, "h": 101,
+            "from": "top", "lines": []},
+}
+
+
+def vowel_for_final(vowel, kind):
+    """The vowel mark as it is drawn before a final: its strokes and where the final joins it.
+    kind is "top" (a lead-in bar level with the mark's top) or "bottom" (ki, from its foot)."""
+    top = kind == "top"
+    if vowel == "A":
+        lines = [stem(), ka()[1]] if top else [stem(), ka()[1], [(0, 85), (49, 85)]]
+        return {"lines": lines, "lead_y": 85, "attach": -13, "merge": False, "right": 49, "bottom_attach": 0}
+    if vowel == "I":
+        ell = arc_pts(0, 116.5, 46, 29.5, -90, -360)
+        if top:
+            return {"lines": [[(0, TOP), (0, 87)] + ell[1:] + [(46, 87)]], "lead_y": 87, "attach": 46, "merge": True,
+                    "right": 46, "bottom_attach": 0}
+        return {"lines": ki(), "lead_y": 87, "attach": 46, "merge": False, "right": 46, "bottom_attach": 0}
+    if vowel == "U":
+        return {"lines": ku(), "lead_y": 87, "attach": 42, "merge": False, "right": 42, "bottom_attach": 42}
+    if vowel == "UU":
+        return {"lines": kuu(), "lead_y": 87, "attach": 40, "merge": True, "right": 40, "bottom_attach": 40}
+    if vowel == "E":
+        if top:
+            wave = fillet([(0, 114), (30, 84), (62, 160), (110, 93), (110, BASE)], [0, 14, 16, 0, 0],
+                          targets={1: (93, "min"), 2: (FOOT, "max")})
+            return {"lines": [stem(), wave], "lead_y": 93, "attach": 110, "merge": False, "right": 110,
+                    "bottom_attach": 110}
+        return {"lines": ke(), "lead_y": 93, "attach": 110, "merge": False, "right": 110, "bottom_attach": 110}
+    if vowel == "O":
+        lines = ko()
+        wave = lines[1]
+        apex = min(wave, key=lambda q: q[1])
+        foot = cut_at_y(wave, FOOT)[-1]
+        return {"lines": lines, "lead_y": apex[1], "attach": apex[0], "merge": False, "right": foot[0],
+                "bottom_attach": foot[0]}
+    return None
+
+
+def with_final(vowel, name):
+    """A vowel mark followed by one of the finals."""
+    shape = FINAL_SHAPES[name]
+    top = shape["from"] == "top"
+    v = vowel_for_final(vowel, "top" if top else "bottom")
+    if v is None:
+        return None
+    lines = [list(line) for line in v["lines"]]
+    start = v["right"] + FINAL_GAP - shape["join"] * FINAL_SX
+    if top:
+        y0 = v["lead_y"]
+        sy = (FOOT - y0) / shape["h"]
+        attach = v["attach"]
+    else:
+        y0 = FOOT
+        sy = FINAL_SY_RISING
+        attach = min(v["bottom_attach"], start)
+
+    def at(pt):
+        return (start + pt[0] * FINAL_SX, y0 + pt[1] * sy)
+
+    bar_end = at((shape["bar"], 0))[0]
+    lead = [(attach, y0)] if bar_end - attach > 1 else []
+    stroke = (lead + [(bar_end, y0)] + [at(q) for q in shape["on"]]) if lead or shape["on"] else []
+    if stroke and top and v["merge"]:
+        lines[-1] = lines[-1] + stroke[1:] if lines[-1][-1] == stroke[0] else lines[-1] + stroke
+    elif stroke:
+        lines.append(stroke)
+    for line in shape["lines"]:
+        lines.append([at(q) for q in line])
+    return lines
+
+
+def marks(rime):
     """The ruled strokes of k + this rime, or None if it has no ruled drawing yet."""
-    draw = PLAIN_K.get(rime_key)
-    return None if draw is None else [Ruled(line) for line in draw()]
+    if rime.n or rime.tsu:
+        return None
+    if rime.final:
+        if rime.palatal:
+            return None
+        lines = with_final(rime.vowel, rime.final)
+    else:
+        draw = PLAIN_K.get(rime.key)
+        lines = None if draw is None else draw()
+    return None if lines is None else [Ruled(line) for line in lines]
