@@ -408,6 +408,10 @@ def curl_vowel(rime, vowel, lines):
 def syllable_lines(initial, rime):
     """All strokes of one syllable in page pixels."""
     from model import BASE_MARK, DIACRITIC
+    if initial == "k":
+        import ruled
+        if ruled.ENABLED and ruled.marks(rime.key):
+            return ruled.marks(rime.key)
     base = BASE_MARK.get(initial, initial)
     if initial == "w":
         # W is a whole syllable: its loop and tail stand in for the vowel.
