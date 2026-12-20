@@ -246,6 +246,8 @@ PLAIN_K = {"a": ka, "i": ki, "u": ku, "e": ke, "o": ko, "uu": kuu, "ei": kei, "o
 FINAL_SX = 1.2          # wider than the figure, so a final stays open at text size
 FINAL_SY_RISING = 0.85  # ki only; the others are scaled to end on the baseline
 FINAL_GAP = 12          # clear space between a vowel mark and the final's own shape
+# tsu's bowls and chi's reach back left, close to a vowel mark's downstroke, so they stand further off
+EXTRA_GAP = {("U", "chi"): 14, ("E", "chi"): 14, **{(v, "tsu"): 14 for v in ("A", "I", "U", "E", "O", "UU")}}
 
 # Each final is drawn in the figure's own pixels: x from the lead-in's far end, y down from the lead-in bar
 # (up from it for ki). bar = where the lead-in bar ends; on = how that stroke carries on from there;
@@ -253,7 +255,7 @@ FINAL_GAP = 12          # clear space between a vowel mark and the final's own s
 FINAL_SHAPES = {
     "i": {"bar": 94, "on": [], "join": 54, "h": 88, "from": "top",
           "lines": [[(54, 0), (54, 62)] + arc_pts(90, 62, 36, 26, 180, 27)[1:]]},
-    "tsu": {"bar": 90, "on": arc_pts(90, 25.5, 32, 25.5, 270, 90), "join": 58, "h": 99, "from": "top",
+    "tsu": {"bar": 90, "on": arc_pts(90, 25.5, 32, 25.5, 270, 90), "join": 58, "h": 99, "from": "top", "split": True,
             "lines": [arc_pts(90, 74.5, 32, 24.5, 270, 90)]},
     "ku": {"bar": 22, "on": arc_pts(22, 48, 48, 48, 270, 360)[1:] + [(70, 94)], "join": 22, "h": 94, "from": "top",
            "lines": [arc_pts(128, 76, 58, 64, 180, 270)]},
@@ -306,7 +308,7 @@ def with_final(vowel, name):
     if v is None:
         return None
     lines = [list(line) for line in v["lines"]]
-    start = v["right"] + FINAL_GAP - shape["join"] * FINAL_SX
+    start = v["right"] + FINAL_GAP + EXTRA_GAP.get((vowel, name), 0) - shape["join"] * FINAL_SX
     if top:
         y0 = v["lead_y"]
         sy = (FOOT - y0) / shape["h"]
@@ -321,25 +323,112 @@ def with_final(vowel, name):
 
     bar_end = at((shape["bar"], 0))[0]
     lead = [(attach, y0)] if bar_end - attach > 1 else []
+    after = []
+    if shape.get("split") and shape["on"]:
+        # the line turns straight back on itself here, which a mitred join would spike out to the right: two strokes
+        after.append([at(q) for q in shape["on"]])
+        shape = {**shape, "on": []}
     stroke = (lead + [(bar_end, y0)] + [at(q) for q in shape["on"]]) if lead or shape["on"] else []
     if stroke and top and v["merge"]:
         lines[-1] = lines[-1] + stroke[1:] if lines[-1][-1] == stroke[0] else lines[-1] + stroke
     elif stroke:
         lines.append(stroke)
+    lines.extend(after)
     for line in shape["lines"]:
         lines.append([at(q) for q in line])
     return lines
 
 
-def marks(rime):
-    """The ruled strokes of k + this rime, or None if it has no ruled drawing yet."""
+def vowel_marks(rime):
+    """The ruled strokes of a vowel mark (with any y or final) on its stem, or None if it has no ruled drawing yet."""
     if rime.n or rime.tsu:
         return None
     if rime.final:
         if rime.palatal:
             return None
-        lines = with_final(rime.vowel, rime.final)
+        return with_final(rime.vowel, rime.final)
+    draw = PLAIN_K.get(rime.key)
+    return None if draw is None else draw()
+
+
+# --- the initials (the paper's Fig. 2): marks on the stem, over the same vowel marks ------------------------------
+
+H_LEFT = -46            # h's second stem, or this far clear of a vowel mark that reaches left
+H_CLEAR = 28
+N_LEFT = -50
+STEM_TOP = {"": 17, "r": 13}       # a's stem starts at its loop; r's stops short of the bar
+
+
+def initial_a():
+    # the stem curls over to the right into an open loop: an ellipse whose left side is the stem
+    return [arc_pts(22, 17, 22, 17, 180, 180 + 285)]
+
+
+def initial_s():
+    return [[(-72, 58), (0, 2)]]
+
+
+def initial_t():
+    return [[(0, 36), (62, 36)]]
+
+
+def initial_n():
+    # straight down the left, a sharp turn, and straight back up to the top of the stem (the paper's zigzag)
+    return [[(N_LEFT, 0), (N_LEFT, 60), (0, 0)]]
+
+
+def initial_h(vowel_lines):
+    low = [x for line in vowel_lines for x, y in line if y > 40]
+    x = min(H_LEFT, min(low) - H_CLEAR)
+    return [[(x, 0), (x, BASE)]]
+
+
+def initial_m():
+    return [[(-38, 30), (38, 30)], [(-38, 62), (38, 62)]]
+
+
+def initial_r():
+    return [[(-40, 0), (46, 0), (14, 30)]]
+
+
+def initial_y(vowel):
+    if vowel in ("A", "U", "UU"):          # over the loops of a and u the arch is flatter and wider
+        return [[(-50, 76), (-50, 54)] + arc_pts(2, 54, 52, 28, 180, 360)[1:]]
+    return [[(-26, 120), (-26, 60)] + arc_pts(12, 60, 38, 34, 180, 360)[1:]]
+
+
+def initial_w():
+    # w is a whole syllable: an e-shaped loop across the stem and a sweeping tail stand in for the vowel
+    loop = arc_pts(-4, 113, 38, 30, 0, -270)
+    tail = cubic((-4, 143), (40, 143), (80, 128), (102, 109))
+    return [stem(), loop + tail[1:]]
+
+
+INITIALS = {"", "k", "s", "t", "n", "h", "m", "r", "y", "w"}
+
+
+def syllable(initial, rime):
+    """All the ruled strokes of a syllable, or None if any part of it has no ruled drawing yet."""
+    if initial not in INITIALS:
+        return None
+    if initial == "w":
+        return [Ruled(line) for line in initial_w()] if rime.key == "a" else None
+    lines = vowel_marks(rime)
+    if lines is None:
+        return None
+    lines = [list(line) for line in lines]
+    top = STEM_TOP.get(initial, TOP)
+    if top != TOP:
+        for line in lines:
+            line[:] = [(x, top) if (x, y) == (0, TOP) else (x, y) for x, y in line]
+    if initial == "":
+        extra = initial_a()
+    elif initial == "k":
+        extra = []
+    elif initial == "h":
+        extra = initial_h(lines)
+    elif initial == "y":
+        extra = initial_y(rime.vowel)
     else:
-        draw = PLAIN_K.get(rime.key)
-        lines = None if draw is None else draw()
-    return None if lines is None else [Ruled(line) for line in lines]
+        extra = {"s": initial_s, "t": initial_t, "n": initial_n, "m": initial_m, "r": initial_r}[initial]()
+    return [Ruled(line) for line in lines + extra]
