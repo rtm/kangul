@@ -10,6 +10,8 @@ build_font.py (KANGUL_PEN=ruled); a syllable with no ruled drawing falls back to
 
 import math
 
+from model import BASE_MARK, DIACRITIC
+
 ENABLED = False
 
 WIDTH = 11.0                   # stroke width, page px
@@ -300,11 +302,30 @@ def vowel_for_final(vowel, kind):
     return None
 
 
-def with_final(vowel, name):
-    """A vowel mark followed by one of the finals."""
+def palatalize(v, vowel):
+    """The vowel mark of v with the y loop tied in the end of its last line, as in kya, kyu, kyo."""
+    v = {**v, "lines": [list(line) for line in v["lines"]]}
+    lines = v["lines"]
+    if vowel == "A":
+        lines[1] = add_loop(lines[1], "left")                       # the tick's top end: the loop opens to its left
+        return v
+    i = 1 if vowel == "O" else len(lines) - 1
+    cut = FOOT - LOOP_R + (0.4 * LOOP_R if vowel == "O" else 0)
+    body = cut_at_y(lines[i], cut)
+    lines[i] = add_loop(body, "left", over=0, tail=0)
+    ring = lines[i][len(body):]
+    v["right"] = max(x for x, y in ring)
+    v["bottom_attach"] = max(ring, key=lambda q: q[1])[0]           # a bottom final leaves from under the loop
+    return v
+
+
+def with_final(vowel, name, v=None, palatal=False):
+    """A vowel mark followed by one of the finals (v: the mark's own description, for the w syllable)."""
     shape = FINAL_SHAPES[name]
     top = shape["from"] == "top"
-    v = vowel_for_final(vowel, "top" if top else "bottom")
+    v = v or vowel_for_final(vowel, "top" if top else "bottom")
+    if v is not None and palatal:
+        v = palatalize(v, vowel)
     if v is None:
         return None
     lines = [list(line) for line in v["lines"]]
@@ -339,14 +360,47 @@ def with_final(vowel, name):
     return lines
 
 
+# --- the n hook and the little tsu ------------------------------------------------------------------------------
+
+# The n sounds use the standard (elongated) marks, with the hook on the initial.
+N_MARKS = {"an": ka, "in": ki, "un": kuu, "en": kei, "on": kou, "yun": kyuu}
+
+TSU_RX, TSU_RY = 22, 16          # the little tsu: a small hiragana tsu standing at the right, on the baseline
+TSU_GAP = 14                     # clear space between the mark's rightmost ink and the little tsu
+
+
+TSU_LEAD = 20                    # the straight stroke the bowl grows out of, rising to the right
+TSU_START, TSU_END = 252, 478    # where the bowl begins (just left of its top) and ends (under it, low on the left)
+
+
+def little_tsu(right):
+    """A small hiragana tsu: a short stroke rising to the right runs into a wide bowl that swings over the top,
+    down the right side and back left along the bottom."""
+    cx, cy = 0, FOOT - TSU_RY
+    bowl = arc_pts(cx, cy, TSU_RX, TSU_RY, TSU_START, TSU_END)
+    (x0, y0), (x1, y1) = bowl[0], bowl[1]
+    d = math.hypot(x1 - x0, y1 - y0)
+    lead = (x0 - (x1 - x0) / d * TSU_LEAD, y0 - (y1 - y0) / d * TSU_LEAD)
+    points = [lead] + bowl
+    shift = right + TSU_GAP + WIDTH / 2 - min(x for x, y in points)       # the leftmost ink stands TSU_GAP clear
+    return [(x + shift, y) for x, y in points]
+
+
+def with_tsu(rime):
+    """The plain vowel mark (with its y loop, if any), and after it a little tsu."""
+    strokes = PLAIN_K[rime.key[:-1]]()
+    right = max(x for line in strokes for x, y in line) + WIDTH / 2
+    return strokes + [little_tsu(right)]
+
+
 def vowel_marks(rime):
     """The ruled strokes of a vowel mark (with any y or final) on its stem, or None if it has no ruled drawing yet."""
-    if rime.n or rime.tsu:
-        return None
+    if rime.tsu:
+        return with_tsu(rime)
+    if rime.n:
+        return N_MARKS[rime.key]()
     if rime.final:
-        if rime.palatal:
-            return None
-        return with_final(rime.vowel, rime.final)
+        return with_final(rime.vowel, rime.final, palatal=rime.palatal)
     draw = PLAIN_K.get(rime.key)
     return None if draw is None else draw()
 
@@ -364,31 +418,55 @@ def initial_a():
     return [arc_pts(22, 17, 22, 17, 180, 180 + 285)]
 
 
-def initial_s():
-    return [[(-72, 58), (0, 2)]]
+CUP_W = 32              # the n hook: a cup standing on the left of the stem, whose own top is the cup's right arm
+CUP_ARM = 36            # the left arm's straight run, before the round bottom (so the cup is 52 deep, as drawn first)
+N_STEM_TOP = {"m": -30}  # m's stem grows upward to make room above its bars
+# As on kana: dakuten is two short parallel strokes, steep, the right one higher; handakuten a small open ring.
+NIGORI = [[(30, -3), (42, 21)], [(49, -15), (61, 9)]]
+HANDAKUTEN = [[(41 + 14 * math.cos(math.radians(a)), 0 + 14 * math.sin(math.radians(a))) for a in range(0, 361, 5)]]
+
+
+def cup(x, top, arm=CUP_ARM):
+    """Down the left, round the bottom and up into the stem at x."""
+    r = CUP_W / 2
+    return [(x - CUP_W, top), (x - CUP_W, top + arm)] + arc_pts(x - r, top + arm, r, r, 180, 0)[1:] + [(x, top + max(arm - 20, 4))]
+
+
+def initial_s(n=False):
+    if not n:
+        return [[(-72, 58), (0, 2)]]
+    # the cup is cut into the left end of the sweep: down, round, and straight up the tangent to the stem's top
+    cx, cy, r = -64, 42, 16
+    t = tangent_param((0, 0), cx, cy, r, r, 0, 90)
+    return [[(-80, 10), (-80, cy)] + arc_pts(cx, cy, r, r, 180, t)[1:] + [(0, 0)]]
 
 
 def initial_t():
     return [[(0, 36), (62, 36)]]
 
 
-def initial_n():
+def initial_n(n=False):
     # straight down the left, a sharp turn, and straight back up to the top of the stem (the paper's zigzag)
-    return [[(N_LEFT, 0), (N_LEFT, 60), (0, 0)]]
+    top = TOP if n else 0
+    return [[(N_LEFT, top), (N_LEFT, 60), (0, 0)]] + ([cup(N_LEFT, TOP)] if n else [])
 
 
-def initial_h(vowel_lines):
+def initial_h(vowel_lines, n=False):
     low = [x for line in vowel_lines for x, y in line if y > 40]
     x = min(H_LEFT, min(low) - H_CLEAR)
-    return [[(x, 0), (x, BASE)]]
+    return [[(x, TOP if n else 0), (x, BASE)]] + ([cup(x, TOP)] if n else [])
 
 
 def initial_m():
     return [[(-38, 30), (38, 30)], [(-38, 62), (38, 62)]]
 
 
-def initial_r():
-    return [[(-40, 0), (46, 0), (14, 30)]]
+def initial_r(n=False):
+    if not n:
+        return [[(-40, 0), (46, 0), (14, 30)]]
+    # the cup leads into the bar: down, round, up to the bar's level, along and back under its right end
+    r = CUP_W / 2
+    return [[(-70, TOP), (-70, 30)] + arc_pts(-70 + r, 30, r, r, 180, 0)[1:] + [(-38, 0), (46, 0), (14, 30)]]
 
 
 def initial_y(vowel):
@@ -404,31 +482,58 @@ def initial_w():
     return [stem(), loop + tail[1:]]
 
 
-INITIALS = {"", "k", "s", "t", "n", "h", "m", "r", "y", "w"}
+INITIALS = {"", "k", "s", "t", "n", "h", "m", "r", "y", "w", "g", "z", "d", "b", "p"}
+W_RIGHT = 120           # w's tail ends at 102; a final stands clear of it
+
+
+def w_with_final(name):
+    v = {"lines": initial_w(), "lead_y": 83, "attach": 6, "merge": False, "right": W_RIGHT, "bottom_attach": 0}
+    return with_final("W", name, v)
 
 
 def syllable(initial, rime):
     """All the ruled strokes of a syllable, or None if any part of it has no ruled drawing yet."""
     if initial not in INITIALS:
         return None
-    if initial == "w":
-        return [Ruled(line) for line in initial_w()] if rime.key == "a" else None
+    base = BASE_MARK.get(initial, initial)
+    if base == "w":
+        if rime.key == "a":
+            lines = initial_w()
+        elif rime.key == "an":
+            lines = initial_w() + [cup(0, TOP)]
+        elif rime.key in ("ai", "aku"):
+            lines = w_with_final(rime.final)
+        else:
+            return None
+        return [Ruled(line) for line in lines]
+    if rime.n and base == "y":
+        return None
     lines = vowel_marks(rime)
     if lines is None:
         return None
     lines = [list(line) for line in lines]
-    top = STEM_TOP.get(initial, TOP)
+    top = N_STEM_TOP.get(base, STEM_TOP.get(base, TOP)) if rime.n else STEM_TOP.get(base, TOP)
     if top != TOP:
         for line in lines:
             line[:] = [(x, top) if (x, y) == (0, TOP) else (x, y) for x, y in line]
-    if initial == "":
-        extra = initial_a()
-    elif initial == "k":
-        extra = []
-    elif initial == "h":
-        extra = initial_h(lines)
-    elif initial == "y":
+    n = rime.n
+    if base == "":
+        extra = initial_a() + ([cup(0, TOP)] if n else [])
+    elif base == "k":
+        extra = [cup(0, TOP)] if n else []
+    elif base == "t":
+        extra = initial_t() + ([cup(0, TOP)] if n else [])
+    elif base == "m":
+        extra = initial_m() + ([cup(0, top, arm=18)] if n else [])
+    elif base == "h":
+        extra = initial_h(lines, n)
+    elif base == "y":
         extra = initial_y(rime.vowel)
     else:
-        extra = {"s": initial_s, "t": initial_t, "n": initial_n, "m": initial_m, "r": initial_r}[initial]()
+        extra = {"s": initial_s, "n": initial_n, "r": initial_r}[base](n)
+    kind = DIACRITIC.get(initial)
+    if kind == "nigori":
+        extra = extra + NIGORI
+    elif kind == "handakuten":
+        extra = extra + HANDAKUTEN
     return [Ruled(line) for line in lines + extra]
