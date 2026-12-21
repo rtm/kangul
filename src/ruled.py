@@ -90,16 +90,6 @@ def fillet(points, radii, targets=None):
     return out
 
 
-def tangent_param(p, cx, cy, rx, ry, lo, hi):
-    """The ellipse parameter (degrees, in lo..hi) where the line from p touches the ellipse."""
-    def miss(t):
-        r = math.radians(t)
-        e = (cx + rx * math.cos(r), cy + ry * math.sin(r))
-        d = (-rx * math.sin(r), ry * math.cos(r))
-        return abs((e[0] - p[0]) * d[1] - (e[1] - p[1]) * d[0])
-    return min((lo + 0.05 * k for k in range(int((hi - lo) / 0.05) + 1)), key=miss)
-
-
 def cubic(p0, p1, p2, p3, n=40):
     return [tuple((1 - t) ** 3 * p0[k] + 3 * (1 - t) ** 2 * t * p1[k] + 3 * (1 - t) * t * t * p2[k] + t ** 3 * p3[k]
                   for k in (0, 1)) for t in (i / n for i in range(n + 1))]
@@ -429,12 +419,20 @@ def cup(x, top, arm=CUP_ARM):
 
 
 def initial_s(n=False):
+    # the paper's Fig. 2: a shallow sweep from low on the left up into the top of the stem, bowed so that it
+    # climbs a little faster as it arrives (a circle arc whose ends lean 12 degrees off the chord)
+    x0, y0, x1, y1 = -80, 33, 0, 0
+    chord = math.hypot(x1 - x0, y1 - y0)
+    lean = math.radians(12)
+    r = chord / (2 * math.sin(lean))
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    nx, ny = (y1 - y0) / chord, -(x1 - x0) / chord          # the chord's normal on the upper side
+    cx, cy = mx + nx * r * math.cos(lean), my + ny * r * math.cos(lean)
+    sweep = arc_pts(cx, cy, r, r, math.degrees(math.atan2(y0 - cy, x0 - cx)), math.degrees(math.atan2(y1 - cy, x1 - cx)))
     if not n:
-        return [[(-72, 58), (0, 2)]]
-    # the cup is cut into the left end of the sweep: down, round, and straight up the tangent to the stem's top
-    cx, cy, r = -64, 42, 16
-    t = tangent_param((0, 0), cx, cy, r, r, 0, 90)
-    return [[(-80, 10), (-80, cy)] + arc_pts(cx, cy, r, r, 180, t)[1:] + [(0, 0)]]
+        return [sweep]
+    # the n cup leads into the sweep, as the cup leads into r's bar: down, round, up into the sweep's start
+    return [cup(x0, y0 - (CUP_ARM - 20)) + sweep[1:]]
 
 
 def initial_t():

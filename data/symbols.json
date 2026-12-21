@@ -12,7 +12,7 @@
   "initials": [
     {"id": "a",  "sound": "(none)", "figure": "Fig. 2", "shape": "stem curling over to the right into an open loop, like a rho", "pua": "E000"},
     {"id": "k",  "sound": "k",      "figure": "Fig. 2", "shape": "bare vertical stem (simplest, for the most frequent initial)", "pua": "E001"},
-    {"id": "s",  "sound": "s",      "figure": "Fig. 2", "shape": "stem with a bar sloping down to the left from its top", "pua": "E002"},
+    {"id": "s",  "sound": "s",      "figure": "Fig. 2", "shape": "a shallow sweep from low on the left rising into the top of the stem", "pua": "E002"},
     {"id": "t",  "sound": "t",      "figure": "Fig. 2", "shape": "stem with a short horizontal bar to the right near the top (recalls katakana to)", "pua": "E003"},
     {"id": "n",  "sound": "n",      "figure": "Fig. 2", "shape": "stem with a short left vertical joined to the stem top by a diagonal", "pua": "E004"},
     {"id": "h",  "sound": "h",      "figure": "Fig. 2", "shape": "two parallel vertical stems", "pua": "E005"},
