@@ -65,11 +65,11 @@ E1–E3 are settled as drawn, shapes included.
 
 A small tsu comes before *k*, *s*, *t* or *p*: *gakkou*, *ippon*, *zasshi*, *juppon*.
 
-**Decision:** Kangul writes what is said, not where the sound came from. 学 in *gakkou* is **ga**, and 十 in *juppon* is **ju**. The small tsu is a **loop**: the vowel mark's last stroke carries on round without the pen lifting, down and around where the stroke runs along the top, up and around where it ends low. It goes only on a short syllable (a vowel or small *ya*, *yu*, *yo* with nothing after it). Each such syllable is one character with its own code point (*gaq*, rimes 50 to 57), not a syllable followed by a mark: a mark and its ligature fall apart in any program that does not apply the font's substitutions. Characters are never joined to one another; the loop belongs to the syllable it is on.
+**Decision:** Kangul writes what is said, not where the sound came from. 学 in *gakkou* is **ga**, and 十 in *juppon* is **ju**. The small tsu is drawn as it is in hiragana: a **small tsu** standing at the right of the syllable, on the baseline, as part of the same character. (A loop on the end of the vowel mark was tried first, and dropped: it came out the same shape as the *y* loop, *uq* against *kyu*.) It goes only on a short syllable (a vowel or small *ya*, *yu*, *yo* with nothing after it). Each such syllable is one character with its own code point (*gaq*, rimes 50 to 57), not a syllable followed by a mark: a mark and its ligature fall apart in any program that does not apply the font's substitutions. Characters are never joined to one another; the tsu belongs to the syllable it follows.
 
 Typing: double the next consonant (*gakkou*), or type `q` or `xtsu` after the syllable (`gaqkou`).
 
-**To change:** `curl` in `src/glyphs.py` for the loop; the `tsu` rimes and `legal` in `src/model.py` for where it can go.
+**To change:** `little_tsu` in `src/ruled.py` for the shape; the `tsu` rimes and `legal` in `src/model.py` for where it can go.
 
 ### E2. P sounds (design)
 

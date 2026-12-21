@@ -31,8 +31,9 @@ import glyphs as G                                     # noqa: E402
 import model as M                                      # noqa: E402
 import ruled                                           # noqa: E402
 
-# KANGUL_PEN=ruled draws the marks that have a ruled drawing (src/ruled.py) with a constant-width flat-ended pen
-ruled.ENABLED = os.environ.get("KANGUL_PEN") == "ruled"
+# Every mark is drawn from ruled geometry (src/ruled.py) with a constant-width flat-ended pen.
+# KANGUL_PEN=hand builds the earlier pen-handwriting marks (src/glyphs.py) instead.
+ruled.ENABLED = os.environ.get("KANGUL_PEN") != "hand"
 
 VERSION = "0.5"
 UPM = 1000
@@ -204,6 +205,8 @@ def syllable_geometry(initial, rime):
 
 def loose_marks():
     """(name, code point, lines) for the marks on their own, as in the paper's figures."""
+    if ruled.ENABLED:
+        return ruled.loose_marks()
     out = []
     base = 0xE000
     for i, ini in enumerate(M.INITIALS):

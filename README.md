@@ -18,7 +18,7 @@ Both pages open straight from disk; no server needed.
 
 ## What is the paper's and what is not
 
-The paper defines the marks and draws 125 characters (Tables 1–3). The font adds the rest of the grid by the paper's own rules (455 characters) and a few things the paper does not define, so that ordinary Sino-Japanese can be written. These are **extensions**, marked as such in the data and in the specimen: the **p** row (an *h* with a small circle), a loop for the **little tsu** (*gakkou*, *ippon*), and **wai** and **waku**. With them, the 307 distinct on'yomi readings in a list of 2,356 kanji readings can all be written. [`data/decisions.md`](data/decisions.md) gives the reasoning for each choice and says which are guesses.
+The paper defines the marks and draws 125 characters (Tables 1–3). The font adds the rest of the grid by the paper's own rules (455 characters) and a few things the paper does not define, so that ordinary Sino-Japanese can be written. These are **extensions**, marked as such in the data and in the specimen: the **p** row (an *h* with a small circle), a small tsu after the syllable for the **little tsu** (*gakkou*, *ippon*), and **wai** and **waku**. With them, the 307 distinct on'yomi readings in a list of 2,356 kanji readings can all be written. [`data/decisions.md`](data/decisions.md) gives the reasoning for each choice and says which are guesses.
 
 ## Install the font
 
@@ -40,7 +40,7 @@ node scripts/ime_dictionary.js  # dist/kangul-ime.txt from data/ime-words.tsv
 python scripts/preview.py     # redraws Tables 1-3 and others into build/
 ```
 
-`src/model.py` says which marks make which syllable and how it is spelled (this decides the code points: `U+E100 + 64 * initial + rime`; new initials and rimes are only ever appended, so existing code points never move). `src/glyphs.py` draws each mark as the path of a pen. The paper's figures say which strokes each mark is made of; the shapes are redrawn as handwriting, with the stem running straight on into its vowel. `build_font.py` gives the strokes a pen's width and writes the font.
+`src/model.py` says which marks make which syllable and how it is spelled (this decides the code points: `U+E100 + 64 * initial + rime`; new initials and rimes are only ever appended, so existing code points never move). `src/ruled.py` draws each mark from ruled geometry: straight lines and circle or ellipse arcs, with the stem running straight on into its vowel. The paper's figures say which strokes each mark is made of. `build_font.py` gives the strokes one width, flat ends and a common baseline, and writes the font. `src/glyphs.py` holds the earlier pen-handwriting marks, which `KANGUL_PEN=hand python build_font.py` still builds.
 
 ## Sources and credits
 

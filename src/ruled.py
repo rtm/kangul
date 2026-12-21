@@ -4,8 +4,9 @@ Same page pixels as glyphs.py (x right from the stem, y down from its top). A st
 pen follows at one width with flat ends and mitred joins, cut off flat at the baseline, so a stem's foot, a
 curve's bottom and a leg's end all stand on one line.
 
-This is the replacement for the hand-drawn marks in glyphs.py, one syllable family at a time. ENABLED is set by
-build_font.py (KANGUL_PEN=ruled); a syllable with no ruled drawing falls back to the hand-drawn one.
+This replaces the hand-drawn marks in glyphs.py, which build_font.py still uses under KANGUL_PEN=hand. ENABLED is
+set by build_font.py; a syllable with no ruled drawing would fall back to the hand-drawn one, but every legal
+syllable has one now.
 """
 
 import math
@@ -453,7 +454,7 @@ def initial_n(n=False):
 
 def initial_h(vowel_lines, n=False):
     low = [x for line in vowel_lines for x, y in line if y > 40]
-    x = min(H_LEFT, min(low) - H_CLEAR)
+    x = min(H_LEFT, min(low, default=0) - H_CLEAR)
     return [[(x, TOP if n else 0), (x, BASE)]] + ([cup(x, TOP)] if n else [])
 
 
@@ -463,10 +464,10 @@ def initial_m():
 
 def initial_r(n=False):
     if not n:
-        return [[(-40, 0), (46, 0), (14, 30)]]
+        return [[(-40, 0), (46, 0), (19, 30)]]
     # the cup leads into the bar: down, round, up to the bar's level, along and back under its right end
     r = CUP_W / 2
-    return [[(-70, TOP), (-70, 30)] + arc_pts(-70 + r, 30, r, r, 180, 0)[1:] + [(-38, 0), (46, 0), (14, 30)]]
+    return [[(-70, TOP), (-70, 30)] + arc_pts(-70 + r, 30, r, r, 180, 0)[1:] + [(-38, 0), (46, 0), (19, 30)]]
 
 
 def initial_y(vowel):
@@ -537,3 +538,49 @@ def syllable(initial, rime):
     elif kind == "handakuten":
         extra = extra + HANDAKUTEN
     return [Ruled(line) for line in lines + extra]
+
+
+# --- the marks on their own (loose glyphs) -----------------------------------------------------------------------
+
+def loose_final(name):
+    """A final's strokes alone: its lead-in begins at x = 0, as in the paper's Fig. 9."""
+    shape = FINAL_SHAPES[name]
+    top = shape["from"] == "top"
+    y0 = 0 if top else FOOT
+    sy = (FOOT - 87) / shape["h"] if top else FINAL_SY_RISING
+
+    def at(pt):
+        return (pt[0] * FINAL_SX, y0 + pt[1] * sy)
+
+    lead = [(0, y0), (at((shape["bar"], 0))[0], y0)]
+    lines = [lead + [at(q) for q in shape["on"]]]
+    if shape.get("split") and shape["on"]:
+        lines = [lead, [at(q) for q in shape["on"]]]
+    return lines + [[at(q) for q in line] for line in shape["lines"]]
+
+
+def loose_marks():
+    """(name, code point, lines) for the marks on their own, as build_font.loose_marks lists them."""
+    from model import INITIALS as ALL
+    out = []
+    for i, ini in enumerate(ALL):
+        base = BASE_MARK.get(ini, ini)
+        if base == "w":
+            lines = initial_w()
+        else:
+            extra = {"": initial_a, "k": list, "s": initial_s, "t": initial_t, "n": initial_n,
+                     "h": lambda: initial_h([]), "m": initial_m, "r": initial_r, "y": lambda: initial_y("E")}[base]()
+            lines = [[(0, STEM_TOP.get(base, TOP)), (0, BASE)]] + extra
+            kind = DIACRITIC.get(ini)
+            lines += NIGORI if kind == "nigori" else HANDAKUTEN if kind == "handakuten" else []
+        out.append((f"initial-{ini or 'a'}", 0xE000 + i, [Ruled(line) for line in lines]))
+    for i, key in enumerate(["a", "i", "u", "e", "o", "uu", "ei", "ou"]):
+        out.append((f"vowel-{key}", 0xE010 + i, [Ruled(line) for line in PLAIN_K[key]()]))
+    for i, key in enumerate(["ya", "yu", "yo", "yuu", "you"]):
+        out.append((f"vowel-{key[1:]}_y", 0xE020 + i, [Ruled(line) for line in PLAIN_K[key]()]))
+    for i, name in enumerate(["i", "ku", "ki", "tsu", "chi"]):
+        out.append((f"final-{name}", 0xE030 + i, [Ruled(line) for line in loose_final(name)]))
+    out.append(("n-hook", 0xE040, [Ruled(cup(0, TOP)[:-1] + [(0, TOP)])]))
+    out.append(("nigori", 0xE041, [Ruled(line) for line in NIGORI]))
+    out.append(("handakuten", 0xE042, [Ruled(line) for line in HANDAKUTEN]))
+    return out

@@ -2,10 +2,15 @@
 
 ## Unreleased
 
+- Every mark is redrawn from ruled geometry in place of pen handwriting: true vertical stems, level bars, circle and ellipse arcs, one stroke width, flat ends, and one baseline cut for every stroke that reaches the foot. Curves are fitted exactly, so they stay smooth at any size. Which strokes make up each mark is unchanged, and so are the code points; the earlier handwriting can still be built with `KANGUL_PEN=hand python build_font.py`.
+- The small *ya*, *yu*, *yo* are the plain mark exactly, with one small loop tied in the end of its last line (after *yu* and *yo* the line flows into a loop that rests on the baseline). With a final, the loop stays on the vowel mark and the final follows it.
+- *dakuten* and *handakuten* follow the kana: two short steep strokes, and a small open ring.
+- The *n* initial is a sharp zigzag, so it differs from the *n* hook, which is a round cup. On *s* and *r* the cup is cut into the left end of the sweep or the bar.
+- The little tsu is a small hiragana tsu standing at the right of the syllable, on the baseline, in place of a loop on the end of the vowel mark. That loop would have been the same shape as the y loop (*uq* against *kyu*).
 - *h* (and *b*, *p*) have more room between their two vertical lines, so they stay apart at text size.
 - The *s* mark starts low on the left and sweeps up into the top of the stem, in place of a slanted stroke with a hook.
 - The final marks (*ku*, *ki*, *tsu*, *chi*) are drawn about 20% larger, with a little more room beside the vowel mark.
-- Everything stands on one baseline, the foot of the stem. The finals (*i*, *tsu*, *ku*, *chi*) are scaled to end on it, and the *e*, *o* and *yo* marks and the little tsu's ring stop there too; none hangs below it any more. The *i* and *tsu* finals are redrawn from straight lines and round arcs, and the finals are wider to stay open.
+- Everything stands on one baseline, the foot of the stem. The finals (*i*, *tsu*, *ku*, *chi*) are scaled to end on it, and the *e*, *o* and *yo* marks stop there too; none hangs below it any more. The *i* and *tsu* finals are redrawn from straight lines and round arcs, and the finals are wider to stay open.
 - Each character has more space on both sides (140 font units, up from 85), so it stands apart from the kanji and kana next to it.
 
 ## 0.5.0
