@@ -203,11 +203,6 @@ def run_on(line, length):
     return line + [(x1 + (x1 - x0) / d * length, y1 + (y1 - y0) / d * length)]
 
 
-def along_baseline(line, run):
-    """A leg that has come down to the baseline turns and runs a little way along it, to the right."""
-    return line + [(line[-1][0] + run, FOOT)]
-
-
 def kya():
     strokes = ka()
     strokes[-1] = add_loop(run_on(strokes[-1], 14), "right")          # room left of the loop, clear of the tick
