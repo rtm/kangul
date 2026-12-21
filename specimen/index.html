@@ -65,7 +65,7 @@
   <div class="card"><div class="examples" id="examples"></div></div>
 
   <footer>
-    The marks are drawn as a hand with a pen would write them, keeping the shapes and positions of the paper's Figs. 2–9. The paper shows 125 characters; the font fills out the rest of the grid by the paper's own rules, which is more than the language needs, and adds a few marks of its own, labeled as extensions. It covers only words read kanji by kanji in their Chinese (<i>on</i>) readings, so it does not apply to <i>kun</i> readings, <i>ateji</i> or <i>jukujikun</i>. Code points are in the Private Use Area (loose marks U+E000–E04F, syllables from U+E100); Unicode has no assignment for this script. Decisions on everything the paper leaves open are in <code>data/decisions.md</code>.
+    The marks are ruled, from straight lines and circle arcs at one stroke width, keeping the shapes and positions of the paper's Figs. 2–9. The paper shows 125 characters; the font fills out the rest of the grid by the paper's own rules, which is more than the language needs, and adds a few marks of its own, labeled as extensions. It covers only words read kanji by kanji in their Chinese (<i>on</i>) readings, so it does not apply to <i>kun</i> readings, <i>ateji</i> or <i>jukujikun</i>. Code points are in the Private Use Area (loose marks U+E000–E04F, syllables from U+E100); Unicode has no assignment for this script. Decisions on everything the paper leaves open are in <code>data/decisions.md</code>.
   </footer>
 </main>
 <script>
@@ -81,7 +81,7 @@
     ["With small ya, yu, yo", S.palatal_vowels, (m) => m.sound],
     ["Final sounds", S.finals, (m) => "…" + m.sound],
     ["Other", [{ ...S.n_hook, id: "n", sound: "final n" }, { ...S.nigori, id: "nigori", sound: "nigori" }], (m) => m.sound],
-    ["Extensions: not in the paper", [...S.extensions.initials, ...S.extensions.finals,
+    ["Extensions: not in the paper", [...S.extensions.initials,
       { ...S.extensions.handakuten, id: "handakuten", sound: "p (handakuten)" }], (m) => m.sound],
   ];
   for (const [title, list, label] of groups) {
@@ -102,7 +102,7 @@
   const build = [
     ["ko", "K + o  (u removed)", "ko"], ["kou", "K + ou", "kou"], ["kan", "K + a + n hook", "kan"],
     ["shou", "S + small yo + ou", "shou"], ["gaku", "G (K + nigori) + a + ku", "gaku"], ["shitsu", "S + i + tsu", "shitsu"],
-    ["pon", "P (H + circle) + o + n hook", "pon"], ["gak|kou", "G + a + the little tsu's loop", "gaq"],
+    ["pon", "P (H + circle) + o + n hook", "pon"], ["gak|kou", "G + a + a small tsu at the right", "gaq"],
   ];
   for (const [rom, formula, spell] of build) {
     const box = el("div", "step");
@@ -118,7 +118,7 @@
     ["With final n", ["an", "in", "un", "en", "on", "yun"]],
     ["With a final ku, ki, tsu, chi", ["aku", "iku", "uku", "eku", "oku", "aki", "iki", "uki", "eki", "oki", "atsu", "itsu", "utsu", "etsu", "otsu", "achi", "ichi", "uchi", "echi", "ochi"]],
     ["Small ya, yu, yo", ["ya", "yu", "yo", "yuu", "you", "yaku", "yuku", "yoku", "yaki", "yuki", "yoki", "yatsu", "yutsu", "yotsu"]],
-    ["With a little tsu: a loop on the short syllable (extension)", ["aq", "iq", "uq", "eq", "oq", "yaq", "yuq", "yoq"]],
+    ["With a little tsu: a small tsu after the short syllable (extension)", ["aq", "iq", "uq", "eq", "oq", "yaq", "yuq", "yoq"]],
   ];
   const charts = document.getElementById("charts");
   for (const [title, keys] of rimeGroups) {

@@ -50,7 +50,7 @@ K and S are the simplest because they are the most frequent initials. T and M bo
 
 ## Small ya, yu, yo (Fig. 7)
 
-A small loop on the vowel mark. On *a* and *uu* it hangs under the bar; on *ou* the diagonal carries on into it; on the remover forms *u* and *o* it is at the foot of the remover.
+A small loop tied in the end of the vowel mark's last line; the plain mark is otherwise unchanged. On *u* and *o* the line flows into a loop that rests on the baseline.
 
 | Mark | Sound | PUA |
 |---|---|---|
@@ -81,7 +81,7 @@ Fig. 9 draws each final with a dotted lead-in; in Table 2's *ai* and *ui* the le
 | P | *p* | H plus a small circle in the nigori position (handakuten) | U+E00E |
 | handakuten | the circle itself | | U+E042 |
 
-*wai* and *waku* (W plus ..I and ..KU) are also extensions, and so is the little tsu: a short syllable (*ga*, *ju*, *i*) whose vowel mark's last stroke carries on round in a loop. It is a character of its own (*gaq*), not a mark. See [decisions.md](decisions.md).
+*wai* and *waku* (W plus ..I and ..KU) are also extensions, and so is the little tsu: a short syllable (*ga*, *ju*, *i*) followed, inside the same character, by a small hiragana tsu at the right. It is a character of its own (*gaq*), not a mark. See [decisions.md](decisions.md).
 
 The n hook is a cup at the top left of the initial's first stroke (cut into the bar on s and r, standing free beside the left stem of h). It replaces any other final, and with *uu*, *ei*, *ou* it also removes the lengthening, so *un*, *en*, *on* are written on the UU, EI, OU marks (p. 12). Nothing beginning with *y* takes it.
 

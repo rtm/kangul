@@ -13,6 +13,7 @@ Code points: loose marks U+E000-E04x, syllables U+E100 + 64 * initial + rime
 import base64
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -22,12 +23,17 @@ sys.path.insert(0, str(ROOT / "src"))
 from fontTools.fontBuilder import FontBuilder          # noqa: E402
 from fontTools.pens.ttGlyphPen import TTGlyphPen       # noqa: E402
 from shapely.affinity import translate                 # noqa: E402
-from shapely.geometry import MultiPoint, Point         # noqa: E402
+from shapely.geometry import LineString, MultiPoint, Point, box   # noqa: E402
 from shapely.geometry.polygon import orient            # noqa: E402
 from shapely.ops import unary_union                    # noqa: E402
 
 import glyphs as G                                     # noqa: E402
 import model as M                                      # noqa: E402
+import ruled                                           # noqa: E402
+
+# Every mark is drawn from ruled geometry (src/ruled.py) with a constant-width flat-ended pen.
+# KANGUL_PEN=hand builds the earlier pen-handwriting marks (src/glyphs.py) instead.
+ruled.ENABLED = os.environ.get("KANGUL_PEN") != "hand"
 
 VERSION = "0.5"
 UPM = 1000
@@ -42,14 +48,18 @@ MIN_ADVANCE = 600
 SIDE = 140           # space on each side of the ink, so a character stands apart from the kanji and kana beside it
 CORNER = math.radians(30)     # a vertex turning more than this is a real corner
 STRAIGHT = 40                 # font units: an edge longer than this is a straight line
-SPACING = 24                  # a curve gets an off-curve point per this many font units
+SPACING = 48                  # a curve gets an off-curve point per this many font units
 TIGHT = math.radians(40)      # and, where its radius is under TIGHT_RADIUS, one per this much turning
 TIGHT_RADIUS = 24
 
 
 def place(lines):
-    return [G.Stroke([(STEM_X + K * x, TOP_Y - K * y) for x, y in line], getattr(line, "flick", False))
-            for line in lines]
+    out = []
+    for line in lines:
+        placed = G.Stroke([(STEM_X + K * x, TOP_Y - K * y) for x, y in line], getattr(line, "flick", False))
+        placed.ruled = getattr(line, "ruled", False)
+        out.append(placed)
+    return out
 
 
 def resample(line):
@@ -79,6 +89,10 @@ def half_width(s, total, flick):
 
 def ink(line):
     """The area a pen covers along one stroke."""
+    if getattr(line, "ruled", False):
+        # constant width, flat ends, mitred corners, and nothing below the baseline
+        stroke = LineString(line).buffer(ruled.WIDTH * K / 2, cap_style=2, join_style=2, mitre_limit=8, quad_segs=24)
+        return stroke.intersection(box(-1e4, TOP_Y - K * ruled.BASE, 1e4, 1e4))
     if len(line) == 1:
         return Point(line[0]).buffer(STROKE * 0.7)
     points, total = resample(line)
@@ -107,24 +121,43 @@ def turn(a, b, c):
 
 
 def curve(pen, run):
-    """A smooth run of outline as one quadratic B-spline: points along it, closer where it turns tightly,
-    become off-curve points. TrueType puts an on-curve point midway between each pair, so no joint can
-    have a kink."""
-    weight = [0.0]                      # off-curve points earned by the time each vertex is reached
+    """A smooth run of outline as quadratic Béziers that pass through points on it, closer where it turns tightly.
+    Each piece's off-curve point is where the tangents at its two ends meet, which is exact for a circle or an
+    ellipse; both pieces at a joint share the tangent, so no joint can have a kink."""
+    weight = [0.0]                      # pieces earned by the time each vertex is reached
     for i in range(1, len(run)):
         bend = abs(turn(run[i - 1], run[i], run[i + 1])) if i < len(run) - 1 else 0
         length = math.dist(run[i - 1], run[i])
         tight = bend if bend * TIGHT_RADIUS > length else 0
         weight.append(weight[-1] + length / SPACING + tight / TIGHT)
     count = max(1, round(weight[-1]))
-    controls, i = [], 0
-    for k in range(count):
-        at = weight[-1] * (k + 0.5) / count
-        while weight[i + 1] < at:
+    step = weight[-1] / count
+
+    def at(w):
+        w = min(max(w, 0.0), weight[-1])
+        i = 0
+        while i < len(run) - 2 and weight[i + 1] < w:
             i += 1
-        t = (at - weight[i]) / ((weight[i + 1] - weight[i]) or 1)
-        controls.append(units(tuple(a + (b - a) * t for a, b in zip(run[i], run[i + 1]))))
-    pen.qCurveTo(*controls, units(run[-1]))
+        t = (w - weight[i]) / ((weight[i + 1] - weight[i]) or 1)
+        return tuple(a + (b - a) * t for a, b in zip(run[i], run[i + 1]))
+
+    nodes = [at(k * step) for k in range(count + 1)]
+    tangents = []
+    for k in range(count + 1):
+        a, b = at(k * step - step / 4), at(k * step + step / 4)
+        d = math.dist(a, b) or 1
+        tangents.append(((b[0] - a[0]) / d, (b[1] - a[1]) / d))
+    for k in range(count):
+        p, q, tp, tq = nodes[k], nodes[k + 1], tangents[k], tangents[k + 1]
+        mid = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+        cross = tp[0] * tq[1] - tp[1] * tq[0]
+        control = mid
+        if abs(cross) > 1e-3:
+            s = ((q[0] - p[0]) * tq[1] - (q[1] - p[1]) * tq[0]) / cross
+            hit = (p[0] + s * tp[0], p[1] + s * tp[1])
+            if s > 0 and math.dist(hit, mid) < math.dist(p, q):
+                control = hit
+        pen.qCurveTo(units(control), units(q))
 
 
 def contour(pen, pts):
@@ -172,6 +205,8 @@ def syllable_geometry(initial, rime):
 
 def loose_marks():
     """(name, code point, lines) for the marks on their own, as in the paper's figures."""
+    if ruled.ENABLED:
+        return ruled.loose_marks()
     out = []
     base = 0xE000
     for i, ini in enumerate(M.INITIALS):
